@@ -1,0 +1,6 @@
+@DiabetesAlgorithm_HostAddress = http://localhost:5277
+
+GET {{DiabetesAlgorithm_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
