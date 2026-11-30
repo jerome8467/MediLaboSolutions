@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="DiabetesAlgorithm/DiabetesAlgorithm.csproj" Id="1ae5ac6d-c788-4da9-b60f-dfff6f8dc182" />
   <Project Path="Factory/Factory.csproj" Id="c4df95c4-d01e-4be8-8af1-6fdef9678045" />
+  <Project Path="Front/Front.csproj" Id="b9519b51-9078-471b-9a14-14b56be5efaf" />
   <Project Path="Gateway/Gateway.csproj" />
   <Project Path="Historic/Historic.csproj" Id="87931ca2-db8e-4fe9-b94a-88945fadd779" />
   <Project Path="Patients/Patients.csproj" />
