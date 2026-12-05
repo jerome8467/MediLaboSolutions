@@ -2,7 +2,7 @@
 using Patients.Database.Repository;
 using Patients.Database.Repository.Interface;
 using Patients.Engine.Dto;
-using Patients.Engine.Model;
+using Patients.Engine.Models;
 using Patients.Engine.Service.Interface;
 using Patients.Engine.Service.Result;
 using Patients.Ressource;

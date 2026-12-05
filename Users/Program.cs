@@ -3,7 +3,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-using Users.Data;
+using Users.Database.Context;
+using Users.Database.Entity;
+using Users.Database.Seed;
+using Users.Engine.Service;
+using Users.Engine.Service.Interface;
+using Users.Logger.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,7 +19,7 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<UsersDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("UsersConnection")));
 
-builder.Services.AddIdentityCore<IdentityUser>()
+builder.Services.AddIdentityCore<UserAccount>()
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<UsersDbContext>();
 
@@ -35,12 +40,17 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 builder.Services.AddAuthorization();
 
+builder.Services.AddTransient<TokenService>();
+builder.Services.AddTransient<IUserService, UserService>();
+
 var app = builder.Build();
 
 using (IServiceScope scope = app.Services.CreateScope())
 {
     RoleManager<IdentityRole> roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     await RoleSeedData.SeedRoles(roleManager);
+    UserManager<UserAccount> userManager = scope.ServiceProvider.GetRequiredService<UserManager<UserAccount>>();
+    await IdentitySeedData.SeedUsers(userManager, app.Configuration);
 }
 
 
@@ -49,6 +59,7 @@ using (IServiceScope scope = app.Services.CreateScope())
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
+app.UseMiddleware<LogEndpointMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace Users.Data
+namespace Users.Database.Seed
 {
     public class RoleSeedData
     {

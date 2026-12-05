@@ -2,7 +2,7 @@
 using Patients.Ressource;
 using System.ComponentModel.DataAnnotations;
 
-namespace Patients.Engine.Model
+namespace Patients.Engine.Models
 {
     public class PatientsFiltreModel
     {

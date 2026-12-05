@@ -1,3 +1,6 @@
+using Factory.Engine.Service;
+using Factory.Engine.Service.Interface;
+using Factory.Logger;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -26,6 +29,14 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddTransient<IOutgoingCallLogger, OutgoingCallLogger>();
+
+builder.Services.AddHttpClient<IPatientService, PatientService>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Microservices:Patients"]!);
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -33,6 +44,7 @@ var app = builder.Build();
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
+app.UseMiddleware<IncomingRequestMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();

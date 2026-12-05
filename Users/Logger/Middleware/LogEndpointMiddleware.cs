@@ -1,0 +1,35 @@
+﻿using System.Security.Claims;
+
+namespace Users.Logger.Middleware
+{
+    public class LogEndpointMiddleware
+    {
+
+        private readonly RequestDelegate _requestDelegate;
+        private readonly ILogger<LogEndpointMiddleware> _logger;
+
+        public LogEndpointMiddleware (RequestDelegate requestDelegate, ILogger<LogEndpointMiddleware> logger)
+        {
+            _requestDelegate = requestDelegate;
+            _logger = logger;
+        }
+
+        public async Task InvokeAsync(HttpContext context)
+        {
+            PathString path = context.Request.Path;
+            string method = context.Request.Method;
+            string username = context.User.Identity?.Name ?? "Anonyme";
+            string role = context.User.FindFirst(ClaimTypes.Role)?.Value ?? "Aucun";
+
+            await _requestDelegate(context);
+
+            int statusCode = context.Response.StatusCode;
+            string status = (statusCode >= 200 && statusCode < 300) ? "Success" : "Failure";
+
+            _logger.LogInformation(
+                "\nURL: {path} \nMETHOD: {method} \nUSER: {username} \nSTATUS: {status} \nCODE: {statusCode} ",
+                path, method, username, status, statusCode);
+
+        }
+    }
+}

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Patients.Engine.Dto;
-using Patients.Engine.Model;
+using Patients.Engine.Models;
 using Patients.Engine.Service.Interface;
 using Patients.Engine.Service.Result;
 using Patients.Ressource;
@@ -25,7 +25,7 @@ namespace Patients.Controllers
         /// <summary>
         /// GET: Returns a list of patients in DTO format.
         /// </summary>
-        [HttpGet("List")]
+        [HttpGet("GetByList")]
         public async Task<IActionResult> GetAllPatients([FromQuery] PatientsFiltreModel filtre)
         {
             ServiceListResult<IEnumerable<PatientDto>> patients = await _PatientService.GetAllPatients(filtre);
@@ -43,7 +43,7 @@ namespace Patients.Controllers
         /// <summary>
         /// GET: Returns one patient in DTO format.
         /// </summary>
-        [HttpGet("PatientById/{id}")]
+        [HttpGet("GetById/{id}")]
         public async Task<IActionResult> GetPatientById(int id)
         {
             ServiceResult<PatientDto> patient = await _PatientService.GetPatientById(id);
@@ -67,7 +67,7 @@ namespace Patients.Controllers
         /// <summary>
         /// Put: Update Patient and return PatientDto.
         /// </summary>
-        [HttpPut("Put/{id}")]
+        [HttpPut("Update/{id}")]
         public async Task<IActionResult> UpdatePatient([FromBody] PatientModel model, int id)
         {
             ServiceResult<PatientDto> patient = await _PatientService.UpdatePatient(model, id);

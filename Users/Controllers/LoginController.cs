@@ -1,0 +1,32 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Users.Engine.Dto;
+using Users.Engine.Models;
+using Users.Engine.Service;
+using Users.Engine.Service.Interface;
+
+namespace Users.Controllers
+{
+    [Route("[controller]")]
+    [ApiController]
+    public class LoginController : ControllerBase
+    {
+
+        private readonly IUserService _userService;
+
+        public LoginController (IUserService userService)
+        {
+            _userService = userService;
+        }
+
+        [HttpPost]
+        [Route("Access")]
+        public async Task<IActionResult> Login([FromBody] LoginModel model)
+        {
+            ServiceResult<UserProfilDto> serviceResult = await _userService.LogginUser(model);
+            if(serviceResult.Data?.Token == null)
+                return Unauthorized(serviceResult.Errors);
+
+            return Ok(serviceResult.Data);
+        }
+    }
+}

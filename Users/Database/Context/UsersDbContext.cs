@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Users.Database.Entity;
 
-namespace Users.Data
+namespace Users.Database.Context
 {
-    public class UsersDbContext : IdentityDbContext<IdentityUser>
+    public class UsersDbContext : IdentityDbContext<UserAccount>
     {
         public UsersDbContext(DbContextOptions<UsersDbContext> options) : base(options)
         {

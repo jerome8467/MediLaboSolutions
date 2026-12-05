@@ -1,6 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Patients.Engine.Dto;
-using Patients.Engine.Model;
+﻿using Patients.Engine.Dto;
+using Patients.Engine.Models;
 using Patients.Engine.Service.Result;
 
 namespace Patients.Engine.Service.Interface

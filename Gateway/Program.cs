@@ -1,6 +1,12 @@
-var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
+using Ocelot.DependencyInjection;
+using Ocelot.Middleware;
 
-app.MapGet("/", () => "Hello World!");
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddOcelot("Ocelot", builder.Environment);
+builder.Services.AddOcelot(builder.Configuration);
+
+WebApplication app = builder.Build();
+
+await app.UseOcelot();
 
 app.Run();
