@@ -1,3 +1,6 @@
+using DiabetesAlgorithm.Engine.Service;
+using DiabetesAlgorithm.Engine.Service.Interface;
+using DiabetesAlgorithm.Logger;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -26,6 +29,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
+builder.Services.AddTransient<IExamService, ExamService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -33,6 +38,7 @@ var app = builder.Build();
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
+app.UseMiddleware<IncomingRequestMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();

@@ -34,6 +34,10 @@ namespace Patients.Ressource
         {
             get { return resourceManager.GetString("BirthdayRequired", cultureInfo) ?? string.Empty; }
         }
+        public static string BirthdayInFuture
+        {
+            get { return resourceManager.GetString("BirthdayInFuture", cultureInfo) ?? string.Empty; }
+        }
 
         ////////////  GENDER  //////////// 
         public static string GenderRequired
@@ -43,6 +47,14 @@ namespace Patients.Ressource
         public static string GenderTypeInvalid
         {
             get { return resourceManager.GetString("GenderTypeInvalid", cultureInfo) ?? string.Empty; }
+        }
+        public static string Female
+        {
+            get { return resourceManager.GetString("Female", cultureInfo) ?? string.Empty; }
+        }
+        public static string Male
+        {
+            get { return resourceManager.GetString("Male", cultureInfo) ?? string.Empty; }
         }
 
         ////////////  ADDRESS //////////// 

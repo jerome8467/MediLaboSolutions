@@ -1,5 +1,6 @@
 ﻿using Patients.Database.Entity;
 using Patients.Ressource;
+using Patients.Ressource.Attribute;
 using System.ComponentModel.DataAnnotations;
 
 namespace Patients.Engine.Models
@@ -20,6 +21,7 @@ namespace Patients.Engine.Models
 
         [Required(ErrorMessageResourceType = typeof(PatientRessource),
             ErrorMessageResourceName = "BirthdayRequired")]
+        [BirthdayValid]
         public DateOnly? Birthday { get; set; }
 
         [Required(ErrorMessageResourceType = typeof(PatientRessource),

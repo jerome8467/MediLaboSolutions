@@ -120,8 +120,14 @@
   <data name="AddressMaxLength" xml:space="preserve">
     <value>L'adresse ne doit pas dépasser 255 caractères.</value>
   </data>
+  <data name="BirthdayInFuture" xml:space="preserve">
+    <value>La date de naissance ne peut pas être dans le futur.</value>
+  </data>
   <data name="BirthdayRequired" xml:space="preserve">
     <value>La date de naissance est obligatoire.</value>
+  </data>
+  <data name="Female" xml:space="preserve">
+    <value>Femme</value>
   </data>
   <data name="FirstNameMaxLength" xml:space="preserve">
     <value>Le prénom ne doit pas dépasser 100 caractères.</value>
@@ -140,6 +146,9 @@
   </data>
   <data name="LastNameRequired" xml:space="preserve">
     <value>Le nom est obligatoire.</value>
+  </data>
+  <data name="Male" xml:space="preserve">
+    <value>Homme</value>
   </data>
   <data name="PageRange" xml:space="preserve">
     <value>Un chiffre entier de minimum 1 est requis.</value>

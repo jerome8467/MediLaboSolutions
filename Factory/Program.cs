@@ -36,6 +36,10 @@ builder.Services.AddHttpClient<IPatientService, PatientService>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["Microservices:Patients"]!);
 });
+builder.Services.AddHttpClient<IHistoricService, HistoricService>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Microservices:Historic"]!);
+});
 
 var app = builder.Build();
 
