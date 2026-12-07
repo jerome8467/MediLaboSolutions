@@ -9,7 +9,7 @@ namespace Patients.Ressource
         private static readonly CultureInfo cultureInfo = new CultureInfo("fr-FR");
 
 
-        //////////// FirstName //////////// 
+        //////////// FIRST NAME //////////// 
         public static string FirstNameRequired
         {
             get { return resourceManager.GetString("FirstNameRequired", cultureInfo) ?? string.Empty; }
@@ -19,7 +19,7 @@ namespace Patients.Ressource
             get { return resourceManager.GetString("FirstNameMaxLength", cultureInfo) ?? string.Empty; }
         }
 
-        ////////////  LastName //////////// 
+        ////////////  LAST NAME //////////// 
         public static string LastNameRequired
         {
             get { return resourceManager.GetString("LastNameRequired", cultureInfo) ?? string.Empty; }
@@ -29,13 +29,13 @@ namespace Patients.Ressource
             get { return resourceManager.GetString("LastNameMaxLength", cultureInfo) ?? string.Empty; }
         }
 
-        ////////////  Birthday //////////// 
+        ////////////  BIRTHDAY //////////// 
         public static string BirthdayRequired
         {
             get { return resourceManager.GetString("BirthdayRequired", cultureInfo) ?? string.Empty; }
         }
 
-        ////////////  Gender //////////// 
+        ////////////  GENDER  //////////// 
         public static string GenderRequired
         {
             get { return resourceManager.GetString("GenderRequired", cultureInfo) ?? string.Empty; }
@@ -45,25 +45,25 @@ namespace Patients.Ressource
             get { return resourceManager.GetString("GenderTypeInvalid", cultureInfo) ?? string.Empty; }
         }
 
-        ////////////  Address //////////// 
+        ////////////  ADDRESS //////////// 
         public static string AddressMaxLength
         {
             get { return resourceManager.GetString("AddressMaxLength", cultureInfo) ?? string.Empty; }
         }
 
-        ////////////  PhoneNumber //////////// 
+        ////////////  PHONE NUMBER //////////// 
         public static string PhoneNumberMaxLength
         {
             get { return resourceManager.GetString("PhoneNumberMaxLength", cultureInfo) ?? string.Empty; }
         }
 
-        //////////// NotFound //////////// 
+        //////////// GLOBAL ERRORS //////////// 
         public static string PatientNotFound
         {
             get { return resourceManager.GetString("PatientNotFound", cultureInfo) ?? string.Empty; }
         }
 
-        //////////// Pagination //////////// 
+        //////////// PAGINATION //////////// 
         public static string PageRange
         {
             get { return resourceManager.GetString("PageRange", cultureInfo) ?? string.Empty; }

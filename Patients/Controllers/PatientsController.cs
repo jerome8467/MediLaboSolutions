@@ -55,7 +55,7 @@ namespace Patients.Controllers
         /// <summary>
         /// Post: Create Patient and return PatientDto.
         /// </summary>
-        [HttpPost]
+        [HttpPost("Create")]
         public async Task<IActionResult> AddPatient([FromBody] PatientModel model)
         {
             ServiceResult<PatientDto> patient = await _PatientService.AddPatient(model);

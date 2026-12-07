@@ -1,3 +1,16 @@
 {
-
+  "Routes": [
+    {
+      "UpstreamPathTemplate": "/Historic/{everything}",
+      "UpstreamHttpMethod": [ "Get", "Post", "Put" ],
+      "DownstreamPathTemplate": "/Historic/{everything}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7207
+        }
+      ]
+    }
+  ]
 }

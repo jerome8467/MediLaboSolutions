@@ -1,4 +1,11 @@
+using Historic.Database.Context;
+using Historic.Database.Repository;
+using Historic.Database.Repository.Interface;
+using Historic.Engine.Service;
+using Historic.Engine.Service.Interface;
+using Historic.Logger;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
@@ -24,6 +31,14 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+builder.Services.AddDbContext<DatabaseContext>(options =>
+    options.UseMongoDB(
+        builder.Configuration.GetConnectionString("HistoricConnection")!,
+        builder.Configuration["MongoDatabaseName"]!));
+
+builder.Services.AddTransient<INoteRepository, NoteRepository>();
+builder.Services.AddTransient<INoteService, NoteService>();
+
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
@@ -33,6 +48,7 @@ var app = builder.Build();
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
+app.UseMiddleware<IncomingRequestMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();

@@ -28,5 +28,6 @@ namespace Users.Controllers
 
             return Ok(serviceResult.Data);
         }
+
     }
 }

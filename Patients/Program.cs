@@ -6,6 +6,7 @@ using Patients.Database.Repository;
 using Patients.Database.Repository.Interface;
 using Patients.Engine.Service;
 using Patients.Engine.Service.Interface;
+using Patients.Logger;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -45,6 +46,7 @@ var app = builder.Build();
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
+app.UseMiddleware<IncomingRequestMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();

@@ -17,7 +17,7 @@ namespace Factory.Engine.Service
 
         public async Task<HttpResponseMessage> GetAllPatients(PatientsFiltreModel filtre, string token)
         {
-            
+
             List<string> parametres = new List<string>();
 
             if (filtre.Page != null)
@@ -58,5 +58,52 @@ namespace Factory.Engine.Service
 
             return reponse;
         }
+
+        public async Task<HttpResponseMessage> GetPatientById(int id, string token)
+        {
+
+            string url = "Patients/GetById/" + id;
+
+            HttpRequestMessage requete = new HttpRequestMessage(HttpMethod.Get, url);
+            requete.Headers.Add("Authorization", token);
+
+            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+
+            await _logger.LogCall("Patients", url, reponse);
+
+            return reponse;
+        }
+
+        public async Task<HttpResponseMessage> AddPatient(PatientModel patientModel, string token)
+        {
+            string url = "Patients/Create";
+
+            HttpRequestMessage requete = new HttpRequestMessage(HttpMethod.Post, url);
+            requete.Headers.Add("Authorization", token);
+            requete.Content = JsonContent.Create(patientModel);
+
+            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+
+            await _logger.LogCall("Patients", url, reponse);
+
+            return reponse;
+        }
+
+        public async Task<HttpResponseMessage> UpdatePatient(PatientModel patientModel, int id, string token)
+        {
+            string url = "Patients/Update/" + id;
+
+            HttpRequestMessage requete = new HttpRequestMessage(HttpMethod.Put, url);
+            requete.Headers.Add("Authorization", token);
+            requete.Content = JsonContent.Create(patientModel);
+
+            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+
+            await _logger.LogCall("Patients", url, reponse);
+
+            return reponse;
+
+        }
+
     }
 }

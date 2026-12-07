@@ -1,0 +1,10 @@
+﻿using Factory.Engine.Dto;
+using Factory.Engine.Service.Result;
+
+namespace Factory.Engine.Service.Interface
+{
+    public interface IPatientDetailsService
+    {
+        Task<ServiceResult<PatientDto>> GetPatientDetailsById(int id, string role, string token);
+    }
+}
