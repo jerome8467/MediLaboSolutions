@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Users.Engine.Dto;
 using Users.Engine.Models;
-using Users.Engine.Service;
 using Users.Engine.Service.Interface;
+using Users.Engine.Service.Result;
 
 namespace Users.Controllers
 {

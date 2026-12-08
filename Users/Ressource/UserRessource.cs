@@ -3,10 +3,10 @@ using System.Resources;
 
 namespace Users.Ressource
 {
-    public class UserModelRessources
+    public class UserRessource
     {
 
-        private static readonly ResourceManager resourceManager = new ResourceManager(typeof(UserModelRessources));
+        private static readonly ResourceManager resourceManager = new ResourceManager(typeof(UserRessource));
         private static readonly CultureInfo cultureInfo = new CultureInfo("fr-FR");
 
         public static string UsernameRequired

@@ -4,6 +4,7 @@ using Users.Database.Entity;
 using Users.Engine.Dto;
 using Users.Engine.Models;
 using Users.Engine.Service.Interface;
+using Users.Engine.Service.Result;
 using Users.Ressource;
 
 namespace Users.Engine.Service
@@ -30,14 +31,14 @@ namespace Users.Engine.Service
             UserAccount? userAccount = await _userManager.FindByNameAsync(loginModel.Username);
             if(userAccount == null)
             {
-                result.Errors.Add(new ValidationResult(UserModelRessources.InvalidCredentials));
+                result.Errors.Add(new ValidationResult(UserRessource.InvalidCredentials));
                 return result;
             }
 
             bool checkingPassword = await _userManager.CheckPasswordAsync(userAccount, loginModel.Password);
             if(!checkingPassword)
             {
-                result.Errors.Add(new ValidationResult(UserModelRessources.InvalidCredentials));
+                result.Errors.Add(new ValidationResult(UserRessource.InvalidCredentials));
                 return result;
             }
 
@@ -45,7 +46,7 @@ namespace Users.Engine.Service
             string? role = roles.FirstOrDefault();
             if(role == null)
             {
-                result.Errors.Add(new ValidationResult(UserModelRessources.RoleNotAssigned));
+                result.Errors.Add(new ValidationResult(UserRessource.RoleNotAssigned));
                 return result;
             }
 

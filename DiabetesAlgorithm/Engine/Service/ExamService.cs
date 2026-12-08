@@ -127,21 +127,21 @@ namespace DiabetesAlgorithm.Engine.Service
 
         private ExamResultDto MappingResultForDto(DangerLevel dangerLevel)
         {
-            ExamResultDto examResultDto = new ExamResultDto();
+            ExamResultDto examResultDto = new ExamResultDto {DangerLevelValue = dangerLevel };
 
             switch (dangerLevel)
             {
                 case DangerLevel.EarlyOnset:
-                    examResultDto.Result = DiabeteRessource.EarlyOnset;
+                    examResultDto.DangerLevelTitle = DiabeteRessource.EarlyOnset;
                     break;
                 case DangerLevel.InDanger:
-                    examResultDto.Result = DiabeteRessource.InDanger;
+                    examResultDto.DangerLevelTitle = DiabeteRessource.InDanger;
                     break;
                 case DangerLevel.Borderline:
-                    examResultDto.Result = DiabeteRessource.Borderline;
+                    examResultDto.DangerLevelTitle = DiabeteRessource.Borderline;
                     break;
                 default:
-                    examResultDto.Result = DiabeteRessource.None;
+                    examResultDto.DangerLevelTitle = DiabeteRessource.None;
                     break;
             }
 

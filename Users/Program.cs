@@ -8,7 +8,7 @@ using Users.Database.Entity;
 using Users.Database.Seed;
 using Users.Engine.Service;
 using Users.Engine.Service.Interface;
-using Users.Logger.Middleware;
+using Users.Logger;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -59,7 +59,7 @@ using (IServiceScope scope = app.Services.CreateScope())
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
-app.UseMiddleware<LogEndpointMiddleware>();
+app.UseMiddleware<IncomingRequestMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();

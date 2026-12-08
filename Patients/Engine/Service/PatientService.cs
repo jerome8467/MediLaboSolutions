@@ -21,21 +21,21 @@ namespace Patients.Engine.Service
 
         public async Task<ServiceListResult<IEnumerable<PatientDto>>> GetAllPatients(PatientsFiltreModel filtre)
         {
-            var result = new ServiceListResult<IEnumerable<PatientDto>>();
+            ServiceListResult<IEnumerable<PatientDto>> result = new ServiceListResult<IEnumerable<PatientDto>>();
             ValidationContext context = new ValidationContext(filtre);
             if (!Validator.TryValidateObject(filtre, context, result.Errors, true))
                 return result;
 
             PatientsFiltre patientsFiltre = MappingFiltreModelForFiltreDatabase(filtre);
 
-            var Count = await _patientRepository.CountAllPatients(patientsFiltre);
+            int countPatient = await _patientRepository.CountAllPatients(patientsFiltre);
 
             int pageSize = filtre.PageSize;
-            int totalPages = (int)Math.Ceiling((double)Count / pageSize);
+            int totalPages = (int)Math.Ceiling((double)countPatient / pageSize);
 
             if(totalPages < filtre.Page)
             {
-                if (Count == 0)
+                if (countPatient == 0)
                 {
                     result.Errors.Add(new ValidationResult(PatientRessource.PatientNotFound));
                 }
@@ -49,7 +49,7 @@ namespace Patients.Engine.Service
 
             IEnumerable<Patient> patients = await _patientRepository.GetAllPatients(patientsFiltre, pageSize, filtre.Page-1);
             List<PatientDto> patientsDtos = new List<PatientDto>();
-            foreach (var patient in patients)
+            foreach (Patient patient in patients)
             {
                 patientsDtos.Add(MappingDatabaseForDto(patient));
             }
@@ -60,7 +60,7 @@ namespace Patients.Engine.Service
 
         public async Task<ServiceResult<PatientDto>> GetPatientById(int id)
         {
-            var result = new ServiceResult<PatientDto>();
+            ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();
 
             Patient? findPatient = await _patientRepository.GetPatientById(id);
             if (findPatient == null)
@@ -75,7 +75,7 @@ namespace Patients.Engine.Service
 
         public async Task<ServiceResult<PatientDto>> AddPatient(PatientModel patientModel)
         {
-            var result = new ServiceResult<PatientDto>();
+            ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();
             ValidationContext context = new ValidationContext(patientModel);
             if (!Validator.TryValidateObject(patientModel, context, result.Errors, true))
                 return result;
@@ -90,7 +90,7 @@ namespace Patients.Engine.Service
 
         public async Task<ServiceResult<PatientDto>> UpdatePatient(PatientModel patientModel, int id)
         {
-            var result = new ServiceResult<PatientDto>();
+            ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();
             ValidationContext context = new ValidationContext(patientModel);
             if (!Validator.TryValidateObject(patientModel, context, result.Errors, true))
                 return result;
@@ -132,7 +132,11 @@ namespace Patients.Engine.Service
                 FirstName = patient.FirstName,
                 LastName = patient.LastName,
                 Birthday = patient.Birthday,
-                Gender = patient.Gender,
+                Gender = new PatientDto.GenderDetails
+                {
+                    GenderValue = patient.Gender,
+                    GenderTitle = MakeTitleGender(patient.Gender)
+                },
                 Address = patient.Address,
                 PhoneNumber = patient.PhoneNumber
             };
@@ -148,6 +152,26 @@ namespace Patients.Engine.Service
             patientsFiltre.Address = filtre.Address;
             patientsFiltre.PhoneNumber = filtre.PhoneNumber;
             return patientsFiltre;
+        }
+
+        private string MakeTitleGender(Genders genders)
+        {
+            string result;
+            switch (genders)
+            {
+                case Genders.Female:
+                    result = PatientRessource.Female;
+                    break;
+                case Genders.Male:
+                    result = PatientRessource.Male;
+                    break;
+
+                default:
+                    result = PatientRessource.Male;
+                    break;
+            }
+
+            return result;
         }
 
     }

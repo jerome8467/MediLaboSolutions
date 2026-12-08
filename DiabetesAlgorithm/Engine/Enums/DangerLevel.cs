@@ -2,9 +2,9 @@
 {
     public enum DangerLevel
     {
-        None,
-        Borderline,
-        InDanger,
-        EarlyOnset
+        None = 0,
+        Borderline = 1,
+        InDanger = 2,
+        EarlyOnset = 3
     }
 }

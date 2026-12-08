@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Users.Engine.Service
+namespace Users.Engine.Service.Result
 {
     public class ServiceResult<T>
     {

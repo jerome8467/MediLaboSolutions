@@ -1,14 +1,14 @@
 ﻿using System.Security.Claims;
 
-namespace Users.Logger.Middleware
+namespace Users.Logger
 {
-    public class LogEndpointMiddleware
+    public class IncomingRequestMiddleware
     {
 
         private readonly RequestDelegate _requestDelegate;
-        private readonly ILogger<LogEndpointMiddleware> _logger;
+        private readonly ILogger<IncomingRequestMiddleware> _logger;
 
-        public LogEndpointMiddleware (RequestDelegate requestDelegate, ILogger<LogEndpointMiddleware> logger)
+        public IncomingRequestMiddleware (RequestDelegate requestDelegate, ILogger<IncomingRequestMiddleware> logger)
         {
             _requestDelegate = requestDelegate;
             _logger = logger;

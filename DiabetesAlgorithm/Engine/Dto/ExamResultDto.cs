@@ -1,7 +1,10 @@
-﻿namespace DiabetesAlgorithm.Engine.Dto
+﻿using DiabetesAlgorithm.Engine.Enums;
+
+namespace DiabetesAlgorithm.Engine.Dto
 {
     public class ExamResultDto
     {
-        public string Result { get; set; } = string.Empty;
+        public DangerLevel DangerLevelValue { get; set; }
+        public string DangerLevelTitle { get; set; } = string.Empty;
     }
 }
