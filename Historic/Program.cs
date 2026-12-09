@@ -1,6 +1,7 @@
 using Historic.Database.Context;
 using Historic.Database.Repository;
 using Historic.Database.Repository.Interface;
+using Historic.Database.Seed;
 using Historic.Engine.Service;
 using Historic.Engine.Service.Interface;
 using Historic.Logger;
@@ -52,5 +53,5 @@ app.UseMiddleware<IncomingRequestMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();
-
+await NoteSeedData.Initialize(app.Services);
 app.Run();
