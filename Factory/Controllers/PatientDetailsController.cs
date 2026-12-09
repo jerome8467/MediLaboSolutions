@@ -12,9 +12,9 @@ namespace Factory.Controllers
     [Authorize(Roles = "Organisateur,Praticien")]
     public class PatientDetailsController : ControllerBase
     {
-        private readonly IPatientDetailsService _patientDetails;
+        private readonly IPatientDetailsOrchestratorService _patientDetails;
 
-        public PatientDetailsController(IPatientDetailsService patientDetails)
+        public PatientDetailsController(IPatientDetailsOrchestratorService patientDetails)
         {
             _patientDetails = patientDetails;
         }

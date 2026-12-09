@@ -11,7 +11,7 @@ namespace Patients.Controllers
 
     [ApiController]
     [Route("[controller]")]
-    [Authorize]
+    [Authorize(Roles = "Organisateur,Praticien")]
     public class PatientsController : ControllerBase
     {
 

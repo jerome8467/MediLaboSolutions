@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Patients.Database.Entity;
+using Patients.Database.Seed;
 
 namespace Patients.Database.Context
 {
@@ -7,12 +8,13 @@ namespace Patients.Database.Context
     {
         public DatabaseContext(DbContextOptions<DatabaseContext> options) : base(options) { }
 
+        public DbSet<Patient> Patients { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-             base.OnModelCreating(modelBuilder);
+            base.OnModelCreating(modelBuilder);
+            PatientsSeedData.CreateSeedPatients(modelBuilder);
         }
-
-        public DbSet<Patient> Patients { get; set; }
 
     }
 }

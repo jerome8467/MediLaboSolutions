@@ -18,8 +18,10 @@ namespace Users.Controllers
             _userService = userService;
         }
 
-        [HttpPost]
-        [Route("Access")]
+        /// <summary>
+        /// POST : Login for access app.
+        /// </summary>
+        [HttpPost("Access")]
         public async Task<IActionResult> Login([FromBody] LoginModel model)
         {
             ServiceResult<UserProfilDto> serviceResult = await _userService.LogginUser(model);

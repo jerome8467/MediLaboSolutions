@@ -1,5 +1,4 @@
-﻿
-namespace Factory.Engine.Service.Result
+﻿namespace Factory.Engine.Service.Result
 {
     public class ServiceResult<T>
     {

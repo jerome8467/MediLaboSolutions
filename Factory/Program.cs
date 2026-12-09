@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
@@ -30,18 +30,28 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 
 builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddTransient<IOutgoingCallLogger, OutgoingCallLogger>();
 
 builder.Services.AddHttpClient<IPatientService, PatientService>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["Microservices:Patients"]!);
 });
+
 builder.Services.AddHttpClient<IHistoricService, HistoricService>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["Microservices:Historic"]!);
 });
 
-var app = builder.Build();
+builder.Services.AddHttpClient<IDiabetesAlgorithmService, DiabetesAlgorithmService>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Microservices:DiabetesAlgorithm"]!);
+});
+
+builder.Services.AddTransient<IPatientDetailsOrchestratorService, PatientDetailsOrchestratorService>();
+builder.Services.AddTransient<IHistoricOrchestratorService, HistoricOrchestratorService>();
+
+WebApplication app = builder.Build();
 
 // Configure the HTTP request pipeline.
 

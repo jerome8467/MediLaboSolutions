@@ -1,6 +1,4 @@
-﻿using MongoDB.Bson;
-
-namespace Historic.Engine.Dto
+﻿namespace Historic.Engine.Dto
 {
     public class NoteDto
     {

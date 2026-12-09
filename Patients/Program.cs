@@ -4,12 +4,13 @@ using Microsoft.IdentityModel.Tokens;
 using Patients.Database.Context;
 using Patients.Database.Repository;
 using Patients.Database.Repository.Interface;
+using Patients.Database.Seed;
 using Patients.Engine.Service;
 using Patients.Engine.Service.Interface;
 using Patients.Logger;
 using System.Text;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
@@ -39,7 +40,7 @@ builder.Services.AddDbContext<DatabaseContext>(options =>
 builder.Services.AddTransient<IPatientRepository, PatientRepository>();
 builder.Services.AddTransient<IPatientService, PatientService>();
 
-var app = builder.Build();
+WebApplication app = builder.Build();
 
 // Configure the HTTP request pipeline.
 
@@ -49,6 +50,5 @@ app.UseAuthentication();
 app.UseMiddleware<IncomingRequestMiddleware>();
 app.UseAuthorization();
 
-app.MapControllers();
-
+app.MapControllers();   
 app.Run();

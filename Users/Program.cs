@@ -10,7 +10,7 @@ using Users.Engine.Service;
 using Users.Engine.Service.Interface;
 using Users.Logger;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
@@ -43,7 +43,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddTransient<TokenService>();
 builder.Services.AddTransient<IUserService, UserService>();
 
-var app = builder.Build();
+WebApplication app = builder.Build();
 
 using (IServiceScope scope = app.Services.CreateScope())
 {
