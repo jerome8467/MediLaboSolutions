@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Patients.Ressource;
 
-namespace Patients.Ressource.Attribute
+namespace Patients.Attribute
 {
     public class BirthdayValidAttribute : ValidationAttribute
     {
