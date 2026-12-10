@@ -19,12 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Integration\" />
-    <Folder Include="Unitaire\" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Factory\Factory.csproj" />
+    <ProjectReference Include="..\..\Historic\Historic.csproj" />
+    <ProjectReference Include="..\Historic\Historic.csproj" />
   </ItemGroup>
 
 </Project>

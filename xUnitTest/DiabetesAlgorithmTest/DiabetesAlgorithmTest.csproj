@@ -19,7 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Historic\Historic.csproj" />
+    <ProjectReference Include="..\..\DiabetesAlgorithm\DiabetesAlgorithm.csproj" />
+    <ProjectReference Include="..\DiabetesAlgorithm\DiabetesAlgorithm.csproj" />
   </ItemGroup>
 
 </Project>

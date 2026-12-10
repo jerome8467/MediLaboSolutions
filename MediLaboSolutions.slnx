@@ -1,10 +1,10 @@
 <Solution>
   <Folder Name="/xUnitTest/">
-    <Project Path="DiabetesAlgorithmTest/DiabetesAlgorithmTest.csproj" Id="cc72eaf7-d4cb-4c64-8cd4-5604a50391f9" />
-    <Project Path="FactoryTest/FactoryTest.csproj" Id="439a5841-10da-4c41-82d7-36bbd6e9a65d" />
-    <Project Path="HistoricTest/HistoricTest.csproj" Id="4dd42c47-8a7a-4a0b-932b-5e64cf74c067" />
-    <Project Path="PatientsTest/PatientsTest.csproj" Id="9a91b023-f719-4351-9661-4a1855419722" />
-    <Project Path="UsersTest/UsersTest.csproj" Id="7f1fb3e7-0428-4cf8-ab67-ecda2591a608" />
+    <Project Path="xUnitTest/DiabetesAlgorithmTest/DiabetesAlgorithmTest.csproj" />
+    <Project Path="xUnitTest/FactoryTest/FactoryTest.csproj" />
+    <Project Path="xUnitTest/HistoricTest/HistoricTest.csproj" />
+    <Project Path="xUnitTest/PatientsTest/PatientsTest.csproj" />
+    <Project Path="xUnitTest/UsersTest/UsersTest.csproj" />
   </Folder>
   <Project Path="DiabetesAlgorithm/DiabetesAlgorithm.csproj" Id="1ae5ac6d-c788-4da9-b60f-dfff6f8dc182" />
   <Project Path="Factory/Factory.csproj" Id="c4df95c4-d01e-4be8-8af1-6fdef9678045" />
