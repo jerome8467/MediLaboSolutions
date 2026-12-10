@@ -25,7 +25,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Factory\Factory.csproj" />
-    <ProjectReference Include="..\Factory\Factory.csproj" />
   </ItemGroup>
 
 </Project>

@@ -22,7 +22,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Patients\Patients.csproj" />
-    <ProjectReference Include="..\Patients\Patients.csproj" />
   </ItemGroup>
 
 </Project>

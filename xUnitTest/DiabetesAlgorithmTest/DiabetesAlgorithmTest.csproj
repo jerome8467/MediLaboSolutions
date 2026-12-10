@@ -20,7 +20,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\DiabetesAlgorithm\DiabetesAlgorithm.csproj" />
-    <ProjectReference Include="..\DiabetesAlgorithm\DiabetesAlgorithm.csproj" />
   </ItemGroup>
 
 </Project>
