@@ -4,7 +4,6 @@ using Microsoft.IdentityModel.Tokens;
 using Patients.Database.Context;
 using Patients.Database.Repository;
 using Patients.Database.Repository.Interface;
-using Patients.Database.Seed;
 using Patients.Engine.Service;
 using Patients.Engine.Service.Interface;
 using Patients.Logger;
@@ -52,3 +51,5 @@ app.UseAuthorization();
 
 app.MapControllers();   
 app.Run();
+
+public partial class Program { }

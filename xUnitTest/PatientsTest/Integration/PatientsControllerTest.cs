@@ -4,7 +4,7 @@ using System.Text;
 
 namespace PatientsTest.Integration
 {
-    internal class PatientsControllerTest
+    public class PatientsControllerTest
     {
     }
 }
