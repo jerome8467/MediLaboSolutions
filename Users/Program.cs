@@ -5,6 +5,8 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Users.Database.Context;
 using Users.Database.Entity;
+using Users.Database.Repository;
+using Users.Database.Repository.Interface;
 using Users.Database.Seed;
 using Users.Engine.Service;
 using Users.Engine.Service.Interface;
@@ -35,13 +37,15 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
         };
     });
 builder.Services.AddAuthorization();
 
+builder.Services.AddTransient<ILoginRepository, LoginRepository>();
 builder.Services.AddTransient<TokenService>();
-builder.Services.AddTransient<IUserService, UserService>();
+builder.Services.AddTransient<ILoginService, LoginService>();
+
 
 WebApplication app = builder.Build();
 

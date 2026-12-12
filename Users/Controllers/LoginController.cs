@@ -11,11 +11,11 @@ namespace Users.Controllers
     public class LoginController : ControllerBase
     {
 
-        private readonly IUserService _userService;
+        private readonly ILoginService _loginService;
 
-        public LoginController (IUserService userService)
+        public LoginController (ILoginService loginService)
         {
-            _userService = userService;
+            _loginService = loginService;
         }
 
         /// <summary>
@@ -24,7 +24,7 @@ namespace Users.Controllers
         [HttpPost("Access")]
         public async Task<IActionResult> Login([FromBody] LoginModel model)
         {
-            ServiceResult<UserProfilDto> serviceResult = await _userService.LogginUser(model);
+            ServiceResult<UserProfilDto> serviceResult = await _loginService.LogginUser(model);
             if(serviceResult.Data?.Token == null)
                 return Unauthorized(serviceResult.Errors);
 

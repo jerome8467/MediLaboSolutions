@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using Users.Database.Entity;
+using Users.Database.Repository.Interface;
 using Users.Engine.Dto;
 using Users.Engine.Models;
 using Users.Engine.Service.Interface;
@@ -9,15 +9,15 @@ using Users.Ressource;
 
 namespace Users.Engine.Service
 {
-    public class UserService : IUserService
+    public class LoginService : ILoginService
     {
         private readonly TokenService _tokenService;
-        private readonly UserManager<UserAccount> _userManager;
+        private readonly ILoginRepository _loginRepository;
 
-        public UserService(TokenService tokenService, UserManager<UserAccount> userManager)
+        public LoginService(TokenService tokenService, ILoginRepository loginRepository)
         {
             _tokenService = tokenService;
-            _userManager = userManager;
+            _loginRepository = loginRepository;
         }
 
         public async Task<ServiceResult<UserProfilDto>> LogginUser(LoginModel loginModel)
@@ -28,22 +28,21 @@ namespace Users.Engine.Service
             if (!Validator.TryValidateObject(loginModel, context, result.Errors, true))
                 return result;
 
-            UserAccount? userAccount = await _userManager.FindByNameAsync(loginModel.Username);
+            UserAccount? userAccount = await _loginRepository.FindUserByUserName(loginModel.Username);
             if(userAccount == null)
             {
                 result.Errors.Add(new ValidationResult(UserRessource.InvalidCredentials));
                 return result;
             }
 
-            bool checkingPassword = await _userManager.CheckPasswordAsync(userAccount, loginModel.Password);
+            bool checkingPassword = await _loginRepository.CheckPassword(userAccount, loginModel.Password);
             if(!checkingPassword)
             {
                 result.Errors.Add(new ValidationResult(UserRessource.InvalidCredentials));
                 return result;
             }
 
-            IList<string> roles = await _userManager.GetRolesAsync(userAccount);
-            string? role = roles.FirstOrDefault();
+            string? role = await _loginRepository.GetRoleByUser(userAccount);
             if(role == null)
             {
                 result.Errors.Add(new ValidationResult(UserRessource.RoleNotAssigned));
