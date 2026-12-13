@@ -55,3 +55,5 @@ app.UseAuthorization();
 app.MapControllers();
 await NoteSeedData.Initialize(app.Services);
 app.Run();
+
+public partial class Program { }
