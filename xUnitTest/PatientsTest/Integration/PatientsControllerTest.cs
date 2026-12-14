@@ -15,9 +15,12 @@ namespace PatientsTest.Integration
         private readonly SqliteConnection _connection;
         private readonly DatabaseContext _dbContext;
         private readonly CustomWebApplicationFactory _factory;
+        private readonly ITestOutputHelper _output;
 
-        public PatientsControllerTest()
+        public PatientsControllerTest(ITestOutputHelper output)
         {
+            _output = output;
+
             _connection = new SqliteConnection("Data Source=:memory:");
             _connection.Open();
 
@@ -47,6 +50,7 @@ namespace PatientsTest.Integration
             HttpResponseMessage response = await client.GetAsync("/Patients/GetByList", TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         }
 
@@ -60,6 +64,7 @@ namespace PatientsTest.Integration
             HttpResponseMessage response = await client.GetAsync("/Patients/GetByList", TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         }
 
@@ -73,6 +78,7 @@ namespace PatientsTest.Integration
             HttpResponseMessage response = await client.GetAsync("/Patients/GetById/3", TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         }
 
@@ -87,6 +93,7 @@ namespace PatientsTest.Integration
             PatientDto? patient = await response.Content.ReadFromJsonAsync<PatientDto>(TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle}");
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(patient);
             Assert.Equal("Inès", patient?.FirstName);
@@ -103,6 +110,7 @@ namespace PatientsTest.Integration
             HttpResponseMessage response = await client.GetAsync("/Patients/GetById/999", TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         }
 
@@ -118,6 +126,7 @@ namespace PatientsTest.Integration
             int patientCount = await _dbContext.Patients.CountAsync(TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {patientCount} patient(s)");
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
             Assert.Equal(20, patientCount);
         }
@@ -135,6 +144,7 @@ namespace PatientsTest.Integration
             int patientCount = await _dbContext.Patients.CountAsync(TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle} - {patientCount} patient(s)");
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(patient);
             Assert.Equal("Marchand", patient?.LastName);
@@ -153,6 +163,7 @@ namespace PatientsTest.Integration
             int patientCount = await _dbContext.Patients.CountAsync(TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {patientCount} patient(s)");
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
             Assert.Equal(20, patientCount);
         }
@@ -168,6 +179,7 @@ namespace PatientsTest.Integration
             HttpResponseMessage response = await client.PutAsJsonAsync("/Patients/Update/1", patientModel, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         }
 
@@ -185,6 +197,7 @@ namespace PatientsTest.Integration
                 .FirstAsync(p => p.Id == 1, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {patient.Id} - {patient.FirstName} - {patient.LastName} - {patient.Birthday}");
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.Equal("Marchand", patient.LastName);
         }
@@ -203,6 +216,7 @@ namespace PatientsTest.Integration
                 .FirstAsync(p => p.Id == 1, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {patient.Id} - {patient.FirstName} - {patient.LastName} - {patient.Birthday}");
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
             Assert.Equal("Laurent", patient.LastName);
         }
@@ -218,6 +232,7 @@ namespace PatientsTest.Integration
             HttpResponseMessage response = await client.PutAsJsonAsync("/Patients/Update/999", patientModel, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         }
     }

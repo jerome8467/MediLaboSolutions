@@ -16,9 +16,12 @@ namespace HistoricTest.Integration
         private readonly IMongoRunner _runner;
         private readonly DatabaseContext _dbContext;
         private readonly CustomWebApplicationFactory _factory;
+        private readonly ITestOutputHelper _output;
 
-        public HistoricControllerTest()
+        public HistoricControllerTest(ITestOutputHelper output)
         {
+            _output = output;
+
             _runner = MongoRunner.Run();
 
             DbContextOptions<DatabaseContext> options = new DbContextOptionsBuilder<DatabaseContext>()
@@ -46,6 +49,7 @@ namespace HistoricTest.Integration
             HttpResponseMessage response = await client.GetAsync("/Historic/GetNotesByPatientId/1", TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         }
 
@@ -60,6 +64,10 @@ namespace HistoricTest.Integration
             List<NoteDto>? notes = await response.Content.ReadFromJsonAsync<List<NoteDto>>(TestContext.Current.CancellationToken);
 
             // ASSERT
+            foreach (NoteDto note in notes!)
+            {
+                _output.WriteLine($"{(int)response.StatusCode} - {note.Id} - {note.PatientId} - {note.CreationDate} - {note.Commentary}");
+            }
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(notes);
             Assert.Equal(3, notes?.Count);
@@ -77,6 +85,7 @@ namespace HistoricTest.Integration
             int noteCount = await _dbContext.Notes.CountAsync(TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {noteCount} note(s)");
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
             Assert.Equal(54, noteCount);
         }
@@ -94,6 +103,7 @@ namespace HistoricTest.Integration
             int noteCount = await _dbContext.Notes.CountAsync(TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {note?.Id} - {note?.PatientId} - {note?.CreationDate} - {note?.ModificationDate} - {note?.Commentary} - {noteCount} note(s)");
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(note);
             Assert.Equal("Le patient déclare dormir mal depuis un mois.", note?.Commentary);
@@ -112,6 +122,7 @@ namespace HistoricTest.Integration
             int noteCount = await _dbContext.Notes.CountAsync(TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {noteCount} note(s)");
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
             Assert.Equal(54, noteCount);
         }
@@ -130,6 +141,7 @@ namespace HistoricTest.Integration
             HttpResponseMessage response = await client.PutAsJsonAsync($"/Historic/Update/{note.Id}", noteModel, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         }
 
@@ -150,6 +162,7 @@ namespace HistoricTest.Integration
                 .FirstAsync(n => n.Id == note.Id, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {updatedNote.Id} - {updatedNote.Commentary} - {updatedNote.ModificationDate}");
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.Equal("Vertiges confirmés, examen complémentaire prescrit.", updatedNote.Commentary);
             Assert.NotNull(updatedNote.ModificationDate);
@@ -172,6 +185,7 @@ namespace HistoricTest.Integration
                 .FirstAsync(n => n.Id == note.Id, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {unchangedNote.Id} - {unchangedNote.Commentary} - {unchangedNote.ModificationDate}");
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
             Assert.Equal(note.Commentary, unchangedNote.Commentary);
         }
@@ -187,6 +201,7 @@ namespace HistoricTest.Integration
             HttpResponseMessage response = await client.PutAsJsonAsync("/Historic/Update/abc", noteModel, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         }
 
@@ -202,6 +217,7 @@ namespace HistoricTest.Integration
             HttpResponseMessage response = await client.PutAsJsonAsync($"/Historic/Update/{unknownId}", noteModel, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         }
 
@@ -215,6 +231,7 @@ namespace HistoricTest.Integration
             HttpResponseMessage response = await client.GetAsync("/Historic/GetNotesByPatientId/1", TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
         }
     }

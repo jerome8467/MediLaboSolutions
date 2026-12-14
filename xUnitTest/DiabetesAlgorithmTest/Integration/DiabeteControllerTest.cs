@@ -12,9 +12,12 @@ namespace DiabetesAlgorithmTest.Integration
     {
         private readonly List<ExamRequestModel> _examRequestList;
         private readonly CustomWebApplicationFactory _factory;
+        private readonly ITestOutputHelper _output;
 
-        public DiabeteControllerTest()
+        public DiabeteControllerTest(ITestOutputHelper output)
         {
+            _output = output;
+
             _examRequestList = ExamRequestFalseData.CreateExamRequestList();
             _factory = new CustomWebApplicationFactory();
         }
@@ -36,6 +39,7 @@ namespace DiabetesAlgorithmTest.Integration
             HttpResponseMessage response = await client.PostAsJsonAsync("/Diabete/RequestExamen", model, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         }
 
@@ -51,6 +55,7 @@ namespace DiabetesAlgorithmTest.Integration
             HttpResponseMessage response = await client.PostAsJsonAsync("/Diabete/RequestExamen", model, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
         }
 
@@ -67,6 +72,7 @@ namespace DiabetesAlgorithmTest.Integration
             ExamResultDto? result = await response.Content.ReadFromJsonAsync<ExamResultDto>(TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {result?.DangerLevelValue} - {result?.DangerLevelTitle}");
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(result);
             Assert.Equal(DangerLevel.InDanger, result?.DangerLevelValue);
@@ -85,6 +91,7 @@ namespace DiabetesAlgorithmTest.Integration
             HttpResponseMessage response = await client.PostAsJsonAsync("/Diabete/RequestExamen", model, TestContext.Current.CancellationToken);
 
             // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode}");
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         }
     }
