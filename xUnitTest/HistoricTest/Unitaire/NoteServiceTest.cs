@@ -20,10 +20,13 @@ namespace HistoricTest.Unitaire
         private readonly DatabaseContext _dbContext;
         private readonly INoteRepository _noteRepository;
         private readonly INoteService _noteService;
+        private readonly ITestOutputHelper _output;
         private readonly List<string> _listIds = new List<string>();
 
-        public NoteServiceTest()
+        public NoteServiceTest(ITestOutputHelper output)
         {
+            _output = output;
+
             _runner = MongoRunner.Run();
             List<Note> listNotes = new List<Note>();
 
@@ -75,6 +78,10 @@ namespace HistoricTest.Unitaire
             ServiceResult<IEnumerable<NoteDto>> result = await _noteService.GetAllNotesByPatientId(1);
 
             // ASSERT
+            foreach (NoteDto note in result.Data!)
+            {
+                _output.WriteLine($"{note.Id} - {note.PatientId} - {note.CreationDate} - {note.Commentary}");
+            }
             Assert.NotNull(result.Data);
             Assert.Equal(2, result.Data!.Count());
             Assert.Contains(result.Data!, n => n.Commentary == "Bilan sanguin : cholestérol légèrement élevé.");
@@ -87,6 +94,7 @@ namespace HistoricTest.Unitaire
             ServiceResult<IEnumerable<NoteDto>> result = await _noteService.GetAllNotesByPatientId(99);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.Count()} note(s)");
             Assert.NotNull(result.Data);
             Assert.Empty(result.Data!);
         }
@@ -106,6 +114,7 @@ namespace HistoricTest.Unitaire
             ServiceResult<IEnumerable<NoteDto>> patientNotes = await _noteService.GetAllNotesByPatientId(3);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.Id} - {result.Data?.PatientId} - {result.Data?.CreationDate} - {result.Data?.ModificationDate} - {result.Data?.Commentary}");
             Assert.Empty(result.Errors);
             Assert.NotNull(result.Data);
             Assert.False(string.IsNullOrEmpty(result.Data?.Id));
@@ -127,6 +136,7 @@ namespace HistoricTest.Unitaire
             ServiceResult<NoteDto> result = await _noteService.AddNote(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Errors[0].ErrorMessage}");
             Assert.Null(result.Data);
             Assert.NotEmpty(result.Errors);
         }
@@ -144,6 +154,7 @@ namespace HistoricTest.Unitaire
             ServiceResult<NoteDto> result = await _noteService.UpdateNote(model, _listIds.First());
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.Id} - {result.Data?.PatientId} - {result.Data?.CreationDate} - {result.Data?.ModificationDate} - {result.Data?.Commentary}");
             Assert.Empty(result.Errors);
             Assert.Equal("Cholestérol élevé confirmé, régime alimentaire prescrit.", result.Data?.Commentary);
             Assert.NotNull(result.Data?.ModificationDate);
@@ -162,6 +173,7 @@ namespace HistoricTest.Unitaire
             ServiceResult<NoteDto> result = await _noteService.UpdateNote(model, _listIds.First());
 
             // ASSERT
+            _output.WriteLine($"{result.Errors[0].ErrorMessage}");
             Assert.Null(result.Data);
             Assert.NotEmpty(result.Errors);
         }
@@ -179,6 +191,7 @@ namespace HistoricTest.Unitaire
             ServiceResult<NoteDto> result = await _noteService.UpdateNote(model, "abc");
 
             // ASSERT
+            _output.WriteLine($"{result.Errors[0].ErrorMessage}");
             Assert.Null(result.Data);
             Assert.Equal(NoteRessource.NoteIdInvalid, result.Errors[0].ErrorMessage);
         }
@@ -197,6 +210,7 @@ namespace HistoricTest.Unitaire
             ServiceResult<NoteDto> result = await _noteService.UpdateNote(model, unknownId);
 
             // ASSERT
+            _output.WriteLine($"{result.Errors[0].ErrorMessage}");
             Assert.Null(result.Data);
             Assert.Equal(NoteRessource.NoteNotFound, result.Errors[0].ErrorMessage);
         }

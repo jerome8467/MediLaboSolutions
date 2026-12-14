@@ -16,9 +16,12 @@ namespace DiabetesAlgorithmTest.Unitaire
     {
         private readonly List<ExamRequestModel> _examRequestList;
         private readonly IExamService _examService;
+        private readonly ITestOutputHelper _output;
 
-        public ExamServiceTest()
+        public ExamServiceTest(ITestOutputHelper output)
         {
+            _output = output;
+
             _examRequestList = ExamRequestFalseData.CreateExamRequestList();
             _examService = new ExamService();
         }
@@ -34,6 +37,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.InDanger, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.InDanger, result.Data?.DangerLevelTitle);
@@ -50,6 +54,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.Borderline, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.Borderline, result.Data?.DangerLevelTitle);
@@ -67,6 +72,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Errors[0].ErrorMessage}");
             Assert.Null(result.Data);
             Assert.NotEmpty(result.Errors);
         }
@@ -82,6 +88,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.Borderline, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.Borderline, result.Data?.DangerLevelTitle);
@@ -98,6 +105,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.None, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.None, result.Data?.DangerLevelTitle);
@@ -114,6 +122,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.EarlyOnset, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.EarlyOnset, result.Data?.DangerLevelTitle);
@@ -130,6 +139,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.None, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.None, result.Data?.DangerLevelTitle);
@@ -146,6 +156,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.InDanger, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.InDanger, result.Data?.DangerLevelTitle);
@@ -162,6 +173,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.EarlyOnset, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.EarlyOnset, result.Data?.DangerLevelTitle);
@@ -178,6 +190,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.InDanger, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.InDanger, result.Data?.DangerLevelTitle);
@@ -194,6 +207,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.EarlyOnset, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.EarlyOnset, result.Data?.DangerLevelTitle);
@@ -210,6 +224,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.None, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.None, result.Data?.DangerLevelTitle);
@@ -226,6 +241,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.None, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.None, result.Data?.DangerLevelTitle);
@@ -242,6 +258,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.InDanger, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.InDanger, result.Data?.DangerLevelTitle);
@@ -258,6 +275,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.InDanger, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.InDanger, result.Data?.DangerLevelTitle);
@@ -274,6 +292,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.InDanger, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.InDanger, result.Data?.DangerLevelTitle);
@@ -290,6 +309,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.None, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.None, result.Data?.DangerLevelTitle);
@@ -306,6 +326,7 @@ namespace DiabetesAlgorithmTest.Unitaire
             ServiceResult<ExamResultDto> result = _examService.RiskCalculation(model);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.DangerLevelValue} - {result.Data?.DangerLevelTitle}");
             Assert.Empty(result.Errors);
             Assert.Equal(DangerLevel.Borderline, result.Data?.DangerLevelValue);
             Assert.Equal(DiabeteRessource.Borderline, result.Data?.DangerLevelTitle);

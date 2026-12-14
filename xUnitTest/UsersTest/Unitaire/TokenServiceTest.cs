@@ -13,9 +13,12 @@ namespace UsersTest.Unitaire
         private readonly TokenService _tokenService;
         private readonly TokenValidationParameters _validationParameters;
         private readonly UserAccount _user;
+        private readonly ITestOutputHelper _output;
 
-        public TokenServiceTest()
+        public TokenServiceTest(ITestOutputHelper output)
         {
+            _output = output;
+
             Dictionary<string, string?> inMemorySettings = new Dictionary<string, string?>
             {
                 { "Jwt:Key", "CleDeTestPourUnitTestTresLonguePourP10MediLabo" },
@@ -59,6 +62,7 @@ namespace UsersTest.Unitaire
                 .ValidateToken(token, _validationParameters, out SecurityToken validatedToken);
 
             // ASSERT
+            _output.WriteLine($"{principal.Identity?.Name} - {principal.FindFirst(ClaimTypes.Role)?.Value} - {principal.FindFirst(ClaimTypes.NameIdentifier)?.Value}");
             Assert.Equal("Julien.Garnier1979", principal.Identity?.Name);
             Assert.True(principal.IsInRole("Praticien"));
             Assert.Equal("1", principal.FindFirst(ClaimTypes.NameIdentifier)?.Value);
@@ -72,6 +76,7 @@ namespace UsersTest.Unitaire
             JwtSecurityToken jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(token);
 
             // ASSERT
+            _output.WriteLine($"{jwtToken.ValidTo}");
             Assert.InRange(jwtToken.ValidTo, DateTime.UtcNow.AddMinutes(59), DateTime.UtcNow.AddMinutes(61));
         }
 
@@ -87,8 +92,9 @@ namespace UsersTest.Unitaire
             string token = _tokenService.GenerateToken(_user, "Praticien");
 
             // ASSERT
-            Assert.ThrowsAny<SecurityTokenException>(() =>
+            SecurityTokenException exception = Assert.ThrowsAny<SecurityTokenException>(() =>
                 new JwtSecurityTokenHandler().ValidateToken(token, wrongParameters, out SecurityToken validatedToken));
+            _output.WriteLine(exception.Message);
         }
     }
 }

@@ -22,9 +22,12 @@ namespace UsersTest.Unitaire
         private readonly ServiceProvider _serviceProvider;
         private readonly ILoginRepository _loginRepository;
         private readonly ILoginService _loginService;
+        private readonly ITestOutputHelper _output;
 
-        public LoginServiceTest()
+        public LoginServiceTest(ITestOutputHelper output)
         {
+            _output = output;
+
             DbContextOptions<UsersDbContext> options = new DbContextOptionsBuilder<UsersDbContext>()
                 .UseSqlite("Data Source=:memory:")
                 .Options;
@@ -101,6 +104,7 @@ namespace UsersTest.Unitaire
             ServiceResult<UserProfilDto> result = await _loginService.LogginUser(loginModel);
 
             // ASSERT
+            _output.WriteLine($"{result.Data?.UserName} - {result.Data?.FirstName} - {result.Data?.LastName} - {result.Data?.Role}");
             Assert.NotNull(result.Data);
             Assert.Equal("Praticien", result.Data?.Role);
             Assert.False(string.IsNullOrEmpty(result.Data?.Token));
@@ -120,6 +124,7 @@ namespace UsersTest.Unitaire
             ServiceResult<UserProfilDto> result = await _loginService.LogginUser(loginModel);
 
             // ASSERT
+            _output.WriteLine($"{result.Errors[0].ErrorMessage}");
             Assert.Null(result.Data);
             Assert.Equal(UserRessource.InvalidCredentials, result.Errors[0].ErrorMessage);
         }
@@ -138,6 +143,7 @@ namespace UsersTest.Unitaire
             ServiceResult<UserProfilDto> result = await _loginService.LogginUser(loginModel);
 
             // ASSERT
+            _output.WriteLine($"{result.Errors[0].ErrorMessage}");
             Assert.Null(result.Data);
             Assert.Equal(UserRessource.InvalidCredentials, result.Errors[0].ErrorMessage);
         }
@@ -156,6 +162,7 @@ namespace UsersTest.Unitaire
             ServiceResult<UserProfilDto> result = await _loginService.LogginUser(loginModel);
 
             // ASSERT
+            _output.WriteLine($"{result.Errors[0].ErrorMessage}");
             Assert.Null(result.Data);
             Assert.Equal(UserRessource.RoleNotAssigned, result.Errors[0].ErrorMessage);
         }
