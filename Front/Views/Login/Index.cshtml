@@ -1,0 +1,43 @@
+﻿@using Front.Engine.Dto
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+    Layout = "_LayoutLogin";
+    LoginErrorDto? errors = ViewData["LoginErrors"] as LoginErrorDto;
+}
+
+<form asp-controller="Login" asp-action="Index" method="post" class="ml-login-card">
+
+    <img src="~/img/logo.png" alt="MédiLabo Solutions" class="ml-login-logo" />
+
+    <div style="text-align: center">
+        <h1 class="ml-title" style="font-size: 26px">Bienvenue</h1>
+        <p class="ml-subtitle" style="margin-top: 6px">Connectez-vous pour accéder aux dossiers patients.</p>
+    </div>
+
+    <label class="ml-label">
+        Identifiant
+        <input asp-for="Username" class="ml-input" autocomplete="username" />
+        @if (errors?.Username != null)
+        {
+            <span class="field-validation-error">@errors.Username</span>
+        }
+    </label>
+
+    <label class="ml-label">
+        Mot de passe
+        <input asp-for="Password" type="password" class="ml-input" placeholder="Votre mot de passe" autocomplete="current-password" />
+        @if (errors?.Password != null)
+        {
+            <span class="field-validation-error">@errors.Password</span>
+        }
+    </label>
+
+    @if (errors?.General != null)
+    {
+        <p class="ml-alert-error">@errors.General</p>
+    }
+
+    <button type="submit" class="ml-btn ml-btn-primary" style="height: 48px; margin-top: 4px">Se connecter</button>
+
+</form>

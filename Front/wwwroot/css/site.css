@@ -1,31 +1,923 @@
-html {
-  font-size: 14px;
+/* =========================================================
+   MédiLabo Solutions — feuille de style du Front
+   ========================================================= */
+
+:root {
+    --ml-brand: #D43A2C;
+    --ml-brand-dark: #B92E22;
+    --ml-brand-soft: #FDECEA;
+    --ml-ground: #F3F6F9;
+    --ml-surface: #FFFFFF;
+    --ml-surface-soft: #F7F9FB;
+    --ml-border: #E4E9EF;
+    --ml-line: #EEF2F6;
+    --ml-text: #1F2A37;
+    --ml-text-soft: #4A5565;
+    --ml-muted: #5B6675;
+    --ml-chip: #EEF3F8;
+    --ml-chip-text: #34506E;
+    --ml-shadow: 0 1px 2px rgba(31, 42, 55, .04), 0 12px 32px rgba(31, 42, 55, .06);
+    --ml-font-title: 'Quicksand', sans-serif;
+    --ml-font-body: 'Nunito Sans', sans-serif;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
+/* ---------- Base ---------- */
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+html, body {
+    margin: 0;
+    height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    font-family: var(--ml-font-body);
+    font-size: 15px;
+    color: var(--ml-text);
+    background: var(--ml-ground);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+a {
+    color: var(--ml-brand);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    a:hover {
+        color: var(--ml-brand-dark);
+    }
+
+.ml-title {
+    margin: 0;
+    font-family: var(--ml-font-title);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.ml-subtitle {
+    margin: 4px 0 0;
+    color: var(--ml-muted);
+}
+
+.ml-overline {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ml-muted);
+}
+
+/* ---------- Structure : l'application ne dépasse jamais l'écran ---------- */
+
+.ml-app {
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+.ml-side {
+    width: 264px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background: var(--ml-surface);
+    border-right: 1px solid #E8EDF2;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 28px 20px;
+}
+
+.ml-side-logo {
+    width: 150px;
+    align-self: center;
+}
+
+.ml-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.ml-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    color: var(--ml-text-soft);
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color .15s, color .15s;
+}
+
+    .ml-nav-link:hover {
+        background: #FAD5D0;
+        color: #A82B1F;
+    }
+
+    .ml-nav-link.active {
+        background: var(--ml-brand-soft);
+        color: var(--ml-brand-dark);
+    }
+
+        .ml-nav-link.active:hover {
+            background: #FAD5D0;
+            color: #A82B1F;
+        }
+
+.ml-who {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 20px;
+    background: #F5F8FB;
+}
+
+.ml-who-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ml-who-name {
+    font-weight: 800;
+}
+
+.ml-who-username {
+    font-size: 13px;
+    color: var(--ml-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ml-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px 40px;
+    box-sizing: border-box;
+}
+
+.ml-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Avatars et pastilles ---------- */
+
+.ml-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ml-brand);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.ml-avatar-soft {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+    background: var(--ml-brand-soft);
+    color: var(--ml-brand-dark);
+}
+
+.ml-avatar-large {
+    width: 76px;
+    height: 76px;
+    border-radius: 24px;
+    font-family: var(--ml-font-title);
+    font-size: 28px;
+    font-weight: 700;
+    background: var(--ml-brand-soft);
+    color: var(--ml-brand-dark);
+}
+
+.ml-chip {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--ml-chip);
+    color: var(--ml-chip-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ml-chip-grey {
+    background: #F1F4F8;
+    color: var(--ml-text-soft);
+}
+
+/* ---------- Boutons : seule la couleur change au survol ---------- */
+
+.ml-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter .15s, background-color .15s, color .15s, border-color .15s;
+}
+
+    .ml-btn:hover {
+        filter: brightness(.92);
+    }
+
+.ml-btn-primary {
+    background: var(--ml-brand);
+    color: #FFFFFF;
+}
+
+    .ml-btn-primary:hover {
+        color: #FFFFFF;
+    }
+
+.ml-btn-dark {
+    background: var(--ml-text);
+    color: #FFFFFF;
+}
+
+.ml-btn-light {
+    background: #F1F4F8;
+    color: var(--ml-text-soft);
+}
+
+.ml-btn-outline {
+    height: 40px;
+    background: #FFFFFF;
+    color: var(--ml-text-soft);
+    border: 1px solid #DDE4EC;
+    font-size: 14px;
+}
+
+.ml-btn-small {
+    height: 40px;
+    font-size: 14px;
+}
+
+.ml-ico {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: #F1F4F8;
+    color: var(--ml-text-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter .15s, background-color .15s, color .15s;
+}
+
+    .ml-ico:hover {
+        background: var(--ml-brand-soft);
+        color: #C9382A;
+    }
+
+.ml-ico-primary,
+.ml-ico-primary:hover {
+    background: var(--ml-brand);
+    color: #FFFFFF;
+}
+
+    .ml-ico-primary:hover {
+        filter: brightness(.92);
+    }
+
+.ml-ico-white {
+    background: #FFFFFF;
+}
+
+.ml-ico-small {
+    width: 34px;
+    height: 34px;
+}
+
+.ml-ico:disabled,
+.ml-ico.disabled {
+    opacity: .4;
+    cursor: default;
+    pointer-events: none;
+    background: #F1F4F8;
+    color: var(--ml-text-soft);
+}
+
+.ml-btn:focus-visible,
+.ml-ico:focus-visible,
+.ml-nav-link:focus-visible {
+    outline: 3px solid rgba(212, 58, 44, .35);
+    outline-offset: 2px;
+}
+
+/* ---------- Champs de saisie ---------- */
+
+.ml-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ml-text-soft);
+}
+
+.ml-label-optional {
+    font-weight: 600;
+    color: var(--ml-muted);
+}
+
+.ml-input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid #DDE4EC;
+    border-radius: 14px;
+    background: var(--ml-surface-soft);
+    font: inherit;
+    font-size: 15px;
+    color: var(--ml-text);
+    outline: none;
+    transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+
+    .ml-input:focus {
+        border-color: var(--ml-brand);
+        background: #FFFFFF;
+        box-shadow: 0 0 0 4px rgba(212, 58, 44, .12);
+    }
+
+textarea.ml-input {
+    height: 180px;
+    padding: 14px 16px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.ml-input-small {
+    width: auto;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.field-validation-error {
+    font-size: 13px;
+    font-weight: 600;
+    color: #A82B1F;
+}
+
+.input-validation-error {
+    border-color: var(--ml-brand);
+    background: #FFFFFF;
+}
+
+.ml-alert-error {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--ml-brand-soft);
+    color: #A82B1F;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ---------- Cartes ---------- */
+
+.ml-card {
+    background: var(--ml-surface);
+    border-radius: 24px;
+    box-shadow: var(--ml-shadow);
+}
+
+/* ---------- Connexion ---------- */
+
+.ml-login {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: #EAF5FA url('../img/fond-connexion.jpg') center / cover no-repeat;
+}
+
+.ml-login-card {
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+    padding: 40px 40px 32px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 60px rgba(31, 42, 55, .14);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ml-login-logo {
+    width: 190px;
+    align-self: center;
+    margin-bottom: 4px;
+}
+
+.ml-login-card .ml-label {
+    font-size: 14px;
+    color: var(--ml-text);
+}
+
+/* ---------- Liste des patients : seul le tableau défile ---------- */
+
+.ml-list-card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ml-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--ml-line);
+    align-items: end;
+}
+
+.ml-filters-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.ml-table-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.ml-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 15px;
+}
+
+    .ml-table th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 14px 16px;
+        text-align: left;
+        background: #FFFFFF;
+        border-bottom: 1px solid var(--ml-line);
+        font-size: 12px;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--ml-muted);
+    }
+
+    .ml-table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #F1F4F8;
+        vertical-align: middle;
+    }
+
+        .ml-table th:first-child,
+        .ml-table td:first-child {
+            padding-left: 24px;
+        }
+
+        .ml-table th:last-child,
+        .ml-table td:last-child {
+            padding-right: 24px;
+            text-align: right;
+        }
+
+    .ml-table tbody tr:hover td {
+        background: #FBF6F5;
+    }
+
+    .ml-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+.ml-cell-patient {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ml-cell-sub {
+    font-size: 13px;
+    color: var(--ml-muted);
+}
+
+.ml-cell-soft {
+    color: var(--ml-text-soft);
+}
+
+.ml-row-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.ml-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    border-top: 1px solid var(--ml-line);
+    flex-wrap: wrap;
+}
+
+.ml-pagination-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--ml-muted);
+}
+
+.ml-pagination-size {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ml-pagination-pages {
+    display: flex;
+    gap: 6px;
+}
+
+/* ---------- Dossier patient ---------- */
+
+.ml-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ml-breadcrumb-path {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ml-muted);
+}
+
+.ml-detail {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 24px;
+}
+
+.ml-detail-organisateur {
+    grid-template-columns: minmax(0, 760px);
+}
+
+.ml-detail-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 0;
+}
+
+.ml-patient-card {
+    flex: 1;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow: auto;
+}
+
+.ml-patient-head {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ml-patient-name {
+    font-family: var(--ml-font-title);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.ml-patient-chips {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.ml-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ml-info {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--ml-surface-soft);
+}
+
+.ml-info-wide {
+    grid-column: 1 / -1;
+}
+
+.ml-info-value {
+    margin-top: 6px;
+    font-weight: 700;
+}
+
+/* Risque de diabète */
+
+.ml-risk-card {
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ml-risk-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.ml-risk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.ml-risk-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.ml-risk-scale {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.ml-risk-step {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ml-muted);
+}
+
+.ml-risk-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: #E8EDF2;
+}
+
+.ml-risk-none {
+    background: #E5F5EA;
+    color: #1E7A3C;
+}
+
+.ml-risk-borderline {
+    background: #FFF1D6;
+    color: #8A4D00;
+}
+
+.ml-risk-danger {
+    background: #FDE2DD;
+    color: #B42318;
+}
+
+.ml-risk-early {
+    background: #EFE5FB;
+    color: #6B2FB3;
+}
+
+.ml-step-none.filled .ml-risk-bar {
+    background: #1E7A3C;
+}
+
+.ml-step-borderline.filled .ml-risk-bar {
+    background: #8A4D00;
+}
+
+.ml-step-danger.filled .ml-risk-bar {
+    background: #B42318;
+}
+
+.ml-step-early.filled .ml-risk-bar {
+    background: #6B2FB3;
+}
+
+.ml-step-none.current {
+    color: #1E7A3C;
+}
+
+.ml-step-borderline.current {
+    color: #8A4D00;
+}
+
+.ml-step-danger.current {
+    color: #B42318;
+}
+
+.ml-step-early.current {
+    color: #6B2FB3;
+}
+
+/* Historique : seule la liste des notes défile */
+
+.ml-history-card {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ml-history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--ml-line);
+}
+
+.ml-history-title {
+    font-family: var(--ml-font-title);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.ml-history-list {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 16px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ml-note {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--ml-surface-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ml-note-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ml-note-date {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ml-note-modified {
+    font-size: 12px;
+    color: var(--ml-muted);
+}
+
+.ml-note-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #2E3A48;
+    white-space: pre-line;
+}
+
+.ml-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 32px;
+    text-align: center;
+    color: var(--ml-muted);
+}
+
+    .ml-empty strong {
+        color: var(--ml-text);
+    }
+
+/* ---------- Modales (Bootstrap, restylées) ---------- */
+
+.modal-backdrop.show {
+    opacity: 1;
+    background: rgba(23, 32, 44, .45);
+    backdrop-filter: blur(4px);
+}
+
+.ml-modal .modal-dialog {
+    max-width: 560px;
+}
+
+.ml-modal .modal-content {
+    border: 0;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 30px 80px rgba(23, 32, 44, .3);
+    gap: 18px;
+}
+
+.ml-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ml-modal-title {
+    margin: 0;
+    font-family: var(--ml-font-title);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.ml-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ml-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+/* ---------- Petit écran ---------- */
+
+@media (max-width: 860px) {
+    .ml-app {
+        height: auto;
+        min-height: 100vh;
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    .ml-side {
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .ml-who {
+        display: none;
+    }
+
+    .ml-main {
+        padding: 20px;
+    }
+
+    .ml-filters,
+    .ml-detail {
+        grid-template-columns: 1fr;
+    }
 }
