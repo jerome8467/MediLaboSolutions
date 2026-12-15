@@ -1,4 +1,5 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.Error;
+using Factory.Engine.Dto.Patient;
 using Factory.Engine.Enums;
 using FactoryTest.Integration.Outils;
 using System.Net;
@@ -83,12 +84,14 @@ namespace FactoryTest.Integration
 
             // ACT
             HttpResponseMessage response = await client.GetAsync("/PatientDetails/GetById/99", TestContext.Current.CancellationToken);
-            string content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            List<ErrorDto>? errors = await response.Content.ReadFromJsonAsync<List<ErrorDto>>(TestContext.Current.CancellationToken);
 
             // ASSERT
-            _output.WriteLine($"{(int)response.StatusCode} - {content}");
+            _output.WriteLine($"{(int)response.StatusCode} - {errors?[0].Field} - {errors?[0].Message}");
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
-            Assert.Contains("Patient introuvable.", content);
+            Assert.NotNull(errors);
+            Assert.Null(errors![0].Field);
+            Assert.Equal("Patient introuvable.", errors[0].Message);
         }
     }
 }

@@ -1,14 +1,13 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.DiabetesAlgorithm;
 using Factory.Engine.Enums;
 using Factory.Engine.Models;
 using Factory.Engine.Service;
 using Factory.Engine.Service.Interface;
+using Factory.Engine.Service.Result;
 using Factory.Logger;
 using FactoryTest.FalseService.DiabetesAlgorithm;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging.Abstractions;
-using System.Net;
-using System.Net.Http.Json;
 
 namespace FactoryTest.Unitaire
 {
@@ -29,7 +28,7 @@ namespace FactoryTest.Unitaire
 
             IOutgoingCallLogger logger = new OutgoingCallLogger(NullLogger<OutgoingCallLogger>.Instance, new HttpContextAccessor());
 
-            _diabetesAlgorithmService = new DiabetesAlgorithmService(httpClient, logger);
+            _diabetesAlgorithmService = new DiabetesAlgorithmService(httpClient, logger, new ErrorService(), NullLogger<DiabetesAlgorithmService>.Instance);
         }
 
         [Fact]
@@ -44,12 +43,12 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _diabetesAlgorithmService.DiabeteResultRequest(model, _token);
-            ExamResultDto? exam = await result.Content.ReadFromJsonAsync<ExamResultDto>(TestContext.Current.CancellationToken);
+            ServiceResult<ExamResultDto> result = await _diabetesAlgorithmService.DiabeteResultRequest(model, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {exam?.DangerLevelValue} - {exam?.DangerLevelTitle}");
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+            ExamResultDto? exam = result.Data;
+            _output.WriteLine($"{exam?.DangerLevelValue} - {exam?.DangerLevelTitle}");
+            Assert.Null(result.Errors);
             Assert.NotNull(exam);
             Assert.Equal(DangerLevel.None, exam!.DangerLevelValue);
             Assert.Equal("Aucun risque", exam.DangerLevelTitle);
@@ -72,12 +71,12 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _diabetesAlgorithmService.DiabeteResultRequest(model, _token);
-            ExamResultDto? exam = await result.Content.ReadFromJsonAsync<ExamResultDto>(TestContext.Current.CancellationToken);
+            ServiceResult<ExamResultDto> result = await _diabetesAlgorithmService.DiabeteResultRequest(model, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {exam?.DangerLevelValue} - {exam?.DangerLevelTitle}");
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+            ExamResultDto? exam = result.Data;
+            _output.WriteLine($"{exam?.DangerLevelValue} - {exam?.DangerLevelTitle}");
+            Assert.Null(result.Errors);
             Assert.NotNull(exam);
             Assert.Equal(DangerLevel.Borderline, exam!.DangerLevelValue);
             Assert.Equal("Risque limité", exam.DangerLevelTitle);
@@ -98,13 +97,15 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _diabetesAlgorithmService.DiabeteResultRequest(model, _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<ExamResultDto> result = await _diabetesAlgorithmService.DiabeteResultRequest(model, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.BadRequest, result.StatusCode);
-            Assert.Contains("Le type de genre est invalide.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(400, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("Gender", result.Errors![0].Field);
+            Assert.Equal("Le type de genre est invalide.", result.Errors[0].Message);
         }
     }
 }

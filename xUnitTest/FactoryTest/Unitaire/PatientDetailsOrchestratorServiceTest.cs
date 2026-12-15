@@ -1,4 +1,4 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.Patient;
 using Factory.Engine.Enums;
 using Factory.Engine.Service;
 using Factory.Engine.Service.Interface;
@@ -23,6 +23,7 @@ namespace FactoryTest.Unitaire
             _output = output;
 
             IOutgoingCallLogger logger = new OutgoingCallLogger(NullLogger<OutgoingCallLogger>.Instance, new HttpContextAccessor());
+            IErrorService errorService = new ErrorService();
 
             HttpClient patientsClient = new HttpClient(new FalsePatientsService())
             {
@@ -37,15 +38,14 @@ namespace FactoryTest.Unitaire
                 BaseAddress = new Uri("http://localhost/")
             };
 
-            IPatientService patientService = new PatientService(patientsClient, logger);
-            IHistoricService historicService = new HistoricService(historicClient, logger);
-            IDiabetesAlgorithmService diabetesAlgorithmService = new DiabetesAlgorithmService(diabetesAlgorithmClient, logger);
+            IPatientService patientService = new PatientService(patientsClient, logger, errorService, NullLogger<PatientService>.Instance);
+            IHistoricService historicService = new HistoricService(historicClient, logger, errorService, NullLogger<HistoricService>.Instance);
+            IDiabetesAlgorithmService diabetesAlgorithmService = new DiabetesAlgorithmService(diabetesAlgorithmClient, logger, errorService, NullLogger<DiabetesAlgorithmService>.Instance);
 
             _patientDetailsOrchestratorService = new PatientDetailsOrchestratorService(
                 patientService,
                 historicService,
-                diabetesAlgorithmService,
-                NullLogger<PatientDetailsOrchestratorService>.Instance);
+                diabetesAlgorithmService);
         }
 
         [Fact]
@@ -57,7 +57,7 @@ namespace FactoryTest.Unitaire
             // ASSERT
             PatientForPraticienDto patient = Assert.IsType<PatientForPraticienDto>(result.Data);
             _output.WriteLine($"{patient.Id} - {patient.FirstName} - {patient.LastName} - {patient.Birthday} - {patient.Gender.GenderTitle} - {patient.Historics?.Count} note(s) - {patient.DiabeteResult.DangerLevelTitle}");
-            Assert.Null(result.Error);
+            Assert.Null(result.Errors);
 
             Assert.Equal(3, patient.Id);
             Assert.Equal("Renard", patient.LastName);
@@ -80,7 +80,7 @@ namespace FactoryTest.Unitaire
 
             // ASSERT
             _output.WriteLine($"{result.Data?.Id} - {result.Data?.FirstName} - {result.Data?.LastName} - {result.Data?.Birthday} - {result.Data?.Gender.GenderTitle}");
-            Assert.Null(result.Error);
+            Assert.Null(result.Errors);
             Assert.NotNull(result.Data);
             Assert.IsNotType<PatientForPraticienDto>(result.Data);
             Assert.Equal(3, result.Data!.Id);
@@ -94,10 +94,11 @@ namespace FactoryTest.Unitaire
             ServiceResult<PatientDto> result = await _patientDetailsOrchestratorService.GetPatientDetailsById(99, "Praticien", _token);
 
             // ASSERT
-            _output.WriteLine($"{result.StatusCode} - {result.Error}");
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
             Assert.Null(result.Data);
             Assert.Equal(404, result.StatusCode);
-            Assert.Contains("Patient introuvable.", result.Error);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("Patient introuvable.", result.Errors![0].Message);
         }
     }
 }

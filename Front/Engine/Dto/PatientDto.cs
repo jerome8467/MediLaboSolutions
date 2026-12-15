@@ -1,6 +1,6 @@
-﻿using Factory.Engine.Enums;
+﻿using Front.Engine.Enums;
 
-namespace Factory.Engine.Dto
+namespace Front.Engine.Dto
 {
     public class PatientDto
     {

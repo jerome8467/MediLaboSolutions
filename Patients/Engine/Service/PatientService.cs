@@ -55,6 +55,7 @@ namespace Patients.Engine.Service
             }
             result.Data = patientsDtos;
             result.TotalPages = totalPages;
+            result.TotalCount = countPatient;
             return result;
         }
 

@@ -1,5 +1,7 @@
-﻿using Factory.Engine.Models.Patient;
+﻿using Factory.Engine.Dto.Patient;
+using Factory.Engine.Models.Patient;
 using Factory.Engine.Service.Interface;
+using Factory.Engine.Service.Result;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,23 +20,20 @@ namespace Factory.Controllers
         }
 
         /// <summary>
-        /// FACTORY : GET : Returns a list of patients in DTO format.
+        /// FACTORY : GET : Returns a list of patients (PatientsListDto).
         /// </summary>
         [HttpGet("GetByList")]
         public async Task<IActionResult> GetAllPatients([FromQuery] PatientsFiltreModel filtre)
         {
             string token = Request.Headers.Authorization.ToString();
 
-            HttpResponseMessage reponse = await _patientService.GetAllPatients(filtre, token);
-            string contenu = await reponse.Content.ReadAsStringAsync();
+            ServiceResult<PatientsListDto> result = await _patientService.GetAllPatients(filtre, token);
 
-            return new ContentResult
-            {
-                StatusCode = (int)reponse.StatusCode,
-                Content = contenu,
-                ContentType = "application/json"
-            };
-        }  
+            if (result.Errors != null)
+                return StatusCode(result.StatusCode, result.Errors);
+
+            return Ok(result.Data);
+        }
 
         /// <summary>
         /// FACTORY : POST : Create Patient and return PatientDto.
@@ -43,16 +42,13 @@ namespace Factory.Controllers
         public async Task<IActionResult> AddPatient([FromBody] PatientModel model)
         {
             string token = Request.Headers.Authorization.ToString();
-            
-            HttpResponseMessage reponse = await _patientService.AddPatient(model, token);
-            string contenu = await reponse.Content.ReadAsStringAsync();
 
-            return new ContentResult
-            {
-                StatusCode = (int)reponse.StatusCode,
-                Content = contenu,
-                ContentType = "application/json"
-            };
+            ServiceResult<PatientDto> result = await _patientService.AddPatient(model, token);
+
+            if (result.Errors != null)
+                return StatusCode(result.StatusCode, result.Errors);
+
+            return Ok(result.Data);
         }
 
         /// <summary>
@@ -63,15 +59,12 @@ namespace Factory.Controllers
         {
             string token = Request.Headers.Authorization.ToString();
 
-            HttpResponseMessage reponse = await _patientService.UpdatePatient(model, id, token);
-            string contenu = await reponse.Content.ReadAsStringAsync();
+            ServiceResult<PatientDto> result = await _patientService.UpdatePatient(model, id, token);
 
-            return new ContentResult
-            {
-                StatusCode = (int)reponse.StatusCode,
-                Content = contenu,
-                ContentType = "application/json"
-            };
+            if (result.Errors != null)
+                return StatusCode(result.StatusCode, result.Errors);
+
+            return Ok(result.Data);
         }
 
     }

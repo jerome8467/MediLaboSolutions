@@ -1,7 +1,10 @@
-﻿using Factory.Engine.Enums;
+﻿using Factory.Engine.Dto.Historic;
+using Factory.Engine.Enums;
 
-namespace Factory.Engine.Dto
+namespace Factory.Engine.Dto.Patient
 {
+
+    // OUT : patient file for Praticien (patient + notes + diabetes risk), sent to the Front
     public class PatientForPraticienDto : PatientDto
     {
         public List<NoteDto>? Historics {  get; set; }

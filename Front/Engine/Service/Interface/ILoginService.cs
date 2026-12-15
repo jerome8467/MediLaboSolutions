@@ -1,4 +1,4 @@
-﻿using Front.Engine.Dto;
+﻿using Front.Engine.Dto.Error;
 using Front.Engine.Service.Result;
 using Front.Models;
 using System.Security.Claims;

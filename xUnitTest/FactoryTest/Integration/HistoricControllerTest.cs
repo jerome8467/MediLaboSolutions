@@ -1,4 +1,5 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.Error;
+using Factory.Engine.Dto.Historic;
 using Factory.Engine.Models.Historic;
 using FactoryTest.Integration.Outils;
 using System.Net;
@@ -96,12 +97,13 @@ namespace FactoryTest.Integration
 
             // ACT
             HttpResponseMessage response = await client.PostAsJsonAsync("/Historic/Create", model, TestContext.Current.CancellationToken);
-            string content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            List<ErrorDto>? errors = await response.Content.ReadFromJsonAsync<List<ErrorDto>>(TestContext.Current.CancellationToken);
 
             // ASSERT
-            _output.WriteLine($"{(int)response.StatusCode} - {content}");
+            _output.WriteLine($"{(int)response.StatusCode} - {errors?[0].Field} - {errors?[0].Message}");
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
-            Assert.Contains("Patient introuvable.", content);
+            Assert.NotNull(errors);
+            Assert.Equal("Patient introuvable.", errors![0].Message);
         }
 
         [Fact]
@@ -137,12 +139,13 @@ namespace FactoryTest.Integration
 
             // ACT
             HttpResponseMessage response = await client.PutAsJsonAsync("/Historic/Update/abc", model, TestContext.Current.CancellationToken);
-            string content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            List<ErrorDto>? errors = await response.Content.ReadFromJsonAsync<List<ErrorDto>>(TestContext.Current.CancellationToken);
 
             // ASSERT
-            _output.WriteLine($"{(int)response.StatusCode} - {content}");
+            _output.WriteLine($"{(int)response.StatusCode} - {errors?[0].Field} - {errors?[0].Message}");
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-            Assert.Contains("L'identifiant de la note est invalide.", content);
+            Assert.NotNull(errors);
+            Assert.Equal("L'identifiant de la note est invalide.", errors![0].Message);
         }
 
         [Fact]
@@ -157,12 +160,13 @@ namespace FactoryTest.Integration
 
             // ACT
             HttpResponseMessage response = await client.PutAsJsonAsync("/Historic/Update/6759a1f2c3d4e5f6012345ff", model, TestContext.Current.CancellationToken);
-            string content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            List<ErrorDto>? errors = await response.Content.ReadFromJsonAsync<List<ErrorDto>>(TestContext.Current.CancellationToken);
 
             // ASSERT
-            _output.WriteLine($"{(int)response.StatusCode} - {content}");
+            _output.WriteLine($"{(int)response.StatusCode} - {errors?[0].Field} - {errors?[0].Message}");
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
-            Assert.Contains("Note introuvable.", content);
+            Assert.NotNull(errors);
+            Assert.Equal("Note introuvable.", errors![0].Message);
         }
     }
 }

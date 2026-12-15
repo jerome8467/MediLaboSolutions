@@ -1,9 +1,11 @@
-﻿using Factory.Engine.Models.Historic;
+﻿using Factory.Engine.Dto.Historic;
+using Factory.Engine.Models.Historic;
+using Factory.Engine.Service.Result;
 
 namespace Factory.Engine.Service.Interface
 {
     public interface IHistoricOrchestratorService
     {
-        Task<HttpResponseMessage> CreateNoteAfterCheckPatientId(NoteModel model, string token);
+        Task<ServiceResult<NoteDto>> CreateNoteAfterCheckPatientId(NoteModel model, string token);
     }
 }

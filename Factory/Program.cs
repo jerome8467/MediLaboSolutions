@@ -32,6 +32,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddTransient<IOutgoingCallLogger, OutgoingCallLogger>();
+builder.Services.AddTransient<IErrorService, ErrorService>();
 
 builder.Services.AddHttpClient<IPatientService, PatientService>(client =>
 {

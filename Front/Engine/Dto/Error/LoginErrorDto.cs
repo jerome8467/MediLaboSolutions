@@ -1,4 +1,4 @@
-﻿namespace Front.Engine.Dto
+﻿namespace Front.Engine.Dto.Error
 {
     public class LoginErrorDto
     {

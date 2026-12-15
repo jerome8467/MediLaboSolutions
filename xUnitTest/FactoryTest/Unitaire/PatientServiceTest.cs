@@ -1,14 +1,13 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.Patient;
 using Factory.Engine.Enums;
 using Factory.Engine.Models.Patient;
 using Factory.Engine.Service;
 using Factory.Engine.Service.Interface;
+using Factory.Engine.Service.Result;
 using Factory.Logger;
 using FactoryTest.FalseService.Patients;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging.Abstractions;
-using System.Net;
-using System.Net.Http.Json;
 
 namespace FactoryTest.Unitaire
 {
@@ -29,7 +28,7 @@ namespace FactoryTest.Unitaire
 
             IOutgoingCallLogger logger = new OutgoingCallLogger(NullLogger<OutgoingCallLogger>.Instance, new HttpContextAccessor());
 
-            _patientService = new PatientService(httpClient, logger);
+            _patientService = new PatientService(httpClient, logger, new ErrorService(), NullLogger<PatientService>.Instance);
         }
 
         [Fact]
@@ -42,15 +41,33 @@ namespace FactoryTest.Unitaire
                 PageSize = 10
             };
 
+            // Expected age of Claire Morel, born on 22/03/1984
+            DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+            int expectedAge = today.Year - 1984;
+            if (new DateOnly(1984, 3, 22) > today.AddYears(-expectedAge))
+                expectedAge = expectedAge - 1;
+
             // ACT
-            HttpResponseMessage result = await _patientService.GetAllPatients(filtre, _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<PatientsListDto> result = await _patientService.GetAllPatients(filtre, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
-            Assert.Contains("Morel", content);
-            Assert.Contains("Garnier", content);
+            foreach (PatientsListDto.PatientItem patient in result.Data!.Patients)
+            {
+                _output.WriteLine($"{patient.Id} - {patient.Initials} - {patient.FirstName} - {patient.LastName} - {patient.Birthday} - {patient.Age} ans - {patient.Gender.GenderTitle}");
+            }
+            _output.WriteLine($"TotalCount : {result.Data.TotalCount} - TotalPages : {result.Data.TotalPages}");
+
+            Assert.Null(result.Errors);
+            Assert.Equal(2, result.Data.Patients.Count);
+            Assert.Equal(2, result.Data.TotalCount);
+            Assert.Equal(1, result.Data.TotalPages);
+
+            PatientsListDto.PatientItem claire = result.Data.Patients[0];
+            Assert.Equal("Morel", claire.LastName);
+            Assert.Equal("CM", claire.Initials);
+            Assert.Equal(expectedAge, claire.Age);
+
+            Assert.Equal("JG", result.Data.Patients[1].Initials);
         }
 
         [Fact]
@@ -63,25 +80,28 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _patientService.GetAllPatients(filtre, _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<PatientsListDto> result = await _patientService.GetAllPatients(filtre, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
-            Assert.Contains("Patient introuvable.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(404, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Single(result.Errors!);
+            Assert.Null(result.Errors![0].Field);
+            Assert.Equal("Patient introuvable.", result.Errors[0].Message);
         }
 
         [Fact]
         public async Task Service_GetPatientById()
         {
             // ACT
-            HttpResponseMessage result = await _patientService.GetPatientById(3, _token);
-            PatientDto? patient = await result.Content.ReadFromJsonAsync<PatientDto>(TestContext.Current.CancellationToken);
+            ServiceResult<PatientDto> result = await _patientService.GetPatientById(3, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle}");
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+            PatientDto? patient = result.Data;
+            _output.WriteLine($"{patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle}");
+            Assert.Null(result.Errors);
             Assert.NotNull(patient);
             Assert.Equal("Renard", patient!.LastName);
             Assert.Equal(new DateOnly(1990, 7, 14), patient.Birthday);
@@ -92,13 +112,14 @@ namespace FactoryTest.Unitaire
         public async Task Service_GetPatientById_NotFound()
         {
             // ACT
-            HttpResponseMessage result = await _patientService.GetPatientById(99, _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<PatientDto> result = await _patientService.GetPatientById(99, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
-            Assert.Contains("Patient introuvable.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(404, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("Patient introuvable.", result.Errors![0].Message);
         }
 
         [Fact]
@@ -116,12 +137,12 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _patientService.AddPatient(model, _token);
-            PatientDto? patient = await result.Content.ReadFromJsonAsync<PatientDto>(TestContext.Current.CancellationToken);
+            ServiceResult<PatientDto> result = await _patientService.AddPatient(model, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle}");
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+            PatientDto? patient = result.Data;
+            _output.WriteLine($"{patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle}");
+            Assert.Null(result.Errors);
             Assert.NotNull(patient);
             Assert.Equal(3, patient!.Id);
         }
@@ -139,13 +160,15 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _patientService.AddPatient(model, _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<PatientDto> result = await _patientService.AddPatient(model, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.BadRequest, result.StatusCode);
-            Assert.Contains("Le nom est obligatoire.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(400, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("LastName", result.Errors![0].Field);
+            Assert.Equal("Le nom est obligatoire.", result.Errors[0].Message);
         }
 
         [Fact]
@@ -163,12 +186,12 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _patientService.UpdatePatient(model, 3, _token);
-            PatientDto? patient = await result.Content.ReadFromJsonAsync<PatientDto>(TestContext.Current.CancellationToken);
+            ServiceResult<PatientDto> result = await _patientService.UpdatePatient(model, 3, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle}");
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+            PatientDto? patient = result.Data;
+            _output.WriteLine($"{patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle}");
+            Assert.Null(result.Errors);
             Assert.NotNull(patient);
             Assert.Equal("5 Rue des Lilas, 69003 Lyon", patient!.Address);
         }
@@ -186,13 +209,15 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _patientService.UpdatePatient(model, 3, _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<PatientDto> result = await _patientService.UpdatePatient(model, 3, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.BadRequest, result.StatusCode);
-            Assert.Contains("Le nom est obligatoire.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(400, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("LastName", result.Errors![0].Field);
+            Assert.Equal("Le nom est obligatoire.", result.Errors[0].Message);
         }
 
         [Fact]
@@ -208,13 +233,14 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _patientService.UpdatePatient(model, 99, _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<PatientDto> result = await _patientService.UpdatePatient(model, 99, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
-            Assert.Contains("Patient introuvable.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(404, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("Patient introuvable.", result.Errors![0].Message);
         }
     }
 }

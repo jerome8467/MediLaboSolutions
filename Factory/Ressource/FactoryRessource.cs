@@ -16,6 +16,14 @@ namespace Factory.Ressource
         {
             get { return resourceManager.GetString("InvalidResponseDiabete", cultureInfo) ?? string.Empty; }
         }
+        public static string UnexpectedError
+        {
+            get { return resourceManager.GetString("UnexpectedError", cultureInfo) ?? string.Empty; }
+        }
+        public static string InvalidResponseHistoric
+        {
+            get { return resourceManager.GetString("InvalidResponseHistoric", cultureInfo) ?? string.Empty; }
+        }
 
     }
 }

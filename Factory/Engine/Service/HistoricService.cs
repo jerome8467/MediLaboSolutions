@@ -1,6 +1,10 @@
-﻿using Factory.Engine.Models.Historic;
+﻿using Factory.Engine.Dto.Error;
+using Factory.Engine.Dto.Historic;
+using Factory.Engine.Models.Historic;
 using Factory.Engine.Service.Interface;
+using Factory.Engine.Service.Result;
 using Factory.Logger;
+using Factory.Ressource;
 
 namespace Factory.Engine.Service
 {
@@ -8,15 +12,21 @@ namespace Factory.Engine.Service
     {
         private readonly HttpClient _httpClient;
         private readonly IOutgoingCallLogger _logger;
+        private readonly IErrorService _errorService;
+        private readonly ILogger<HistoricService> _applicationLogger;
 
-        public HistoricService(HttpClient httpClient, IOutgoingCallLogger logger)
+        public HistoricService(HttpClient httpClient, IOutgoingCallLogger logger, IErrorService errorService, ILogger<HistoricService> applicationLogger)
         {
             _httpClient = httpClient;
             _logger = logger;
+            _errorService = errorService;
+            _applicationLogger = applicationLogger;
         }
 
-        public async Task<HttpResponseMessage> GetAllNotesByPatientId(int patientId, string token)
+        public async Task<ServiceResult<List<NoteDto>>> GetAllNotesByPatientId(int patientId, string token)
         {
+            ServiceResult<List<NoteDto>> result = new ServiceResult<List<NoteDto>>();
+
             string url = "Historic/GetNotesByPatientId/" + patientId;
 
             HttpRequestMessage requete = new HttpRequestMessage(HttpMethod.Get, url);
@@ -26,11 +36,32 @@ namespace Factory.Engine.Service
 
             await _logger.LogCall("Historic", url, reponse);
 
-            return reponse;
+            // ERRORS
+            if (!reponse.IsSuccessStatusCode)
+            {
+                result.StatusCode = (int)reponse.StatusCode;
+                result.Errors = await _errorService.ConvertErrors(reponse);
+                return result;
+            }
+
+            // An empty list [] is a normal answer (patient without note), null is not
+            List<NoteDto>? notes = await reponse.Content.ReadFromJsonAsync<List<NoteDto>>();
+            if (notes == null)
+            {
+                result.StatusCode = 500;
+                result.Errors = new List<ErrorDto> { new ErrorDto { Message = FactoryRessource.UnexpectedError } };
+                _applicationLogger.LogError(FactoryRessource.InvalidResponseHistoric);
+                return result;
+            }
+
+            result.Data = notes;
+            return result;
         }
 
-        public async Task<HttpResponseMessage> AddNote(NoteModel model, string token)
+        public async Task<ServiceResult<NoteDto>> AddNote(NoteModel model, string token)
         {
+            ServiceResult<NoteDto> result = new ServiceResult<NoteDto>();
+
             string url = "Historic/Create";
 
             HttpRequestMessage requete = new HttpRequestMessage(HttpMethod.Post, url);
@@ -41,11 +72,31 @@ namespace Factory.Engine.Service
 
             await _logger.LogCall("Historic", url, reponse);
 
-            return reponse;
+            // ERRORS
+            if (!reponse.IsSuccessStatusCode)
+            {
+                result.StatusCode = (int)reponse.StatusCode;
+                result.Errors = await _errorService.ConvertErrors(reponse);
+                return result;
+            }
+
+            NoteDto? noteDto = await reponse.Content.ReadFromJsonAsync<NoteDto>();
+            if (noteDto == null)
+            {
+                result.StatusCode = 500;
+                result.Errors = new List<ErrorDto> { new ErrorDto { Message = FactoryRessource.UnexpectedError } };
+                _applicationLogger.LogError(FactoryRessource.InvalidResponseHistoric);
+                return result;
+            }
+
+            result.Data = noteDto;
+            return result;
         }
 
-        public async Task<HttpResponseMessage> UpdateNote(NoteModelForUpdate model, string noteId, string token)
+        public async Task<ServiceResult<NoteDto>> UpdateNote(NoteModelForUpdate model, string noteId, string token)
         {
+            ServiceResult<NoteDto> result = new ServiceResult<NoteDto>();
+
             string url = "Historic/Update/" + noteId;
 
             HttpRequestMessage requete = new HttpRequestMessage(HttpMethod.Put, url);
@@ -56,7 +107,25 @@ namespace Factory.Engine.Service
 
             await _logger.LogCall("Historic", url, reponse);
 
-            return reponse;
+            // ERRORS
+            if (!reponse.IsSuccessStatusCode)
+            {
+                result.StatusCode = (int)reponse.StatusCode;
+                result.Errors = await _errorService.ConvertErrors(reponse);
+                return result;
+            }
+
+            NoteDto? noteDto = await reponse.Content.ReadFromJsonAsync<NoteDto>();
+            if (noteDto == null)
+            {
+                result.StatusCode = 500;
+                result.Errors = new List<ErrorDto> { new ErrorDto { Message = FactoryRessource.UnexpectedError } };
+                _applicationLogger.LogError(FactoryRessource.InvalidResponseHistoric);
+                return result;
+            }
+
+            result.Data = noteDto;
+            return result;
         }
 
     }

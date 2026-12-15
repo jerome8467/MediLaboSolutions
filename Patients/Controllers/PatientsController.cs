@@ -37,7 +37,7 @@ namespace Patients.Controllers
                     return BadRequest(patients.Errors);
             }
 
-            return Ok(new { patients = patients.Data, TotalPages = patients.TotalPages });
+            return Ok(new { patients = patients.Data, TotalPages = patients.TotalPages, TotalCount = patients.TotalCount });
          }
 
         /// <summary>

@@ -16,7 +16,7 @@ namespace FactoryTest.FalseService.Patients
                         "{\"patients\":[" +
                         "{\"id\":1,\"firstName\":\"Claire\",\"lastName\":\"Morel\",\"birthday\":\"1984-03-22\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"address\":\"12 Rue Victor Hugo, 69002 Lyon\",\"phoneNumber\":\"+33 6 45 12 78 90\"}," +
                         "{\"id\":2,\"firstName\":\"Julien\",\"lastName\":\"Garnier\",\"birthday\":\"1979-11-05\",\"gender\":{\"genderValue\":1,\"genderTitle\":\"Homme\"},\"address\":null,\"phoneNumber\":null}" +
-                        "],\"totalPages\":1}",
+                        "],\"totalPages\":1,\"totalCount\":2}",
                         Encoding.UTF8, "application/json")
                 },
 

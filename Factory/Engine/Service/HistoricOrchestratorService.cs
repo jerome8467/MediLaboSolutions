@@ -1,5 +1,8 @@
-﻿using Factory.Engine.Models.Historic;
+﻿using Factory.Engine.Dto.Historic;
+using Factory.Engine.Dto.Patient;
+using Factory.Engine.Models.Historic;
 using Factory.Engine.Service.Interface;
+using Factory.Engine.Service.Result;
 
 
 namespace Factory.Engine.Service
@@ -16,19 +19,21 @@ namespace Factory.Engine.Service
             _patientService = patientService;
         }
 
-        public async Task<HttpResponseMessage> CreateNoteAfterCheckPatientId(NoteModel model, string token)
+        public async Task<ServiceResult<NoteDto>> CreateNoteAfterCheckPatientId(NoteModel model, string token)
         {
             if (model.PatientId != null)
             {
-                HttpResponseMessage responsePatient = await _patientService.GetPatientById(model.PatientId.Value, token);
-                if (!responsePatient.IsSuccessStatusCode)
+                ServiceResult<PatientDto> resultPatient = await _patientService.GetPatientById(model.PatientId.Value, token);
+                if (resultPatient.Errors != null)
                 {
-                    return responsePatient;
+                    ServiceResult<NoteDto> result = new ServiceResult<NoteDto>();
+                    result.StatusCode = resultPatient.StatusCode;
+                    result.Errors = resultPatient.Errors;
+                    return result;
                 }
             }
 
-            HttpResponseMessage reponse = await _historicService.AddNote(model, token);
-            return reponse;
+            return await _historicService.AddNote(model, token);
 
         }
     }

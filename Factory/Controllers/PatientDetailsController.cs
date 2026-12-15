@@ -1,4 +1,4 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.Patient;
 using Factory.Engine.Service.Interface;
 using Factory.Engine.Service.Result;
 using Microsoft.AspNetCore.Authorization;
@@ -30,14 +30,9 @@ namespace Factory.Controllers
 
             ServiceResult<PatientDto> result = await _patientDetails.GetPatientDetailsById(id, role, token);
             
-            if(result.Error != null)
+            if(result.Errors != null)
             {
-                return new ContentResult
-                {
-                    StatusCode = result.StatusCode,
-                    Content = result.Error,
-                    ContentType = "application/json"
-                };
+                return StatusCode(result.StatusCode, result.Errors);
             }
 
             return Ok(result.Data);

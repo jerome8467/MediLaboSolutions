@@ -1,4 +1,5 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.Error;
+using Factory.Engine.Dto.Patient;
 using Factory.Engine.Enums;
 using Factory.Engine.Models.Patient;
 using FactoryTest.Integration.Outils;
@@ -46,13 +47,18 @@ namespace FactoryTest.Integration
 
             // ACT
             HttpResponseMessage response = await client.GetAsync("/Patients/GetByList", TestContext.Current.CancellationToken);
-            string content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            PatientsListDto? patientsList = await response.Content.ReadFromJsonAsync<PatientsListDto>(TestContext.Current.CancellationToken);
 
             // ASSERT
-            _output.WriteLine($"{(int)response.StatusCode} - {content}");
+            foreach (PatientsListDto.PatientItem patient in patientsList!.Patients)
+            {
+                _output.WriteLine($"{(int)response.StatusCode} - {patient.Id} - {patient.Initials} - {patient.FirstName} - {patient.LastName} - {patient.Age} ans");
+            }
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.Contains("Morel", content);
-            Assert.Contains("Garnier", content);
+            Assert.Equal(2, patientsList.TotalCount);
+            Assert.Equal("Morel", patientsList.Patients[0].LastName);
+            Assert.Equal("CM", patientsList.Patients[0].Initials);
+            Assert.Equal("Garnier", patientsList.Patients[1].LastName);
         }
 
         [Fact]
@@ -63,12 +69,14 @@ namespace FactoryTest.Integration
 
             // ACT
             HttpResponseMessage response = await client.GetAsync("/Patients/GetByList?LastName=Lefebvre", TestContext.Current.CancellationToken);
-            string content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            List<ErrorDto>? errors = await response.Content.ReadFromJsonAsync<List<ErrorDto>>(TestContext.Current.CancellationToken);
 
             // ASSERT
-            _output.WriteLine($"{(int)response.StatusCode} - {content}");
+            _output.WriteLine($"{(int)response.StatusCode} - {errors?[0].Field} - {errors?[0].Message}");
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
-            Assert.Contains("Patient introuvable.", content);
+            Assert.NotNull(errors);
+            Assert.Null(errors![0].Field);
+            Assert.Equal("Patient introuvable.", errors[0].Message);
         }
 
         [Fact]
@@ -110,12 +118,14 @@ namespace FactoryTest.Integration
 
             // ACT
             HttpResponseMessage response = await client.PostAsJsonAsync("/Patients/Create", model, TestContext.Current.CancellationToken);
-            string content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            List<ErrorDto>? errors = await response.Content.ReadFromJsonAsync<List<ErrorDto>>(TestContext.Current.CancellationToken);
 
             // ASSERT
-            _output.WriteLine($"{(int)response.StatusCode} - {content}");
+            _output.WriteLine($"{(int)response.StatusCode} - {errors?[0].Field} - {errors?[0].Message}");
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-            Assert.Contains("Le nom est obligatoire.", content);
+            Assert.NotNull(errors);
+            Assert.Equal("LastName", errors![0].Field);
+            Assert.Equal("Le nom est obligatoire.", errors[0].Message);
         }
 
         [Fact]
@@ -158,12 +168,13 @@ namespace FactoryTest.Integration
 
             // ACT
             HttpResponseMessage response = await client.PutAsJsonAsync("/Patients/Update/99", model, TestContext.Current.CancellationToken);
-            string content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            List<ErrorDto>? errors = await response.Content.ReadFromJsonAsync<List<ErrorDto>>(TestContext.Current.CancellationToken);
 
             // ASSERT
-            _output.WriteLine($"{(int)response.StatusCode} - {content}");
+            _output.WriteLine($"{(int)response.StatusCode} - {errors?[0].Field} - {errors?[0].Message}");
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
-            Assert.Contains("Patient introuvable.", content);
+            Assert.NotNull(errors);
+            Assert.Equal("Patient introuvable.", errors![0].Message);
         }
     }
 }

@@ -1,14 +1,13 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.Historic;
 using Factory.Engine.Models.Historic;
 using Factory.Engine.Service;
 using Factory.Engine.Service.Interface;
+using Factory.Engine.Service.Result;
 using Factory.Logger;
 using FactoryTest.FalseService.Historic;
 using FactoryTest.FalseService.Patients;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging.Abstractions;
-using System.Net;
-using System.Net.Http.Json;
 
 namespace FactoryTest.Unitaire
 {
@@ -23,6 +22,7 @@ namespace FactoryTest.Unitaire
             _output = output;
 
             IOutgoingCallLogger logger = new OutgoingCallLogger(NullLogger<OutgoingCallLogger>.Instance, new HttpContextAccessor());
+            IErrorService errorService = new ErrorService();
 
             HttpClient historicClient = new HttpClient(new FalseHistoricService())
             {
@@ -33,8 +33,8 @@ namespace FactoryTest.Unitaire
                 BaseAddress = new Uri("http://localhost/")
             };
 
-            IHistoricService historicService = new HistoricService(historicClient, logger);
-            IPatientService patientService = new PatientService(patientsClient, logger);
+            IHistoricService historicService = new HistoricService(historicClient, logger, errorService, NullLogger<HistoricService>.Instance);
+            IPatientService patientService = new PatientService(patientsClient, logger, errorService, NullLogger<PatientService>.Instance);
 
             _historicOrchestratorService = new HistoricOrchestratorService(historicService, patientService);
         }
@@ -50,12 +50,12 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _historicOrchestratorService.CreateNoteAfterCheckPatientId(model, _token);
-            NoteDto? note = await result.Content.ReadFromJsonAsync<NoteDto>(TestContext.Current.CancellationToken);
+            ServiceResult<NoteDto> result = await _historicOrchestratorService.CreateNoteAfterCheckPatientId(model, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {note?.Id} - {note?.PatientId} - {note?.CreationDate} - {note?.ModificationDate} - {note?.Commentary}");
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+            NoteDto? note = result.Data;
+            _output.WriteLine($"{note?.Id} - {note?.PatientId} - {note?.CreationDate} - {note?.ModificationDate} - {note?.Commentary}");
+            Assert.Null(result.Errors);
             Assert.NotNull(note);
             Assert.Equal(3, note!.PatientId);
             Assert.Null(note.ModificationDate);
@@ -72,13 +72,14 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _historicOrchestratorService.CreateNoteAfterCheckPatientId(model, _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<NoteDto> result = await _historicOrchestratorService.CreateNoteAfterCheckPatientId(model, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
-            Assert.Contains("Patient introuvable.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(404, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("Patient introuvable.", result.Errors![0].Message);
         }
 
         [Fact]
@@ -92,13 +93,15 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _historicOrchestratorService.CreateNoteAfterCheckPatientId(model, _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<NoteDto> result = await _historicOrchestratorService.CreateNoteAfterCheckPatientId(model, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.BadRequest, result.StatusCode);
-            Assert.Contains("La note est obligatoire.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(400, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("Commentary", result.Errors![0].Field);
+            Assert.Equal("La note est obligatoire.", result.Errors[0].Message);
         }
     }
 }

@@ -1,13 +1,12 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.Historic;
 using Factory.Engine.Models.Historic;
 using Factory.Engine.Service;
 using Factory.Engine.Service.Interface;
+using Factory.Engine.Service.Result;
 using Factory.Logger;
 using FactoryTest.FalseService.Historic;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging.Abstractions;
-using System.Net;
-using System.Net.Http.Json;
 
 namespace FactoryTest.Unitaire
 {
@@ -28,22 +27,22 @@ namespace FactoryTest.Unitaire
 
             IOutgoingCallLogger logger = new OutgoingCallLogger(NullLogger<OutgoingCallLogger>.Instance, new HttpContextAccessor());
 
-            _historicService = new HistoricService(httpClient, logger);
+            _historicService = new HistoricService(httpClient, logger, new ErrorService(), NullLogger<HistoricService>.Instance);
         }
 
         [Fact]
         public async Task Service_GetAllNotesByPatientId()
         {
             // ACT
-            HttpResponseMessage result = await _historicService.GetAllNotesByPatientId(3, _token);
-            List<NoteDto>? notes = await result.Content.ReadFromJsonAsync<List<NoteDto>>(TestContext.Current.CancellationToken);
+            ServiceResult<List<NoteDto>> result = await _historicService.GetAllNotesByPatientId(3, _token);
 
             // ASSERT
+            List<NoteDto>? notes = result.Data;
             foreach (NoteDto note in notes!)
             {
-                _output.WriteLine($"{(int)result.StatusCode} - {note.Id} - {note.PatientId} - {note.CreationDate} - {note.Commentary}");
+                _output.WriteLine($"{note.Id} - {note.PatientId} - {note.CreationDate} - {note.Commentary}");
             }
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+            Assert.Null(result.Errors);
             Assert.Equal(2, notes.Count);
             Assert.Contains(notes, n => n.Commentary == "Bilan sanguin : cholestérol légèrement élevé.");
         }
@@ -52,14 +51,13 @@ namespace FactoryTest.Unitaire
         public async Task Service_GetAllNotesByPatientId_NoNote()
         {
             // ACT
-            HttpResponseMessage result = await _historicService.GetAllNotesByPatientId(99, _token);
-            List<NoteDto>? notes = await result.Content.ReadFromJsonAsync<List<NoteDto>>(TestContext.Current.CancellationToken);
+            ServiceResult<List<NoteDto>> result = await _historicService.GetAllNotesByPatientId(99, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {notes?.Count} note(s)");
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
-            Assert.NotNull(notes);
-            Assert.Empty(notes!);
+            _output.WriteLine($"{result.Data?.Count} note(s)");
+            Assert.Null(result.Errors);
+            Assert.NotNull(result.Data);
+            Assert.Empty(result.Data!);
         }
 
         [Fact]
@@ -73,12 +71,12 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _historicService.AddNote(model, _token);
-            NoteDto? note = await result.Content.ReadFromJsonAsync<NoteDto>(TestContext.Current.CancellationToken);
+            ServiceResult<NoteDto> result = await _historicService.AddNote(model, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {note?.Id} - {note?.PatientId} - {note?.CreationDate} - {note?.ModificationDate} - {note?.Commentary}");
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+            NoteDto? note = result.Data;
+            _output.WriteLine($"{note?.Id} - {note?.PatientId} - {note?.CreationDate} - {note?.ModificationDate} - {note?.Commentary}");
+            Assert.Null(result.Errors);
             Assert.NotNull(note);
             Assert.False(string.IsNullOrEmpty(note!.Id));
             Assert.Equal(3, note.PatientId);
@@ -96,13 +94,15 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _historicService.AddNote(model, _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<NoteDto> result = await _historicService.AddNote(model, _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.BadRequest, result.StatusCode);
-            Assert.Contains("La note est obligatoire.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(400, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("Commentary", result.Errors![0].Field);
+            Assert.Equal("La note est obligatoire.", result.Errors[0].Message);
         }
 
         [Fact]
@@ -115,12 +115,12 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _historicService.UpdateNote(model, "6759a1f2c3d4e5f601234567", _token);
-            NoteDto? note = await result.Content.ReadFromJsonAsync<NoteDto>(TestContext.Current.CancellationToken);
+            ServiceResult<NoteDto> result = await _historicService.UpdateNote(model, "6759a1f2c3d4e5f601234567", _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {note?.Id} - {note?.PatientId} - {note?.CreationDate} - {note?.ModificationDate} - {note?.Commentary}");
-            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+            NoteDto? note = result.Data;
+            _output.WriteLine($"{note?.Id} - {note?.PatientId} - {note?.CreationDate} - {note?.ModificationDate} - {note?.Commentary}");
+            Assert.Null(result.Errors);
             Assert.NotNull(note);
             Assert.Equal("Cholestérol élevé confirmé, régime alimentaire prescrit.", note!.Commentary);
             Assert.NotNull(note.ModificationDate);
@@ -136,13 +136,15 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _historicService.UpdateNote(model, "6759a1f2c3d4e5f601234567", _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<NoteDto> result = await _historicService.UpdateNote(model, "6759a1f2c3d4e5f601234567", _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.BadRequest, result.StatusCode);
-            Assert.Contains("La note est obligatoire.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(400, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("Commentary", result.Errors![0].Field);
+            Assert.Equal("La note est obligatoire.", result.Errors[0].Message);
         }
 
         [Fact]
@@ -155,13 +157,15 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _historicService.UpdateNote(model, "abc", _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<NoteDto> result = await _historicService.UpdateNote(model, "abc", _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.BadRequest, result.StatusCode);
-            Assert.Contains("L'identifiant de la note est invalide.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(400, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Null(result.Errors![0].Field);
+            Assert.Equal("L'identifiant de la note est invalide.", result.Errors[0].Message);
         }
 
         [Fact]
@@ -174,13 +178,14 @@ namespace FactoryTest.Unitaire
             };
 
             // ACT
-            HttpResponseMessage result = await _historicService.UpdateNote(model, "6759a1f2c3d4e5f6012345ff", _token);
-            string content = await result.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            ServiceResult<NoteDto> result = await _historicService.UpdateNote(model, "6759a1f2c3d4e5f6012345ff", _token);
 
             // ASSERT
-            _output.WriteLine($"{(int)result.StatusCode} - {content}");
-            Assert.Equal(HttpStatusCode.NotFound, result.StatusCode);
-            Assert.Contains("Note introuvable.", content);
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(404, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("Note introuvable.", result.Errors![0].Message);
         }
     }
 }

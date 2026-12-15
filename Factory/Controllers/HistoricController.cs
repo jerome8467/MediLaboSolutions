@@ -1,5 +1,7 @@
-﻿using Factory.Engine.Models.Historic;
+﻿using Factory.Engine.Dto.Historic;
+using Factory.Engine.Models.Historic;
 using Factory.Engine.Service.Interface;
+using Factory.Engine.Service.Result;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,15 +29,12 @@ namespace Factory.Controllers
         {
             string token = Request.Headers.Authorization.ToString();
 
-            HttpResponseMessage reponse = await _historicFactoryService.CreateNoteAfterCheckPatientId(model, token);
-            string contenu = await reponse.Content.ReadAsStringAsync();
+            ServiceResult<NoteDto> result = await _historicFactoryService.CreateNoteAfterCheckPatientId(model, token);
 
-            return new ContentResult
-            {
-                StatusCode = (int)reponse.StatusCode,
-                Content = contenu,
-                ContentType = "application/json"
-            };
+            if (result.Errors != null)
+                return StatusCode(result.StatusCode, result.Errors);
+
+            return Ok(result.Data);
         }
 
         /// <summary>
@@ -46,15 +45,12 @@ namespace Factory.Controllers
         {
             string token = Request.Headers.Authorization.ToString();
 
-            HttpResponseMessage reponse = await _historicService.UpdateNote(model, noteId, token);
-            string contenu = await reponse.Content.ReadAsStringAsync();
+            ServiceResult<NoteDto> result = await _historicService.UpdateNote(model, noteId, token);
 
-            return new ContentResult
-            {
-                StatusCode = (int)reponse.StatusCode,
-                Content = contenu,
-                ContentType = "application/json"
-            };
+            if (result.Errors != null)
+                return StatusCode(result.StatusCode, result.Errors);
+
+            return Ok(result.Data);
         }
 
     }

@@ -1,4 +1,8 @@
 ﻿@using Front.Engine.Dto
+@using Microsoft.Extensions.Hosting
+@using Microsoft.Extensions.Configuration
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Environment
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @model LoginViewModel
 @{
     ViewData["Title"] = "Connexion";
@@ -40,4 +44,42 @@
 
     <button type="submit" class="ml-btn ml-btn-primary" style="height: 48px; margin-top: 4px">Se connecter</button>
 
+    @if (Environment.IsDevelopment())
+    {
+        <div class="ml-demo">
+            <span class="ml-overline">Comptes de démonstration</span>
+            <div class="ml-demo-accounts">
+                @foreach (IConfigurationSection account in Configuration.GetSection("DemoAccounts").GetChildren())
+                {
+                    <button type="button" class="ml-demo-chip"
+                            data-username="@account["Username"]"
+                            data-password="@account["Password"]">
+                        @account["Username"] · @account["Role"]
+                    </button>
+                }
+            </div>
+        </div>
+    }
+
 </form>
+
+@section Scripts {
+    <script>
+        // Fill the login form with the selected demonstration account
+        document.querySelectorAll('.ml-demo-chip').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                const usernameInput = document.getElementById('Username');
+                const passwordInput = document.getElementById('Password');
+
+                if (chip instanceof HTMLElement) {
+                    if (usernameInput instanceof HTMLInputElement) {
+                        usernameInput.value = chip.dataset.username ?? '';
+                    }
+                    if (passwordInput instanceof HTMLInputElement) {
+                        passwordInput.value = chip.dataset.password ?? '';
+                    }
+                }
+            });
+        });
+    </script>
+}

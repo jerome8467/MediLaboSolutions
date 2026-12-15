@@ -1,9 +1,10 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.DiabetesAlgorithm;
+using Factory.Engine.Dto.Historic;
+using Factory.Engine.Dto.Patient;
 using Factory.Engine.Models;
 using Factory.Engine.Service.Interface;
 using Factory.Engine.Service.Result;
-using Factory.Ressource;
-using static Factory.Engine.Dto.PatientForPraticienDto;
+using static Factory.Engine.Dto.Patient.PatientForPraticienDto;
 
 namespace Factory.Engine.Service
 {
@@ -13,14 +14,12 @@ namespace Factory.Engine.Service
         private readonly IPatientService _patientService;
         private readonly IHistoricService _historicService;
         private readonly IDiabetesAlgorithmService _diabeteService;
-        private readonly ILogger<PatientDetailsOrchestratorService> _logger;
 
-        public PatientDetailsOrchestratorService(IPatientService patientService, IHistoricService historicService, IDiabetesAlgorithmService diabeteService, ILogger<PatientDetailsOrchestratorService> logger)
+        public PatientDetailsOrchestratorService(IPatientService patientService, IHistoricService historicService, IDiabetesAlgorithmService diabeteService)
         {
             _patientService = patientService;
             _historicService = historicService;
             _diabeteService = diabeteService;
-            _logger = logger;
         }
 
         public async Task<ServiceResult<PatientDto>> GetPatientDetailsById(int id, string role, string token)
@@ -28,45 +27,34 @@ namespace Factory.Engine.Service
             ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();
 
             // PATIENT
-            HttpResponseMessage responsePatient = await _patientService.GetPatientById(id, token);
-            if (!responsePatient.IsSuccessStatusCode)
+            ServiceResult<PatientDto> resultPatient = await _patientService.GetPatientById(id, token);
+            if (resultPatient.Errors != null)
             {
-                result.StatusCode = (int)responsePatient.StatusCode;
-                result.Error = await responsePatient.Content.ReadAsStringAsync();
+                result.StatusCode = resultPatient.StatusCode;
+                result.Errors = resultPatient.Errors;
                 return result;
             }
 
-            PatientDto? patientDto = await responsePatient.Content.ReadFromJsonAsync<PatientDto>();
-            if (patientDto == null)
-            {
-                result.StatusCode = 500;
-                result.Error = string.Empty;
-                _logger.LogError(FactoryRessource.InvalidResponsePatient);
-                return result;   
-            }
+            PatientDto patientDto = resultPatient.Data!;
 
             if (role == "Praticien")
             {
 
                 // HISTORIC
-                HttpResponseMessage reponseHistoric = await _historicService.GetAllNotesByPatientId(id, token);
-                if (!reponseHistoric.IsSuccessStatusCode)
+                ServiceResult<List<NoteDto>> resultHistoric = await _historicService.GetAllNotesByPatientId(id, token);
+                if (resultHistoric.Errors != null)
                 {
-                    result.StatusCode = (int)reponseHistoric.StatusCode;
-                    result.Error = await reponseHistoric.Content.ReadAsStringAsync();
+                    result.StatusCode = resultHistoric.StatusCode;
+                    result.Errors = resultHistoric.Errors;
                     return result;
                 }
 
-                List<NoteDto>? historics = await reponseHistoric.Content.ReadFromJsonAsync<List<NoteDto>>();
+                List<NoteDto> historics = resultHistoric.Data!;
 
                 List<string> commentarys = new List<string>();
-
-                if(historics != null)
+                foreach (NoteDto note in historics)
                 {
-                    foreach (NoteDto note in historics)
-                    {
-                        commentarys.Add(note.Commentary);
-                    }
+                    commentarys.Add(note.Commentary);
                 }
 
                 // DIABETE
@@ -77,22 +65,15 @@ namespace Factory.Engine.Service
                     CommentaryList = commentarys
                 };
 
-                HttpResponseMessage reponseDiabete = await _diabeteService.DiabeteResultRequest(examRequest, token);
-                if (!reponseDiabete.IsSuccessStatusCode)
+                ServiceResult<ExamResultDto> resultDiabete = await _diabeteService.DiabeteResultRequest(examRequest, token);
+                if (resultDiabete.Errors != null)
                 {
-                    result.StatusCode = (int)reponseDiabete.StatusCode;
-                    result.Error = await reponseDiabete.Content.ReadAsStringAsync();
+                    result.StatusCode = resultDiabete.StatusCode;
+                    result.Errors = resultDiabete.Errors;
                     return result;
                 }
 
-                ExamResultDto? resultDto = await reponseDiabete.Content.ReadFromJsonAsync<ExamResultDto>();
-                if (resultDto == null)
-                {
-                    result.StatusCode = 500;
-                    result.Error = string.Empty;
-                    _logger.LogError(FactoryRessource.InvalidResponseDiabete);
-                    return result;
-                }
+                ExamResultDto resultDto = resultDiabete.Data!;
 
                 // RESULT
                 PatientForPraticienDto patientForPraticienDto = new PatientForPraticienDto
@@ -123,8 +104,6 @@ namespace Factory.Engine.Service
             }
 
         }
-
-
 
     }
 }

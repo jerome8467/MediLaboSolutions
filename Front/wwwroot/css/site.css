@@ -445,6 +445,43 @@ textarea.ml-input {
     color: var(--ml-text);
 }
 
+.ml-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ml-border);
+}
+
+.ml-demo-accounts {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ml-demo-chip {
+    padding: 8px 14px;
+    border: 1px solid #DDE4EC;
+    border-radius: 999px;
+    background: #FFFFFF;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ml-text);
+    cursor: pointer;
+    transition: border-color .15s, color .15s, background-color .15s;
+}
+
+    .ml-demo-chip:hover {
+        border-color: var(--ml-brand);
+        color: var(--ml-brand-dark);
+        background: #FDF3F2;
+    }
+
+    .ml-demo-chip:focus-visible {
+        outline: 3px solid rgba(212, 58, 44, .35);
+        outline-offset: 2px;
+    }
+
 /* ---------- Liste des patients : seul le tableau défile ---------- */
 
 .ml-list-card {

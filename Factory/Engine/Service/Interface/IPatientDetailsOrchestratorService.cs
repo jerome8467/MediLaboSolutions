@@ -1,4 +1,4 @@
-﻿using Factory.Engine.Dto;
+﻿using Factory.Engine.Dto.Patient;
 using Factory.Engine.Service.Result;
 
 namespace Factory.Engine.Service.Interface
