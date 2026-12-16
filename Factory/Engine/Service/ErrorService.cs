@@ -3,6 +3,7 @@ using Factory.Engine.Service.Interface;
 using Factory.Ressource;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Factory.Engine.Service
 {
@@ -68,6 +69,24 @@ namespace Factory.Engine.Service
             // Empty or unreadable answer (500, unknown format)
             if (errors.Count == 0)
                 errors.Add(new ErrorDto { Message = FactoryRessource.UnexpectedError });
+
+            return errors;
+        }
+
+        public List<ErrorDto> ConvertModelState(ModelStateDictionary modelState, ILogger logger)
+        {
+            List<ErrorDto> errors = new List<ErrorDto>();
+
+            foreach (KeyValuePair<string, ModelStateEntry> field in modelState)
+            {
+                foreach (ModelError error in field.Value.Errors)
+                {
+                    // ASP.NET message (english, technical) : log only
+                    logger.LogWarning("\nFIELD: {field} \nERROR: {error}", field.Key, error.ErrorMessage);
+
+                    errors.Add(new ErrorDto { Field = field.Key, Message = FactoryRessource.InvalidValue });
+                }
+            }
 
             return errors;
         }

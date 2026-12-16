@@ -1,5 +1,6 @@
 ﻿using Front.Engine.Dto;
 using Front.Engine.Dto.Error;
+using Front.Engine.Outils;
 using Front.Engine.Service.Interface;
 using Front.Engine.Service.Result;
 using Front.Models;
@@ -14,32 +15,24 @@ namespace Front.Engine.Service
     public class LoginService : ILoginService
     {
         private readonly HttpClient _httpClient;
+        private readonly ILogger<LoginService> _logger;
 
-        public LoginService(HttpClient httpClient)
+        public LoginService(HttpClient httpClient, ILogger<LoginService> logger)
         {
             _httpClient = httpClient;
+            _logger = logger;
         }
 
-        public async Task<ServiceResult<ClaimsPrincipal, LoginErrorDto>> Login(LoginViewModel model)
+        public async Task<ServiceResult<ClaimsPrincipal, LoginErrorViewModel>> Login(LoginViewModel model)
         {
-            ServiceResult<ClaimsPrincipal, LoginErrorDto> result = new ServiceResult<ClaimsPrincipal, LoginErrorDto>();
-            LoginErrorDto errors = new LoginErrorDto();
+            ServiceResult<ClaimsPrincipal, LoginErrorViewModel> result = new ServiceResult<ClaimsPrincipal, LoginErrorViewModel>();
+            LoginErrorViewModel errors = new LoginErrorViewModel();
 
             HttpRequestMessage requete = new HttpRequestMessage(HttpMethod.Post, "Login/Access");
             requete.Content = JsonContent.Create(model);
 
             // USERS
-            HttpResponseMessage reponse;
-            try
-            {
-                reponse = await _httpClient.SendAsync(requete);
-            }
-            catch (HttpRequestException)
-            {
-                errors.General = LoginRessource.ServiceUnavailable;
-                result.Error = errors;
-                return result;
-            }
+            HttpResponseMessage reponse = await RequestTool.SendRequest(_httpClient, requete, _logger);
 
             // ERRORS SENT BY USERS
             if (!reponse.IsSuccessStatusCode)

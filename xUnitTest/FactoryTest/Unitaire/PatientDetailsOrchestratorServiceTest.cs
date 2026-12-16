@@ -4,6 +4,8 @@ using Factory.Engine.Service;
 using Factory.Engine.Service.Interface;
 using Factory.Engine.Service.Result;
 using Factory.Logger;
+using Factory.Ressource;
+using FactoryTest.FalseService;
 using FactoryTest.FalseService.DiabetesAlgorithm;
 using FactoryTest.FalseService.Historic;
 using FactoryTest.FalseService.Patients;
@@ -56,7 +58,7 @@ namespace FactoryTest.Unitaire
 
             // ASSERT
             PatientForPraticienDto patient = Assert.IsType<PatientForPraticienDto>(result.Data);
-            _output.WriteLine($"{patient.Id} - {patient.FirstName} - {patient.LastName} - {patient.Birthday} - {patient.Gender.GenderTitle} - {patient.Historics?.Count} note(s) - {patient.DiabeteResult.DangerLevelTitle}");
+            _output.WriteLine($"{patient.Id} - {patient.FirstName} - {patient.LastName} - {patient.Birthday} - {patient.Gender.GenderTitle} - {patient.Historics?.Count} note(s) - {patient.DiabeteResult?.DangerLevelTitle}");
             Assert.Null(result.Errors);
 
             Assert.Equal(3, patient.Id);
@@ -68,7 +70,7 @@ namespace FactoryTest.Unitaire
             Assert.Equal(2, patient.Historics!.Count);
             Assert.All(patient.Historics, n => Assert.Equal(3, n.PatientId));
 
-            Assert.Equal(DangerLevel.Borderline, patient.DiabeteResult.DangerLevelValue);
+            Assert.Equal(DangerLevel.Borderline, patient.DiabeteResult!.DangerLevelValue);
             Assert.Equal("Risque limité", patient.DiabeteResult.DangerLevelTitle);
         }
 
@@ -99,6 +101,84 @@ namespace FactoryTest.Unitaire
             Assert.Equal(404, result.StatusCode);
             Assert.NotNull(result.Errors);
             Assert.Equal("Patient introuvable.", result.Errors![0].Message);
+        }
+
+        [Fact]
+        public async Task Service_GetPatientDetailsById_HistoricUnavailable()
+        {
+            // ARRANGE : Historic stopped, Patients and DiabetesAlgorithm available
+            IOutgoingCallLogger logger = new OutgoingCallLogger(NullLogger<OutgoingCallLogger>.Instance, new HttpContextAccessor());
+            IErrorService errorService = new ErrorService();
+
+            HttpClient patientsClient = new HttpClient(new FalsePatientsService())
+            {
+                BaseAddress = new Uri("http://localhost/")
+            };
+            HttpClient historicClient = new HttpClient(new FalseUnavailableService())
+            {
+                BaseAddress = new Uri("http://localhost/")
+            };
+            HttpClient diabetesAlgorithmClient = new HttpClient(new FalseDiabetesAlgorithmService())
+            {
+                BaseAddress = new Uri("http://localhost/")
+            };
+
+            IPatientDetailsOrchestratorService orchestratorService = new PatientDetailsOrchestratorService(
+                new PatientService(patientsClient, logger, errorService, NullLogger<PatientService>.Instance),
+                new HistoricService(historicClient, logger, errorService, NullLogger<HistoricService>.Instance),
+                new DiabetesAlgorithmService(diabetesAlgorithmClient, logger, errorService, NullLogger<DiabetesAlgorithmService>.Instance));
+
+            // ACT
+            ServiceResult<PatientDto> result = await orchestratorService.GetPatientDetailsById(3, "Praticien", _token);
+
+            // ASSERT
+            PatientForPraticienDto patient = Assert.IsType<PatientForPraticienDto>(result.Data);
+            _output.WriteLine($"{patient.Id} - {patient.LastName} - {patient.HistoricsError} - {patient.DiabeteResultError}");
+            Assert.Null(result.Errors);
+            Assert.Equal("Renard", patient.LastName);
+            Assert.Null(patient.Historics);
+            Assert.Equal(FactoryRessource.HistoricUnavailable, patient.HistoricsError);
+            Assert.Null(patient.DiabeteResult);
+            Assert.Equal(FactoryRessource.RiskNotCalculated, patient.DiabeteResultError);
+        }
+
+        [Fact]
+        public async Task Service_GetPatientDetailsById_DiabeteUnavailable()
+        {
+            // ARRANGE : DiabetesAlgorithm stopped, Patients and Historic available
+            IOutgoingCallLogger logger = new OutgoingCallLogger(NullLogger<OutgoingCallLogger>.Instance, new HttpContextAccessor());
+            IErrorService errorService = new ErrorService();
+
+            HttpClient patientsClient = new HttpClient(new FalsePatientsService())
+            {
+                BaseAddress = new Uri("http://localhost/")
+            };
+            HttpClient historicClient = new HttpClient(new FalseHistoricService())
+            {
+                BaseAddress = new Uri("http://localhost/")
+            };
+            HttpClient diabetesAlgorithmClient = new HttpClient(new FalseUnavailableService())
+            {
+                BaseAddress = new Uri("http://localhost/")
+            };
+
+            IPatientDetailsOrchestratorService orchestratorService = new PatientDetailsOrchestratorService(
+                new PatientService(patientsClient, logger, errorService, NullLogger<PatientService>.Instance),
+                new HistoricService(historicClient, logger, errorService, NullLogger<HistoricService>.Instance),
+                new DiabetesAlgorithmService(diabetesAlgorithmClient, logger, errorService, NullLogger<DiabetesAlgorithmService>.Instance));
+
+            // ACT
+            ServiceResult<PatientDto> result = await orchestratorService.GetPatientDetailsById(3, "Praticien", _token);
+
+            // ASSERT
+            PatientForPraticienDto patient = Assert.IsType<PatientForPraticienDto>(result.Data);
+            _output.WriteLine($"{patient.Id} - {patient.LastName} - {patient.Historics?.Count} note(s) - {patient.DiabeteResultError}");
+            Assert.Null(result.Errors);
+            Assert.Equal("Renard", patient.LastName);
+            Assert.Equal(2, patient.Historics!.Count);
+            Assert.Null(patient.HistoricsError);
+            Assert.Null(patient.DiabeteResult);
+            Assert.Equal(FactoryRessource.DiabeteUnavailable, patient.DiabeteResultError);
         }
     }
 }

@@ -22,6 +22,21 @@
         }
     }
 
+    @if (TempData["NotificationSuccess"] != null)
+    {
+        <div class="ml-toast ml-toast-success" role="status">
+            <span>@TempData["NotificationSuccess"]</span>
+        </div>
+    }
+
+    @if (TempData["NotificationError"] != null)
+    {
+        <div class="ml-toast ml-toast-error" role="alert">
+            <span>@TempData["NotificationError"]</span>
+            <span class="ml-toast-details">@TempData["NotificationDetails"]</span>
+        </div>
+    }
+
     <div class="ml-app">
 
         <aside class="ml-side">
@@ -68,7 +83,15 @@
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        const notification = document.querySelector('.ml-toast');
+
+        if (notification instanceof HTMLElement) {
+            setTimeout(function () {
+                notification.classList.add('ml-toast-hide');
+            }, 4000);
+        }
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

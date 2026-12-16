@@ -5,6 +5,8 @@ using Factory.Engine.Service;
 using Factory.Engine.Service.Interface;
 using Factory.Engine.Service.Result;
 using Factory.Logger;
+using Factory.Ressource;
+using FactoryTest.FalseService;
 using FactoryTest.FalseService.Patients;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -41,19 +43,13 @@ namespace FactoryTest.Unitaire
                 PageSize = 10
             };
 
-            // Expected age of Claire Morel, born on 22/03/1984
-            DateOnly today = DateOnly.FromDateTime(DateTime.Today);
-            int expectedAge = today.Year - 1984;
-            if (new DateOnly(1984, 3, 22) > today.AddYears(-expectedAge))
-                expectedAge = expectedAge - 1;
-
             // ACT
             ServiceResult<PatientsListDto> result = await _patientService.GetAllPatients(filtre, _token);
 
             // ASSERT
             foreach (PatientsListDto.PatientItem patient in result.Data!.Patients)
             {
-                _output.WriteLine($"{patient.Id} - {patient.Initials} - {patient.FirstName} - {patient.LastName} - {patient.Birthday} - {patient.Age} ans - {patient.Gender.GenderTitle}");
+                _output.WriteLine($"{patient.Id} - {patient.FirstName} - {patient.LastName} - {patient.Birthday} - {patient.Gender.GenderTitle}");
             }
             _output.WriteLine($"TotalCount : {result.Data.TotalCount} - TotalPages : {result.Data.TotalPages}");
 
@@ -64,10 +60,6 @@ namespace FactoryTest.Unitaire
 
             PatientsListDto.PatientItem claire = result.Data.Patients[0];
             Assert.Equal("Morel", claire.LastName);
-            Assert.Equal("CM", claire.Initials);
-            Assert.Equal(expectedAge, claire.Age);
-
-            Assert.Equal("JG", result.Data.Patients[1].Initials);
         }
 
         [Fact]
@@ -241,6 +233,28 @@ namespace FactoryTest.Unitaire
             Assert.Equal(404, result.StatusCode);
             Assert.NotNull(result.Errors);
             Assert.Equal("Patient introuvable.", result.Errors![0].Message);
+        }
+
+        [Fact]
+        public async Task Service_GetPatientById_Unavailable()
+        {
+            // ARRANGE : Patients stopped
+            HttpClient httpClient = new HttpClient(new FalseUnavailableService())
+            {
+                BaseAddress = new Uri("http://localhost/")
+            };
+            IOutgoingCallLogger logger = new OutgoingCallLogger(NullLogger<OutgoingCallLogger>.Instance, new HttpContextAccessor());
+            IPatientService patientService = new PatientService(httpClient, logger, new ErrorService(), NullLogger<PatientService>.Instance);
+
+            // ACT
+            ServiceResult<PatientDto> result = await patientService.GetPatientById(3, _token);
+
+            // ASSERT
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(503, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal(FactoryRessource.PatientsUnavailable, result.Errors![0].Message);
         }
     }
 }

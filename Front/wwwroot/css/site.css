@@ -958,3 +958,47 @@ textarea.ml-input {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ---------- Notification ---------- */
+
+.ml-toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    min-width: 320px;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(31, 42, 55, .18);
+    font-family: var(--ml-font-body);
+    font-size: 15px;
+    font-weight: 700;
+    transition: opacity .4s, transform .4s;
+}
+
+.ml-toast-success {
+    background: #E5F5EA;
+    color: #1E7A3C;
+}
+
+.ml-toast-error {
+    background: #FDE2DD;
+    color: #B42318;
+}
+
+.ml-toast-details {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ml-toast-hide {
+    opacity: 0;
+    transform: translate(-50%, -12px);
+    pointer-events: none;
+}

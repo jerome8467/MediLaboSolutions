@@ -1,6 +1,7 @@
 ﻿using Factory.Engine.Dto.Error;
 using Factory.Engine.Dto.Patient;
 using Factory.Engine.Models.Patient;
+using Factory.Engine.Outils;
 using Factory.Engine.Service.Interface;
 using Factory.Engine.Service.Result;
 using Factory.Logger;
@@ -61,7 +62,7 @@ namespace Factory.Engine.Service
             HttpRequestMessage requete = new HttpRequestMessage(HttpMethod.Get, url);
             requete.Headers.Add("Authorization", token);
 
-            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+            HttpResponseMessage reponse = await RequestTool.SendRequest(_httpClient, requete, "Patients", _applicationLogger);
 
             await _logger.LogCall("Patients", url, reponse);
 
@@ -82,14 +83,6 @@ namespace Factory.Engine.Service
                 return result;
             }
 
-            // INITIALS AND AGE
-            DateOnly today = DateOnly.FromDateTime(DateTime.Today);
-
-            foreach (PatientsListDto.PatientItem patient in patientsList.Patients)
-            {
-                MappingInitialsAndAge(patient, today);
-            }
-
             result.Data = patientsList;
             return result;
         }
@@ -103,7 +96,7 @@ namespace Factory.Engine.Service
             HttpRequestMessage requete = new HttpRequestMessage(HttpMethod.Get, url);
             requete.Headers.Add("Authorization", token);
 
-            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+            HttpResponseMessage reponse = await RequestTool.SendRequest(_httpClient, requete, "Patients", _applicationLogger);
 
             await _logger.LogCall("Patients", url, reponse);
 
@@ -138,7 +131,7 @@ namespace Factory.Engine.Service
             requete.Headers.Add("Authorization", token);
             requete.Content = JsonContent.Create(patientModel);
 
-            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+            HttpResponseMessage reponse = await RequestTool.SendRequest(_httpClient, requete, "Patients", _applicationLogger);
 
             await _logger.LogCall("Patients", url, reponse);
 
@@ -173,7 +166,7 @@ namespace Factory.Engine.Service
             requete.Headers.Add("Authorization", token);
             requete.Content = JsonContent.Create(patientModel);
 
-            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+            HttpResponseMessage reponse = await RequestTool.SendRequest(_httpClient, requete, "Patients", _applicationLogger);
 
             await _logger.LogCall("Patients", url, reponse);
 
@@ -197,21 +190,6 @@ namespace Factory.Engine.Service
             result.Data = patientDto;
             return result;
         }
-
-
-        ///////////////////// PRIVATE FONCTION /////////////////////
-
-        private void MappingInitialsAndAge(PatientsListDto.PatientItem patient, DateOnly today)
-        {
-            if (patient.FirstName.Length > 0 && patient.LastName.Length > 0)
-                patient.Initials = patient.FirstName.Substring(0, 1) + patient.LastName.Substring(0, 1);
-
-            // Age : one year less if the birthday has not yet passed this year
-            patient.Age = today.Year - patient.Birthday.Year;
-            if (patient.Birthday > today.AddYears(-patient.Age))
-                patient.Age = patient.Age - 1;
-        }
-
-        
+      
     }
 }

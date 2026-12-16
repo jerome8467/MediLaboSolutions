@@ -13,12 +13,12 @@ namespace Factory.Controllers
     public class HistoricController : ControllerBase
     {
         private readonly IHistoricService _historicService;
-        private readonly IHistoricOrchestratorService _historicFactoryService;
+        private readonly IHistoricOrchestratorService _historicOrchestratorService;
 
         public HistoricController(IHistoricService historicService, IHistoricOrchestratorService historicFactoryService)
         {
             _historicService = historicService;
-            _historicFactoryService = historicFactoryService;
+            _historicOrchestratorService = historicFactoryService;
         }
 
         /// <summary>
@@ -29,7 +29,7 @@ namespace Factory.Controllers
         {
             string token = Request.Headers.Authorization.ToString();
 
-            ServiceResult<NoteDto> result = await _historicFactoryService.CreateNoteAfterCheckPatientId(model, token);
+            ServiceResult<NoteDto> result = await _historicOrchestratorService.CreateNoteAfterCheckPatientId(model, token);
 
             if (result.Errors != null)
                 return StatusCode(result.StatusCode, result.Errors);

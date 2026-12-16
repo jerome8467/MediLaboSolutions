@@ -8,7 +8,12 @@ namespace Factory.Engine.Dto.Patient
     public class PatientForPraticienDto : PatientDto
     {
         public List<NoteDto>? Historics {  get; set; }
-        public DiabeteDetails DiabeteResult { get; set; } = new DiabeteDetails();
+        public string? HistoricsError { get; set; }
+
+
+        public DiabeteDetails? DiabeteResult { get; set; }
+        public string? DiabeteResultError { get; set; }
+
 
         public class DiabeteDetails
         {

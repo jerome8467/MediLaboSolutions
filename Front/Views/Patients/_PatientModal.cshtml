@@ -1,0 +1,69 @@
+﻿@using Front.Models.Patient
+@model PatientModalViewModel
+@{
+    string action = "Create";
+    if (Model.PatientId != null)
+    {
+        action = "Update";
+    }
+}
+
+<div class="modal fade ml-modal" id="@Model.ModalId" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" asp-controller="Patients" asp-action="@action" asp-route-id="@Model.PatientId" method="post">
+            <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+
+            <div class="ml-modal-head">
+                <h2 class="ml-modal-title">@Model.Title</h2>
+                <button type="button" class="ml-ico" data-bs-dismiss="modal" aria-label="Fermer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            @if (Model.Errors != null)
+            {
+                foreach (Front.Engine.Dto.Error.ErrorDto error in Model.Errors)
+                {
+                    <p class="ml-alert-error">@error.Message</p>
+                }
+            }
+
+            <div class="ml-modal-grid">
+                <label class="ml-label">
+                    Prénom
+                    <input class="ml-input" name="FirstName" value="@Model.Patient.FirstName" />
+                </label>
+                <label class="ml-label">
+                    Nom
+                    <input class="ml-input" name="LastName" value="@Model.Patient.LastName" />
+                </label>
+                <label class="ml-label">
+                    Date de naissance
+                    <input class="ml-input" type="date" name="Birthday" value="@Model.Patient.Birthday?.ToString("yyyy-MM-dd")" />
+                </label>
+                <label class="ml-label">
+                    Genre
+                    <select class="ml-input" name="Gender">
+                        <option value="">Choisir</option>
+                        <option value="Female" selected="@(Model.Patient.Gender == Front.Engine.Enums.Genders.Female)">Femme</option>
+                        <option value="Male" selected="@(Model.Patient.Gender == Front.Engine.Enums.Genders.Male)">Homme</option>
+                    </select>
+                </label>
+                <label class="ml-label" style="grid-column: 1 / -1">
+                    <span>Adresse <span class="ml-label-optional">(facultatif)</span></span>
+                    <input class="ml-input" name="Address" value="@Model.Patient.Address" />
+                </label>
+                <label class="ml-label" style="grid-column: 1 / -1">
+                    <span>Téléphone <span class="ml-label-optional">(facultatif)</span></span>
+                    <input class="ml-input" name="PhoneNumber" value="@Model.Patient.PhoneNumber" />
+                </label>
+            </div>
+
+            <div class="ml-modal-actions">
+                <button type="button" class="ml-btn ml-btn-light" data-bs-dismiss="modal">Annuler</button>
+                <button type="submit" class="ml-btn ml-btn-primary">Enregistrer</button>
+            </div>
+
+        </form>
+    </div>
+</div>

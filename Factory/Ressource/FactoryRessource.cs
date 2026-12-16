@@ -24,6 +24,26 @@ namespace Factory.Ressource
         {
             get { return resourceManager.GetString("InvalidResponseHistoric", cultureInfo) ?? string.Empty; }
         }
+        public static string PatientsUnavailable
+        {
+            get { return resourceManager.GetString("PatientsUnavailable", cultureInfo) ?? string.Empty; }
+        }
+        public static string HistoricUnavailable
+        {
+            get { return resourceManager.GetString("HistoricUnavailable", cultureInfo) ?? string.Empty; }
+        }
+        public static string DiabeteUnavailable
+        {
+            get { return resourceManager.GetString("DiabeteUnavailable", cultureInfo) ?? string.Empty; }
+        }
+        public static string RiskNotCalculated
+        {
+            get { return resourceManager.GetString("RiskNotCalculated", cultureInfo) ?? string.Empty; }
+        }
+        public static string InvalidValue
+        {
+            get { return resourceManager.GetString("InvalidValue", cultureInfo) ?? string.Empty; }
+        }
 
     }
 }

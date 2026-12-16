@@ -1,7 +1,8 @@
 ﻿using Front.Engine.Enums;
 
-namespace Front.Engine.Dto
+namespace Front.Engine.Dto.Patient
 {
+    // Patient sent by Factory
     public class PatientDto
     {
         public int Id { get; set; }

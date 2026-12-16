@@ -1,6 +1,7 @@
 ﻿using Factory.Engine.Dto.DiabetesAlgorithm;
 using Factory.Engine.Dto.Error;
 using Factory.Engine.Models;
+using Factory.Engine.Outils;
 using Factory.Engine.Service.Interface;
 using Factory.Engine.Service.Result;
 using Factory.Logger;
@@ -33,7 +34,7 @@ namespace Factory.Engine.Service
             requete.Headers.Add("Authorization", token);
             requete.Content = JsonContent.Create(examRequest);
 
-            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+            HttpResponseMessage reponse = await RequestTool.SendRequest(_httpClient, requete, "DiabetesAlgorithm", _applicationLogger);
 
             await _logger.LogCall("DiabetesAlgorithm", url, reponse);
 

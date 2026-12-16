@@ -49,12 +49,12 @@ namespace FactoryTest.Integration
             PatientForPraticienDto? patient = await response.Content.ReadFromJsonAsync<PatientForPraticienDto>(TestContext.Current.CancellationToken);
 
             // ASSERT
-            _output.WriteLine($"{(int)response.StatusCode} - {patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle} - {patient?.Historics?.Count} note(s) - {patient?.DiabeteResult.DangerLevelTitle}");
+            _output.WriteLine($"{(int)response.StatusCode} - {patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle} - {patient?.Historics?.Count} note(s) - {patient?.DiabeteResult?.DangerLevelTitle}");
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.NotNull(patient);
             Assert.Equal("Renard", patient!.LastName);
             Assert.Equal(2, patient.Historics?.Count);
-            Assert.Equal(DangerLevel.Borderline, patient.DiabeteResult.DangerLevelValue);
+            Assert.Equal(DangerLevel.Borderline, patient.DiabeteResult!.DangerLevelValue);
             Assert.Equal("Risque limité", patient.DiabeteResult.DangerLevelTitle);
         }
 

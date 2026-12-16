@@ -27,13 +27,23 @@ builder.Services.AddHttpClient<ILoginService, LoginService>(client =>
     client.BaseAddress = new Uri(builder.Configuration["Gateway"]!);
 });
 
+builder.Services.AddHttpClient<IPatientService, PatientService>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Gateway"]!);
+});
+
+builder.Services.AddHttpClient<IHistoricService, HistoricService>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Gateway"]!);
+});
+
+builder.Services.AddTransient<IPaginationService, PaginationService>();
+
 WebApplication app = builder.Build();
 
 // Configure the HTTP request pipeline.
-
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 

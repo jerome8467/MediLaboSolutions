@@ -1,6 +1,7 @@
 ﻿using Factory.Engine.Dto.Error;
 using Factory.Engine.Dto.Historic;
 using Factory.Engine.Models.Historic;
+using Factory.Engine.Outils;
 using Factory.Engine.Service.Interface;
 using Factory.Engine.Service.Result;
 using Factory.Logger;
@@ -32,7 +33,7 @@ namespace Factory.Engine.Service
             HttpRequestMessage requete = new HttpRequestMessage(HttpMethod.Get, url);
             requete.Headers.Add("Authorization", token);
 
-            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+            HttpResponseMessage reponse = await RequestTool.SendRequest(_httpClient, requete, "Historic", _applicationLogger);
 
             await _logger.LogCall("Historic", url, reponse);
 
@@ -68,7 +69,7 @@ namespace Factory.Engine.Service
             requete.Headers.Add("Authorization", token);
             requete.Content = JsonContent.Create(model);
 
-            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+            HttpResponseMessage reponse = await RequestTool.SendRequest(_httpClient, requete, "Historic", _applicationLogger);
 
             await _logger.LogCall("Historic", url, reponse);
 
@@ -103,7 +104,7 @@ namespace Factory.Engine.Service
             requete.Headers.Add("Authorization", token);
             requete.Content = JsonContent.Create(model);
 
-            HttpResponseMessage reponse = await _httpClient.SendAsync(requete);
+            HttpResponseMessage reponse = await RequestTool.SendRequest(_httpClient, requete, "Historic", _applicationLogger);
 
             await _logger.LogCall("Historic", url, reponse);
 

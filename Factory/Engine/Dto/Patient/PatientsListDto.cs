@@ -1,7 +1,5 @@
 ﻿namespace Factory.Engine.Dto.Patient
 {
-
-    // IN : list response from MicroService Patients (GetByList)
     public class PatientsListDto
     {
         public List<PatientItem> Patients { get; set; } = new List<PatientItem>();
@@ -18,8 +16,6 @@
             public string? Address { get; set; }
             public string? PhoneNumber { get; set; }
 
-            public string Initials { get; set; } = string.Empty;
-            public int Age { get; set; }
         }
     }
 }

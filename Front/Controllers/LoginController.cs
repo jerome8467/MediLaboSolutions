@@ -1,5 +1,4 @@
-﻿using Front.Engine.Dto.Error;
-using Front.Engine.Service.Interface;
+﻿using Front.Engine.Service.Interface;
 using Front.Engine.Service.Result;
 using Front.Models;
 using Microsoft.AspNetCore.Authentication;
@@ -37,7 +36,7 @@ namespace Front.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(LoginViewModel model)
         {
-            ServiceResult<ClaimsPrincipal, LoginErrorDto> result = await _loginService.Login(model);
+            ServiceResult<ClaimsPrincipal, LoginErrorViewModel> result = await _loginService.Login(model);
             if (result.Error != null)
             {
                 ViewData["LoginErrors"] = result.Error;

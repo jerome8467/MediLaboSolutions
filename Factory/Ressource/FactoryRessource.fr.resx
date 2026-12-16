@@ -117,6 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="DiabeteUnavailable" xml:space="preserve">
+    <value>Le service d'évaluation du risque est momentanément indisponible. Veuillez réessayer plus tard.</value>
+  </data>
+  <data name="HistoricUnavailable" xml:space="preserve">
+    <value>Le service des notes est momentanément indisponible. Veuillez réessayer plus tard.</value>
+  </data>
   <data name="InvalidResponseDiabete" xml:space="preserve">
     <value>Réponse invalide de DiabetesAlgorithm</value>
   </data>
@@ -125,6 +131,15 @@
   </data>
   <data name="InvalidResponsePatient" xml:space="preserve">
     <value>Réponse invalide de Patients</value>
+  </data>
+  <data name="InvalidValue" xml:space="preserve">
+    <value>La valeur saisie est invalide.</value>
+  </data>
+  <data name="PatientsUnavailable" xml:space="preserve">
+    <value>Le service des patients est momentanément indisponible. Veuillez réessayer plus tard.</value>
+  </data>
+  <data name="RiskNotCalculated" xml:space="preserve">
+    <value>Le risque de diabète ne peut pas être évalué sans l'historique des notes.</value>
   </data>
   <data name="UnexpectedError" xml:space="preserve">
     <value>Une erreur inattendue est survenue. Veuillez réessayer plus tard.</value>

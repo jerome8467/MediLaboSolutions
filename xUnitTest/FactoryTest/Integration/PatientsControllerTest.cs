@@ -2,6 +2,7 @@
 using Factory.Engine.Dto.Patient;
 using Factory.Engine.Enums;
 using Factory.Engine.Models.Patient;
+using Factory.Ressource;
 using FactoryTest.Integration.Outils;
 using System.Net;
 using System.Net.Http.Json;
@@ -52,12 +53,11 @@ namespace FactoryTest.Integration
             // ASSERT
             foreach (PatientsListDto.PatientItem patient in patientsList!.Patients)
             {
-                _output.WriteLine($"{(int)response.StatusCode} - {patient.Id} - {patient.Initials} - {patient.FirstName} - {patient.LastName} - {patient.Age} ans");
+                _output.WriteLine($"{(int)response.StatusCode} - {patient.Id} - {patient.FirstName} - {patient.LastName}");
             }
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.Equal(2, patientsList.TotalCount);
             Assert.Equal("Morel", patientsList.Patients[0].LastName);
-            Assert.Equal("CM", patientsList.Patients[0].Initials);
             Assert.Equal("Garnier", patientsList.Patients[1].LastName);
         }
 
@@ -175,6 +175,24 @@ namespace FactoryTest.Integration
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
             Assert.NotNull(errors);
             Assert.Equal("Patient introuvable.", errors![0].Message);
+        }
+
+        [Fact]
+        public async Task Controller_GetAllPatients_InvalidPage()
+        {
+            // ARRANGE
+            HttpClient client = _factory.CreateClientWithToken("Organisateur");
+
+            // ACT : "abc" cannot be converted into a page number
+            HttpResponseMessage response = await client.GetAsync("/Patients/GetByList?Page=abc", TestContext.Current.CancellationToken);
+            List<ErrorDto>? errors = await response.Content.ReadFromJsonAsync<List<ErrorDto>>(TestContext.Current.CancellationToken);
+
+            // ASSERT
+            _output.WriteLine($"{(int)response.StatusCode} - {errors?[0].Field} - {errors?[0].Message}");
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.NotNull(errors);
+            Assert.Equal("Page", errors![0].Field);
+            Assert.Equal(FactoryRessource.InvalidValue, errors[0].Message);
         }
     }
 }

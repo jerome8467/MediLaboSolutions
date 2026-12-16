@@ -31,9 +31,7 @@ namespace Factory.Controllers
             ServiceResult<PatientDto> result = await _patientDetails.GetPatientDetailsById(id, role, token);
             
             if(result.Errors != null)
-            {
                 return StatusCode(result.StatusCode, result.Errors);
-            }
 
             return Ok(result.Data);
         }

@@ -2,6 +2,8 @@
 using Factory.Engine.Service;
 using Factory.Engine.Service.Interface;
 using Factory.Ressource;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.Extensions.Logging.Abstractions;
 using System.Net;
 using System.Text;
 
@@ -132,6 +134,26 @@ namespace FactoryTest.Unitaire
             Assert.Single(errors);
             Assert.Null(errors[0].Field);
             Assert.Equal(FactoryRessource.UnexpectedError, errors[0].Message);
+        }
+
+        [Fact]
+        public void Service_ConvertModelState()
+        {
+            // ARRANGE : invalid value sent to Factory (ex. Page=abc)
+            ModelStateDictionary modelState = new ModelStateDictionary();
+            modelState.AddModelError("Page", "The value 'abc' is not valid.");
+
+            // ACT
+            List<ErrorDto> errors = _errorService.ConvertModelState(modelState, NullLogger.Instance);
+
+            // ASSERT
+            foreach (ErrorDto error in errors)
+            {
+                _output.WriteLine($"{error.Field} - {error.Message}");
+            }
+            Assert.Single(errors);
+            Assert.Equal("Page", errors[0].Field);
+            Assert.Equal(FactoryRessource.InvalidValue, errors[0].Message);
         }
     }
 }

@@ -1,6 +1,6 @@
-﻿namespace Front.Engine.Dto.Error
+﻿namespace Front.Models
 {
-    public class LoginErrorDto
+    public class LoginErrorViewModel
     {
         public string? Username { get; set; }
         public string? Password { get; set; }

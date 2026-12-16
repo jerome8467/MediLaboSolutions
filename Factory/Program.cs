@@ -4,12 +4,27 @@ using Factory.Logger;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Factory.Engine.Dto.Error;
+using Microsoft.AspNetCore.Mvc;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(options =>
+    {
+        // Invalid model sent to Factory
+        options.InvalidModelStateResponseFactory = context =>
+        {
+            IErrorService errorService = context.HttpContext.RequestServices.GetRequiredService<IErrorService>();
+            ILogger<Program> logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>();
+
+            List<ErrorDto> errors = errorService.ConvertModelState(context.ModelState, logger);
+
+            return new BadRequestObjectResult(errors);
+        };
+    });
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -53,6 +68,8 @@ builder.Services.AddTransient<IPatientDetailsOrchestratorService, PatientDetails
 builder.Services.AddTransient<IHistoricOrchestratorService, HistoricOrchestratorService>();
 
 WebApplication app = builder.Build();
+
+app.UseMiddleware<ExceptionMiddleware>();
 
 // Configure the HTTP request pipeline.
 

@@ -2,10 +2,12 @@
 {
     public class ErrorDto
     {
-        // Users and service validation : { "errorMessage": "..." }
-        public string? ErrorMessage { get; set; }
-
-        // Not found (Patients, Historic) : { "message": "..." }
+        // FACTORY & GLOBAL ERROR
+        public string? Field { get; set; }
         public string? Message { get; set; }
+
+
+        // USER ERROR
+        public string? ErrorMessage { get; set; }
     }
 }

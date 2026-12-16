@@ -1,0 +1,39 @@
+﻿@using Front.Models.Historic
+@model NoteModalViewModel
+@{
+    string action = "Create";
+    if (Model.NoteId != null)
+    {
+        action = "Update";
+    }
+}
+
+<div class="modal fade ml-modal" id="@Model.ModalId" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" asp-controller="Historic" asp-action="@action" asp-route-id="@Model.NoteId" method="post">
+            <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+            <input type="hidden" name="PatientId" value="@Model.PatientId" />
+
+            <div class="ml-modal-head">
+                <div>
+                    <h2 class="ml-modal-title">@Model.Title</h2>
+                    <div class="ml-cell-sub">@Model.PatientName</div>
+                </div>
+                <button type="button" class="ml-ico" data-bs-dismiss="modal" aria-label="Fermer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <label class="ml-label">
+                Note de consultation
+                <textarea class="ml-input" name="Commentary" placeholder="Observations, résultats d'analyses, déclarations du patient…" style="height: 180px; padding: 14px 16px; resize: vertical; line-height: 1.5">@Model.Commentary</textarea>
+            </label>
+
+            <div class="ml-modal-actions">
+                <button type="button" class="ml-btn ml-btn-light" data-bs-dismiss="modal">Annuler</button>
+                <button type="submit" class="ml-btn ml-btn-primary">Enregistrer</button>
+            </div>
+
+        </form>
+    </div>
+</div>

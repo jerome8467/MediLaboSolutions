@@ -1,5 +1,4 @@
-﻿@using Front.Engine.Dto
-@using Microsoft.Extensions.Hosting
+﻿@using Microsoft.Extensions.Hosting
 @using Microsoft.Extensions.Configuration
 @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Environment
 @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
@@ -7,7 +6,7 @@
 @{
     ViewData["Title"] = "Connexion";
     Layout = "_LayoutLogin";
-    LoginErrorDto? errors = ViewData["LoginErrors"] as LoginErrorDto;
+    LoginErrorViewModel? errors = ViewData["LoginErrors"] as LoginErrorViewModel;
 }
 
 <form asp-controller="Login" asp-action="Index" method="post" class="ml-login-card">

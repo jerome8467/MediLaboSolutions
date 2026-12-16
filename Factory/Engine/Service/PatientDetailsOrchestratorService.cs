@@ -4,6 +4,7 @@ using Factory.Engine.Dto.Patient;
 using Factory.Engine.Models;
 using Factory.Engine.Service.Interface;
 using Factory.Engine.Service.Result;
+using Factory.Ressource;
 using static Factory.Engine.Dto.Patient.PatientForPraticienDto;
 
 namespace Factory.Engine.Service
@@ -39,25 +40,36 @@ namespace Factory.Engine.Service
 
             if (role == "Praticien")
             {
+                PatientForPraticienDto patientForPraticienDto = new PatientForPraticienDto
+                {
+                    Id = patientDto.Id,
+                    FirstName = patientDto.FirstName,
+                    LastName = patientDto.LastName,
+                    Birthday = patientDto.Birthday,
+                    Gender = patientDto.Gender,
+                    Address = patientDto.Address,
+                    PhoneNumber = patientDto.PhoneNumber
+                };
+                result.Data = patientForPraticienDto;
 
-                // HISTORIC
+                // HISTORIC : optional, the risk depends on it
                 ServiceResult<List<NoteDto>> resultHistoric = await _historicService.GetAllNotesByPatientId(id, token);
                 if (resultHistoric.Errors != null)
                 {
-                    result.StatusCode = resultHistoric.StatusCode;
-                    result.Errors = resultHistoric.Errors;
+                    patientForPraticienDto.HistoricsError = FactoryRessource.HistoricUnavailable;
+                    patientForPraticienDto.DiabeteResultError = FactoryRessource.RiskNotCalculated;
                     return result;
                 }
 
-                List<NoteDto> historics = resultHistoric.Data!;
+                patientForPraticienDto.Historics = resultHistoric.Data!;
 
                 List<string> commentarys = new List<string>();
-                foreach (NoteDto note in historics)
+                foreach (NoteDto note in patientForPraticienDto.Historics)
                 {
                     commentarys.Add(note.Commentary);
                 }
 
-                // DIABETE
+                // DIABETE : optional
                 ExamRequestModel examRequest = new ExamRequestModel
                 {
                     Birthday = patientDto.Birthday,
@@ -68,32 +80,16 @@ namespace Factory.Engine.Service
                 ServiceResult<ExamResultDto> resultDiabete = await _diabeteService.DiabeteResultRequest(examRequest, token);
                 if (resultDiabete.Errors != null)
                 {
-                    result.StatusCode = resultDiabete.StatusCode;
-                    result.Errors = resultDiabete.Errors;
+                    patientForPraticienDto.DiabeteResultError = FactoryRessource.DiabeteUnavailable;
                     return result;
                 }
 
-                ExamResultDto resultDto = resultDiabete.Data!;
-
-                // RESULT
-                PatientForPraticienDto patientForPraticienDto = new PatientForPraticienDto
+                patientForPraticienDto.DiabeteResult = new DiabeteDetails
                 {
-                    Id = patientDto.Id,
-                    FirstName = patientDto.FirstName,
-                    LastName = patientDto.LastName,
-                    Birthday = patientDto.Birthday,
-                    Gender = patientDto.Gender,
-                    Address = patientDto.Address,
-                    PhoneNumber = patientDto.PhoneNumber,
-
-                    Historics = historics,
-                    DiabeteResult = new DiabeteDetails
-                    {
-                        DangerLevelValue = resultDto.DangerLevelValue,
-                        DangerLevelTitle = resultDto.DangerLevelTitle
-                    }
+                    DangerLevelValue = resultDiabete.Data!.DangerLevelValue,
+                    DangerLevelTitle = resultDiabete.Data.DangerLevelTitle
                 };
-                result.Data = patientForPraticienDto;
+
                 return result;
             }
 
