@@ -2,6 +2,7 @@
   <Folder Name="/xUnitTest/">
     <Project Path="xUnitTest/DiabetesAlgorithmTest/DiabetesAlgorithmTest.csproj" />
     <Project Path="xUnitTest/FactoryTest/FactoryTest.csproj" />
+    <Project Path="xUnitTest/FrontTest/FrontTest.csproj" />
     <Project Path="xUnitTest/HistoricTest/HistoricTest.csproj" />
     <Project Path="xUnitTest/PatientsTest/PatientsTest.csproj" />
     <Project Path="xUnitTest/UsersTest/UsersTest.csproj" />
