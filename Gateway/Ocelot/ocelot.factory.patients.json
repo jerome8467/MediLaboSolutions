@@ -4,11 +4,11 @@
       "UpstreamPathTemplate": "/Patients/{everything}",
       "UpstreamHttpMethod": [ "Get", "Post", "Put" ],
       "DownstreamPathTemplate": "/Patients/{everything}",
-      "DownstreamScheme": "https",
+      "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
           "Host": "localhost",
-          "Port": 7207
+          "Port": 5079
         }
       ]
     }

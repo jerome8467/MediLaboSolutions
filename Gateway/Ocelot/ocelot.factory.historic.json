@@ -4,11 +4,11 @@
       "UpstreamPathTemplate": "/Historic/{everything}",
       "UpstreamHttpMethod": [ "Post", "Put" ],
       "DownstreamPathTemplate": "/Historic/{everything}",
-      "DownstreamScheme": "https",
+      "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
           "Host": "localhost",
-          "Port": 7207
+          "Port": 5079
         }
       ]
     }

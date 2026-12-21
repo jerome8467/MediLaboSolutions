@@ -1,0 +1,93 @@
+services:
+# ---------- Demo databases (to replace with external databases in production) ----------
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=MediLabo#Demo2026
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$${MSSQL_SA_PASSWORD}" -C -Q "SELECT 1" -b
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  mongodb:
+    image: mongo:8.0
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: mongosh --quiet --eval "db.adminCommand('ping')"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+ # ---------- Microservices ----------
+  users:
+    image: ${DOCKER_REGISTRY-}users
+    build:
+      context: .
+      dockerfile: Users/Dockerfile
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  patients:
+    image: ${DOCKER_REGISTRY-}patients
+    build:
+      context: .
+      dockerfile: Patients/Dockerfile
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  historic:
+    image: ${DOCKER_REGISTRY-}historic
+    build:
+      context: .
+      dockerfile: Historic/Dockerfile
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  diabetesalgorithm:
+    image: ${DOCKER_REGISTRY-}diabetesalgorithm
+    build:
+      context: .
+      dockerfile: DiabetesAlgorithm/Dockerfile
+
+  factory:
+    image: ${DOCKER_REGISTRY-}factory
+    build:
+      context: .
+      dockerfile: Factory/Dockerfile
+    depends_on:
+      - patients
+      - historic
+      - diabetesalgorithm
+
+  gateway:
+    image: ${DOCKER_REGISTRY-}gateway
+    build:
+      context: .
+      dockerfile: Gateway/Dockerfile
+    depends_on:
+      - users
+      - factory
+
+  front:
+    image: ${DOCKER_REGISTRY-}front
+    build:
+      context: .
+      dockerfile: Front/Dockerfile
+    depends_on:
+      - gateway
+
+# ---------- Volumes ----------
+volumes:
+  sqlserver-data:
+  mongodb-data:
+

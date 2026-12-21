@@ -90,5 +90,13 @@ namespace Factory.Engine.Service
 
             return errors;
         }
+
+        ///////////////// PRIVATE CLASS /////////////////
+        private class MicroserviceErrorDto
+        {
+            public List<string>? MemberNames { get; set; }
+            public string? ErrorMessage { get; set; }
+            public string? Message { get; set; }
+        }
     }
 }

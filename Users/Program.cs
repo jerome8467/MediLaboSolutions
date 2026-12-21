@@ -51,6 +51,11 @@ WebApplication app = builder.Build();
 
 using (IServiceScope scope = app.Services.CreateScope())
 {
+    // Docker : creates the database and applies the migrations before the seed (SQL Server only, ignored by the SQLite tests)
+    UsersDbContext context = scope.ServiceProvider.GetRequiredService<UsersDbContext>();
+    if (context.Database.IsSqlServer())
+        context.Database.Migrate();
+
     RoleManager<IdentityRole> roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     await RoleSeedData.SeedRoles(roleManager);
     UserManager<UserAccount> userManager = scope.ServiceProvider.GetRequiredService<UserManager<UserAccount>>();
@@ -59,8 +64,6 @@ using (IServiceScope scope = app.Services.CreateScope())
 
 
 // Configure the HTTP request pipeline.
-
-app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseMiddleware<IncomingRequestMiddleware>();

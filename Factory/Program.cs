@@ -73,8 +73,6 @@ app.UseMiddleware<ExceptionMiddleware>();
 
 // Configure the HTTP request pipeline.
 
-app.UseHttpsRedirection();
-
 app.UseAuthentication();
 app.UseMiddleware<IncomingRequestMiddleware>();
 app.UseAuthorization();

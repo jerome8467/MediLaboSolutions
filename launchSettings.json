@@ -1,0 +1,17 @@
+{
+  "profiles": {
+    "Docker Compose": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "serviceActions": {
+        "diabetesalgorithm": "StartDebugging",
+        "factory": "StartDebugging",
+        "front": "StartDebugging",
+        "gateway": "StartDebugging",
+        "historic": "StartDebugging",
+        "patients": "StartDebugging",
+        "users": "StartDebugging"
+      }
+    }
+  }
+}

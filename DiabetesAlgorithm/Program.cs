@@ -35,8 +35,6 @@ WebApplication app = builder.Build();
 
 // Configure the HTTP request pipeline.
 
-app.UseHttpsRedirection();
-
 app.UseAuthentication();
 app.UseMiddleware<IncomingRequestMiddleware>();
 app.UseAuthorization();

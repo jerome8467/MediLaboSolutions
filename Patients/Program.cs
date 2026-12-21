@@ -41,9 +41,13 @@ builder.Services.AddTransient<IPatientService, PatientService>();
 
 WebApplication app = builder.Build();
 
-// Configure the HTTP request pipeline.
-
-app.UseHttpsRedirection();
+using (IServiceScope scope = app.Services.CreateScope())
+{
+    // Docker : creates the database and applies the migrations, demo patients included (SQL Server only, ignored by the SQLite tests)
+    DatabaseContext context = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+    if( context.Database.IsSqlServer())
+        context.Database.Migrate();
+}
 
 app.UseAuthentication();
 app.UseMiddleware<IncomingRequestMiddleware>();

@@ -4,11 +4,11 @@
       "UpstreamPathTemplate": "/Login/{everything}",
       "UpstreamHttpMethod": [ "Post" ],
       "DownstreamPathTemplate": "/Login/{everything}",
-      "DownstreamScheme": "https",
+      "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
           "Host": "localhost",
-          "Port": 7110
+          "Port": 5260
         }
       ]
     }

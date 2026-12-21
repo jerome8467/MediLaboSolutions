@@ -7,11 +7,11 @@
         "Put"
       ],
       "DownstreamPathTemplate": "/Historic/{everything}",
-      "DownstreamScheme": "https",
+      "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
           "Host": "localhost",
-          "Port": 7207
+          "Port": 5079
         }
       ]
     },
@@ -21,11 +21,11 @@
         "Get"
       ],
       "DownstreamPathTemplate": "/PatientDetails/{everything}",
-      "DownstreamScheme": "https",
+      "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
           "Host": "localhost",
-          "Port": 7207
+          "Port": 5079
         }
       ]
     },
@@ -37,11 +37,11 @@
         "Put"
       ],
       "DownstreamPathTemplate": "/Patients/{everything}",
-      "DownstreamScheme": "https",
+      "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
           "Host": "localhost",
-          "Port": 7207
+          "Port": 5079
         }
       ]
     },
@@ -51,11 +51,11 @@
         "Post"
       ],
       "DownstreamPathTemplate": "/Login/{everything}",
-      "DownstreamScheme": "https",
+      "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
           "Host": "localhost",
-          "Port": 7110
+          "Port": 5260
         }
       ]
     }
@@ -63,6 +63,6 @@
   "DynamicRoutes": [],
   "Aggregates": [],
   "GlobalConfiguration": {
-    "BaseUrl": "https://localhost:7298"
+    "BaseUrl": "http://localhost:5251"
   }
 }

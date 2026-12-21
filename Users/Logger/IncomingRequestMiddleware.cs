@@ -14,12 +14,15 @@ namespace Users.Logger
             _logger = logger;
         }
 
+        /// <summary>
+        /// Executes the middleware to capture the HTTP request.
+        /// Logs the URL, method, username, status and status code.
+        /// </summary>
         public async Task InvokeAsync(HttpContext context)
         {
             PathString path = context.Request.Path;
             string method = context.Request.Method;
             string username = context.User.Identity?.Name ?? "Anonyme";
-            string role = context.User.FindFirst(ClaimTypes.Role)?.Value ?? "Aucun";
 
             await _requestDelegate(context);
 

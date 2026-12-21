@@ -1,5 +1,5 @@
 {
   "GlobalConfiguration": {
-    "BaseUrl": "https://localhost:7298"
+    "BaseUrl": "http://localhost:5251"
   }
 }
