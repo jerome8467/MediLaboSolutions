@@ -103,5 +103,27 @@ namespace FactoryTest.Unitaire
             Assert.Equal("Commentary", result.Errors![0].Field);
             Assert.Equal("La note est obligatoire.", result.Errors[0].Message);
         }
+
+        [Fact]
+        public async Task Service_CreateNoteAfterCheckPatientId_PatientIdNull()
+        {
+            // ARRANGE
+            NoteModel model = new NoteModel
+            {
+                PatientId = null,
+                Commentary = "Prise de poids de six kilos en un an."
+            };
+
+            // ACT
+            ServiceResult<NoteDto> result = await _historicOrchestratorService.CreateNoteAfterCheckPatientId(model, _token);
+
+            // ASSERT
+            _output.WriteLine($"{result.StatusCode} - {result.Errors?[0].Field} - {result.Errors?[0].Message}");
+            Assert.Null(result.Data);
+            Assert.Equal(400, result.StatusCode);
+            Assert.NotNull(result.Errors);
+            Assert.Equal("PatientId", result.Errors![0].Field);
+            Assert.Equal("L'identifiant du patient est obligatoire.", result.Errors[0].Message);
+        }
     }
 }

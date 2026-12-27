@@ -1,5 +1,8 @@
 ﻿namespace Users.Engine.Dto
 {
+    /// <summary>
+    /// Profile of the logged-in user returned to the Front, with its JWT token.
+    /// </summary>
     public class UserProfilDto
     {
         public string UserName {get; set;} = null!;

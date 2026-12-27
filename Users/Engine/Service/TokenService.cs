@@ -15,6 +15,13 @@ namespace Users.Engine.Service
             _configuration = configuration;
         }
 
+        /// <summary>
+        /// Generates the JWT token of the user, with its username, role and id as claims.
+        /// The token is signed with the key, and its issuer, audience and lifetime come from the "Jwt" section of the configuration.
+        /// </summary>
+        /// <param name="user">The user account found in the database.</param>
+        /// <param name="role">The role of the user (Organisateur or Praticien).</param>
+        /// <returns>The signed JWT token, as a string.</returns>
         public string GenerateToken(UserAccount user, string role)
         {
             List<Claim> claims = new List<Claim>

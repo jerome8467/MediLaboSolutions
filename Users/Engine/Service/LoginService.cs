@@ -20,6 +20,12 @@ namespace Users.Engine.Service
             _loginRepository = loginRepository;
         }
 
+        /// <summary>
+        /// Validates the credentials, checks the username and the password, then gets the role of the user.
+        /// If everything is valid, generates the JWT token and returns the user profile.
+        /// </summary>
+        /// <param name="loginModel">The credentials sent by the Front (username and password).</param>
+        /// <returns>The user profile with its token, or the validation errors.</returns>
         public async Task<ServiceResult<UserProfilDto>> LogginUser(LoginModel loginModel)
         {
             ValidationContext context = new ValidationContext(loginModel);

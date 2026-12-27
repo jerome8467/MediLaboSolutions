@@ -135,6 +135,9 @@
   <data name="InvalidValue" xml:space="preserve">
     <value>La valeur saisie est invalide.</value>
   </data>
+  <data name="PatientIdRequired" xml:space="preserve">
+    <value>L'identifiant du patient est obligatoire.</value>
+  </data>
   <data name="PatientsUnavailable" xml:space="preserve">
     <value>Le service des patients est momentanément indisponible. Veuillez réessayer plus tard.</value>
   </data>

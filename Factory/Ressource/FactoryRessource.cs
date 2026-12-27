@@ -12,6 +12,10 @@ namespace Factory.Ressource
         {
             get { return resourceManager.GetString("InvalidResponsePatient", cultureInfo) ?? string.Empty; }
         }
+        public static string PatientIdRequired
+        {
+            get { return resourceManager.GetString("PatientIdRequired", cultureInfo) ?? string.Empty; }
+        }
         public static string InvalidResponseDiabete
         {
             get { return resourceManager.GetString("InvalidResponseDiabete", cultureInfo) ?? string.Empty; }

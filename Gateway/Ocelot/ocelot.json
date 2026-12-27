@@ -1,5 +1,7 @@
 {
   "Routes": [
+
+    ///////////////////// FACTORY / HISTORIC /////////////////////
     {
       "UpstreamPathTemplate": "/Historic/{everything}",
       "UpstreamHttpMethod": [
@@ -10,11 +12,13 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5079
+          "Host": "factory",
+          "Port": 8080
         }
       ]
     },
+
+    ///////////////////// FACTORY / PATIENTDETAILS /////////////////////
     {
       "UpstreamPathTemplate": "/PatientDetails/{everything}",
       "UpstreamHttpMethod": [
@@ -24,11 +28,13 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5079
+          "Host": "factory",
+          "Port": 8080
         }
       ]
     },
+
+    ///////////////////// FACTORY / PATIENTS /////////////////////
     {
       "UpstreamPathTemplate": "/Patients/{everything}",
       "UpstreamHttpMethod": [
@@ -40,11 +46,13 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5079
+          "Host": "factory",
+          "Port": 8080
         }
       ]
     },
+
+    ///////////////////// USER /////////////////////
     {
       "UpstreamPathTemplate": "/Login/{everything}",
       "UpstreamHttpMethod": [
@@ -54,15 +62,17 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
-          "Host": "localhost",
-          "Port": 5260
+          "Host": "users",
+          "Port": 8080
         }
       ]
     }
   ],
+
+  ///////////////////// CONFIGURATION /////////////////////
   "DynamicRoutes": [],
   "Aggregates": [],
   "GlobalConfiguration": {
-    "BaseUrl": "http://localhost:5251"
+    "BaseUrl": "http://gateway:8080/"
   }
 }
