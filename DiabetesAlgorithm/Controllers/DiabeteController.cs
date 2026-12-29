@@ -19,8 +19,10 @@ namespace DiabetesAlgorithm.Controllers
         }
 
         /// <summary>
-        /// Post : Request examen and return result in dto.
+        /// POST : Calculates the diabetes risk of a patient from its birthday, its gender and its notes.
+        /// Returns 200 with the risk level, or 400 with the errors.
         /// </summary>
+        /// <param name="model">The birthday, the gender and the commentaries of the patient.</param>
         [HttpPost("RequestExamen")]
         public IActionResult RiskCalculation([FromBody] ExamRequestModel model)
         {

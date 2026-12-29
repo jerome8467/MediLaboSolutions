@@ -3,6 +3,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace DiabetesAlgorithm.Attribute
 {
+
+    /// <summary>
+    /// Validation attribute for the birthday: the date cannot be in the future.
+    /// </summary>
     public class BirthdayValidAttribute : ValidationAttribute
     {
         protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)

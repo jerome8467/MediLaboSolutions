@@ -14,6 +14,11 @@ namespace DiabetesAlgorithm.Engine.Service
 
         private readonly string cultureInfo = "fr-FR";
 
+        /// <summary>
+        /// Validates the model, calculates the age, counts the triggers found in the notes, then determines the risk level.
+        /// </summary>
+        /// <param name="model">The birthday, the gender and the commentaries of the patient.</param>
+        /// <returns>The risk level and its title, or the validation errors.</returns>
         public ServiceResult<ExamResultDto> RiskCalculation(ExamRequestModel model)
         {
             ServiceResult<ExamResultDto> result = new ServiceResult<ExamResultDto>();
@@ -56,6 +61,12 @@ namespace DiabetesAlgorithm.Engine.Service
             TriggerRessource.Antibodies
         };
 
+        /// <summary>
+        /// Counts the different triggers found in the notes, as whole words, ignoring case and accents.
+        /// Each trigger is counted only once, even if it appears in several notes.
+        /// </summary>
+        /// <param name="commentaryList">The commentaries of the patient.</param>
+        /// <returns>The number of different triggers found.</returns>
         private int CountTrigger (List<string> commentaryList)
         {
             char[] ponctuations = new char[] { '.', ',', ';', ':', '!', '?', '\'', '(', ')', '\r', '\n' };
@@ -94,6 +105,13 @@ namespace DiabetesAlgorithm.Engine.Service
 
         }
 
+        /// <summary>
+        /// Determines the risk level from the number of triggers, the age and the gender.
+        /// </summary>
+        /// <param name="trigger">The number of different triggers found.</param>
+        /// <param name="age">The age of the patient.</param>
+        /// <param name="gender">The gender of the patient.</param>
+        /// <returns>The risk level.</returns>
         private DangerLevel CalculateDanger (int trigger, int age, Genders gender)
         {
             //Male under 30 years of age

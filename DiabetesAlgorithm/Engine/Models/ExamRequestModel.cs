@@ -5,6 +5,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace DiabetesAlgorithm.Engine.Models
 {
+
+    /// <summary>
+    /// Information received to calculate the risk: birthday, gender and commentaries of the patient.
+    /// </summary>
     public class ExamRequestModel
     {
         [Required(ErrorMessageResourceType = typeof(DiabeteRessource),

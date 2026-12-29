@@ -2,6 +2,10 @@
 
 namespace DiabetesAlgorithm.Engine.Dto
 {
+
+    /// <summary>
+    /// Result of the risk calculation: the risk level and its display title.
+    /// </summary>
     public class ExamResultDto
     {
         public DangerLevel DangerLevelValue { get; set; }
