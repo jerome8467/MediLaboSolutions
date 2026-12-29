@@ -1,8 +1,10 @@
 ﻿namespace Factory.Engine.Dto.Historic
 {
 
-    // IN : note from MicroService Historic
-    // OUT : inside the Praticien patient file, sent to the Front 
+    /// <summary>
+    /// IN: note received from Historic.
+    /// OUT: inside the file of the Praticien, sent to the Front.
+    /// </summary>
     public class NoteDto
     {
         public string Id { get; set; } = string.Empty;

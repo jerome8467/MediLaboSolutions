@@ -9,6 +9,11 @@ using Factory.Ressource;
 
 namespace Factory.Engine.Service
 {
+
+    /// <summary>
+    /// Client of the Historic microservice. Each method sends the request, logs the call,
+    /// and converts the answer into a ServiceResult (errors converted into the single ErrorDto format).
+    /// </summary>
     public class HistoricService : IHistoricService
     {
         private readonly HttpClient _httpClient;
@@ -24,6 +29,12 @@ namespace Factory.Engine.Service
             _applicationLogger = applicationLogger;
         }
 
+        /// <summary>
+        /// Gets all the notes of a patient from Historic. An empty list is a normal answer.
+        /// </summary>
+        /// <param name="patientId">The id of the patient.</param>
+        /// <param name="token">The bearer token of the connected user.</param>
+        /// <returns>The notes of the patient, or the errors and their status code.</returns>
         public async Task<ServiceResult<List<NoteDto>>> GetAllNotesByPatientId(int patientId, string token)
         {
             ServiceResult<List<NoteDto>> result = new ServiceResult<List<NoteDto>>();
@@ -59,6 +70,12 @@ namespace Factory.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Sends a new note to Historic.
+        /// </summary>
+        /// <param name="model">The patient id and the commentary.</param>
+        /// <param name="token">The bearer token of the connected user.</param>
+        /// <returns>The created note, or the errors and their status code.</returns>
         public async Task<ServiceResult<NoteDto>> AddNote(NoteModel model, string token)
         {
             ServiceResult<NoteDto> result = new ServiceResult<NoteDto>();
@@ -94,6 +111,13 @@ namespace Factory.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Sends the new commentary of a note to Historic.
+        /// </summary>
+        /// <param name="model">The new commentary.</param>
+        /// <param name="noteId">The id of the note.</param>
+        /// <param name="token">The bearer token of the connected user.</param>
+        /// <returns>The updated note, or the errors and their status code.</returns>
         public async Task<ServiceResult<NoteDto>> UpdateNote(NoteModelForUpdate model, string noteId, string token)
         {
             ServiceResult<NoteDto> result = new ServiceResult<NoteDto>();

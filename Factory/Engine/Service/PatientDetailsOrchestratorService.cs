@@ -23,6 +23,15 @@ namespace Factory.Engine.Service
             _diabeteService = diabeteService;
         }
 
+        /// <summary>
+        /// Builds the file of a patient according to the role. The patient is required: without it, the errors are returned.
+        /// For the Praticien, adds the notes then the diabetes risk. If Historic or DiabetesAlgorithm fails,
+        /// the file is still returned, with the unavailable part marked by an error message.
+        /// </summary>
+        /// <param name="id">The id of the patient.</param>
+        /// <param name="role">The role of the connected user (Organisateur or Praticien).</param>
+        /// <param name="token">The bearer token of the connected user.</param>
+        /// <returns>A PatientDto for the Organisateur, a PatientForPraticienDto for the Praticien, or the errors and their status code.</returns>
         public async Task<ServiceResult<PatientDto>> GetPatientDetailsById(int id, string role, string token)
         {
             ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();

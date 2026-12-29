@@ -2,6 +2,11 @@
 
 namespace Factory.Logger
 {
+
+    /// <summary>
+    /// Logger of the outgoing calls of Factory. The connected user is read through IHttpContextAccessor,
+    /// because this class is not a middleware and does not receive the HttpContext.
+    /// </summary>
     public class OutgoingCallLogger: IOutgoingCallLogger
     {
         private readonly ILogger<OutgoingCallLogger> _logger;
@@ -13,6 +18,13 @@ namespace Factory.Logger
             _httpContextAccessor = httpContextAccessor;
         }
 
+        /// <summary>
+        /// Logs a call from Factory to a microservice: an information on success,
+        /// a warning with the content of the answer on failure.
+        /// </summary>
+        /// <param name="microservice">The name of the called microservice.</param>
+        /// <param name="url">The called url.</param>
+        /// <param name="reponse">The answer of the microservice.</param>
         public async Task LogCall(string microservice, string url, HttpResponseMessage reponse)
         {
             string username = _httpContextAccessor.HttpContext?.User.Identity?.Name ?? "Anonyme";

@@ -20,8 +20,11 @@ namespace Factory.Controllers
         }
 
         /// <summary>
-        /// FACTORY : GET : Returns one patient in DTO format.
+        /// GET : Returns the file of a patient according to the role: the profile only for the Organisateur,
+        /// the profile, the notes and the diabetes risk for the Praticien.
+        /// Returns 200 with the file, or the errors with the status code sent by Patients.
         /// </summary>
+        /// <param name="id">The id of the patient.</param>
         [HttpGet("GetById/{id}")]
         public async Task<IActionResult> GetPatientById(int id)
         {

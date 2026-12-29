@@ -14,6 +14,12 @@ namespace Factory.Logger
             _logger = logger;
         }
 
+        /// <summary>
+        /// Passes the request to the next middleware and catches any unexpected exception of Factory.
+        /// Logs the details, then returns a 500 with the UnexpectedError message in the single ErrorDto format.
+        /// If the response has already started, the exception is thrown again.
+        /// </summary>
+        /// <param name="context">The HTTP context of the current request.</param>
         public async Task InvokeAsync(HttpContext context)
         {
             try

@@ -3,8 +3,10 @@
 namespace Factory.Engine.Dto.Patient
 {
 
-    // IN : patient from MicroService Patients
-    // OUT : patient only file for Organisateur, sent to the Front
+    /// <summary>
+    /// IN: patient received from Patients.
+    /// OUT: file of the Organisateur (profile only), sent to the Front.
+    /// </summary>
     public class PatientDto
     {
         public int Id { get; set; }

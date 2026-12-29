@@ -1,7 +1,9 @@
 ﻿namespace Factory.Engine.Dto.Error
 {
 
-    // OUT : single error format sent to the Front
+    /// <summary>
+    /// OUT: single error format sent to the Front.
+    /// </summary>
     public class ErrorDto
     { 
         public string? Field { get; set; }

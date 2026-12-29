@@ -12,6 +12,14 @@ namespace Factory.Engine.Service
         // Same settings as ReadFromJsonAsync (names not case sensitive)
         private readonly JsonSerializerOptions _jsonOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web);
 
+        /// <summary>
+        /// Converts the error answer of a microservice into the single ErrorDto format.
+        /// Reads the three formats sent by the microservices: ASP.NET validation (errors),
+        /// validation by the service (errorMessage) and not found (message).
+        /// If the answer is empty or unreadable, returns the UnexpectedError message.
+        /// </summary>
+        /// <param name="reponse">The error answer of the microservice.</param>
+        /// <returns>The list of errors in the single format.</returns>
         public async Task<List<ErrorDto>> ConvertErrors(HttpResponseMessage reponse)
         {
             List<ErrorDto> errors = new List<ErrorDto>();
@@ -73,6 +81,13 @@ namespace Factory.Engine.Service
             return errors;
         }
 
+        /// <summary>
+        /// Converts the binding errors of a request received by Factory into the single ErrorDto format.
+        /// The technical message of ASP.NET goes to the log, the user gets the InvalidValue message.
+        /// </summary>
+        /// <param name="modelState">The binding errors of the request.</param>
+        /// <param name="logger">The logger used for the technical messages.</param>
+        /// <returns>The list of errors, one per invalid field.</returns>
         public List<ErrorDto> ConvertModelState(ModelStateDictionary modelState, ILogger logger)
         {
             List<ErrorDto> errors = new List<ErrorDto>();

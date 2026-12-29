@@ -9,6 +9,11 @@ using Factory.Ressource;
 
 namespace Factory.Engine.Service
 {
+
+    /// <summary>
+    /// Client of the Patients microservice. Each method sends the request, logs the call,
+    /// and converts the answer into a ServiceResult (errors converted into the single ErrorDto format).
+    /// </summary>
     public class PatientService : IPatientService
     {
         private readonly HttpClient _httpClient;
@@ -24,6 +29,13 @@ namespace Factory.Engine.Service
             _applicationLogger = applicationLogger;
         }
 
+        /// <summary>
+        /// Builds the query string with only the criteria received, then gets the paginated list from Patients.
+        /// The default values of the pagination are decided by Patients.
+        /// </summary>
+        /// <param name="filtre">The search criteria and the pagination.</param>
+        /// <param name="token">The bearer token of the connected user.</param>
+        /// <returns>The list of patients and the totals, or the errors and their status code.</returns>
         public async Task<ServiceResult<PatientsListDto>> GetAllPatients(PatientsFiltreModel filtre, string token)
         {
             ServiceResult<PatientsListDto> result = new ServiceResult<PatientsListDto>();
@@ -87,6 +99,12 @@ namespace Factory.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Gets one patient from Patients.
+        /// </summary>
+        /// <param name="id">The id of the patient.</param>
+        /// <param name="token">The bearer token of the connected user.</param>
+        /// <returns>The patient, or the errors and their status code.</returns>
         public async Task<ServiceResult<PatientDto>> GetPatientById(int id, string token)
         {
             ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();
@@ -121,6 +139,12 @@ namespace Factory.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Sends a new patient to Patients.
+        /// </summary>
+        /// <param name="patientModel">The patient information to create.</param>
+        /// <param name="token">The bearer token of the connected user.</param>
+        /// <returns>The created patient, or the errors and their status code.</returns>
         public async Task<ServiceResult<PatientDto>> AddPatient(PatientModel patientModel, string token)
         {
             ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();
@@ -156,6 +180,13 @@ namespace Factory.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Sends the new information of a patient to Patients.
+        /// </summary>
+        /// <param name="patientModel">The new patient information.</param>
+        /// <param name="id">The id of the patient.</param>
+        /// <param name="token">The bearer token of the connected user.</param>
+        /// <returns>The updated patient, or the errors and their status code.</returns>
         public async Task<ServiceResult<PatientDto>> UpdatePatient(PatientModel patientModel, int id, string token)
         {
             ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();

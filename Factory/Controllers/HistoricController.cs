@@ -22,8 +22,10 @@ namespace Factory.Controllers
         }
 
         /// <summary>
-        /// FACTORY : POST : Create note and return NoteDto.
+        /// POST : Checks that the patient exists in Patients, then creates the note in Historic.
+        /// Returns 200 with the created note, or the errors with their status code.
         /// </summary>
+        /// <param name="model">The patient id and the commentary.</param>
         [HttpPost("Create")]
         public async Task<IActionResult> AddNote([FromBody] NoteModel model)
         {
@@ -38,8 +40,11 @@ namespace Factory.Controllers
         }
 
         /// <summary>
-        /// FACTORY : PUT : Update Note and return NoteDto.
+        /// PUT : Updates the commentary of a note in Historic.
+        /// Returns 200 with the updated note, or the errors with the status code sent by Historic.
         /// </summary>
+        /// <param name="model">The new commentary.</param>
+        /// <param name="noteId">The id of the note.</param>
         [HttpPut("Update/{noteId}")]
         public async Task<IActionResult> UpdateNote([FromBody] NoteModelForUpdate model, string noteId)
         {

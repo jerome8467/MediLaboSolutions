@@ -9,6 +9,11 @@ using Factory.Ressource;
 
 namespace Factory.Engine.Service
 {
+
+    /// <summary>
+    /// Client of the DiabetesAlgorithm microservice: sends the request, logs the call,
+    /// and converts the answer into a ServiceResult (errors converted into the single ErrorDto format).
+    /// </summary>
     public class DiabetesAlgorithmService : IDiabetesAlgorithmService
     {
         private readonly HttpClient _httpClient;
@@ -24,6 +29,12 @@ namespace Factory.Engine.Service
             _applicationLogger = applicationLogger;
         }
 
+        /// <summary>
+        /// Sends the birthday, the gender and the commentaries of a patient to DiabetesAlgorithm to calculate the risk.
+        /// </summary>
+        /// <param name="examRequest">The information needed for the calculation.</param>
+        /// <param name="token">The bearer token of the connected user.</param>
+        /// <returns>The risk level and its title, or the errors and their status code.</returns>
         public async Task<ServiceResult<ExamResultDto>> DiabeteResultRequest(ExamRequestModel examRequest, string token)
         {
             ServiceResult<ExamResultDto> result = new ServiceResult<ExamResultDto>();

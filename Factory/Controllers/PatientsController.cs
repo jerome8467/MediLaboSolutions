@@ -20,8 +20,10 @@ namespace Factory.Controllers
         }
 
         /// <summary>
-        /// FACTORY : GET : Returns a list of patients (PatientsListDto).
+        /// GET : Returns one page of patients from Patients, with the totals.
+        /// Returns 200 with the list, or the errors with the status code sent by Patients.
         /// </summary>
+        /// <param name="filtre">The search criteria and the pagination.</param>
         [HttpGet("GetByList")]
         public async Task<IActionResult> GetAllPatients([FromQuery] PatientsFiltreModel filtre)
         {
@@ -36,8 +38,10 @@ namespace Factory.Controllers
         }
 
         /// <summary>
-        /// FACTORY : POST : Create Patient and return PatientDto.
+        /// POST : Creates a patient in Patients.
+        /// Returns 200 with the created patient, or the errors with the status code sent by Patients.
         /// </summary>
+        /// <param name="model">The patient information to create.</param>
         [HttpPost("Create")]
         public async Task<IActionResult> AddPatient([FromBody] PatientModel model)
         {
@@ -52,8 +56,11 @@ namespace Factory.Controllers
         }
 
         /// <summary>
-        /// FACTORY : PUT : Update Patient and return PatientDto.
+        /// PUT : Updates a patient in Patients.
+        /// Returns 200 with the updated patient, or the errors with the status code sent by Patients.
         /// </summary>
+        /// <param name="model">The new patient information.</param>
+        /// <param name="id">The id of the patient to update.</param>
         [HttpPut("Update/{id}")]
         public async Task<IActionResult> UpdatePatient([FromBody] PatientModel model, int id)
         {

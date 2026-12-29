@@ -3,7 +3,9 @@
 namespace Factory.Engine.Dto.DiabetesAlgorithm
 {
 
-    // IN : risk result from MicroService DiabetesAlgorithm
+    /// <summary>
+    /// IN: risk result received from DiabetesAlgorithm.
+    /// </summary>
     public class ExamResultDto
     {
         public DangerLevel DangerLevelValue { get; set; }

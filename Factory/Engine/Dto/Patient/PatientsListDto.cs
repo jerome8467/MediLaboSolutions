@@ -1,5 +1,10 @@
 ﻿namespace Factory.Engine.Dto.Patient
 {
+
+    /// <summary>
+    /// IN: paginated list received from Patients.
+    /// OUT: list of patients with the totals, sent to the Front.
+    /// </summary>
     public class PatientsListDto
     {
         public List<PatientItem> Patients { get; set; } = new List<PatientItem>();

@@ -2,6 +2,10 @@
 
 namespace Factory.Engine.Models.Patient
 {
+
+    /// <summary>
+    /// Patient information received from the Front, sent as is to Patients, which validates it.
+    /// </summary>
     public class PatientModel
     {
         public string FirstName { get; set; } = string.Empty;

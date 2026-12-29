@@ -4,7 +4,10 @@ using Factory.Engine.Enums;
 namespace Factory.Engine.Dto.Patient
 {
 
-    // OUT : patient file for Praticien (patient + notes + diabetes risk), sent to the Front
+    /// <summary>
+    /// OUT: file of the Praticien (profile, notes and diabetes risk), sent to the Front.
+    /// If the notes or the risk are unavailable, their error message is filled instead.
+    /// </summary>
     public class PatientForPraticienDto : PatientDto
     {
         public List<NoteDto>? Historics {  get; set; }

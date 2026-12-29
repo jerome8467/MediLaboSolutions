@@ -2,6 +2,10 @@
 
 namespace Factory.Engine.Models.Patient
 {
+
+    /// <summary>
+    /// Search criteria and pagination received from the Front. All are optional: only the criteria received are sent to Patients.
+    /// </summary>
     public class PatientsFiltreModel
     {
         public int? Page { get; set; }
