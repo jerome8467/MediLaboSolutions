@@ -15,6 +15,11 @@ namespace Patients.Database.Repository
             _DbContext = dbContext;
         }
 
+        /// <summary>
+        /// Counts the patients that match the filter. A null criterion is not applied.
+        /// </summary>
+        /// <param name="filtre">The search criteria.</param>
+        /// <returns>The number of matching patients.</returns>
         public async Task<int> CountAllPatients(PatientsFiltre filtre)
         {
             IQueryable<Patient> query = _DbContext.Patients;
@@ -35,6 +40,13 @@ namespace Patients.Database.Repository
             return await query.CountAsync();
         }
 
+        /// <summary>
+        /// Gets one page of the patients that match the filter, sorted by last name then by id.
+        /// </summary>
+        /// <param name="filtre">The search criteria.</param>
+        /// <param name="PageSize">The number of patients per page.</param>
+        /// <param name="Page">The page index, starting at 0.</param>
+        /// <returns>The patients of the page.</returns>
         public async Task<IEnumerable<Patient>> GetAllPatients(PatientsFiltre filtre, int PageSize, int Page)
         {
             IQueryable<Patient> query = _DbContext.Patients

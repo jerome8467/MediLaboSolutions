@@ -2,6 +2,10 @@
 
 namespace Patients.Database.Entity
 {
+
+    /// <summary>
+    /// Patient table of the database. The MaxLength attributes set the size of the columns.
+    /// </summary>
     public class Patient
     {
         public int Id { get; set; }

@@ -6,6 +6,12 @@ namespace Historic.Database.Seed
 
     public class NoteSeedData
     {
+
+        /// <summary>
+        /// Adds the demonstration notes of the 20 patients if the collection is empty. Called at startup in Program.cs.
+        /// IMPORTANT! Demonstration data only: to remove or disable in production.
+        /// </summary>
+        /// <param name="serviceProvider">The services of the application, used to create a scope and get the DatabaseContext.</param>
         public static async Task Initialize(IServiceProvider serviceProvider)
         {
             using IServiceScope scope = serviceProvider.CreateScope();

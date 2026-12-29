@@ -19,6 +19,12 @@ namespace Patients.Engine.Service
             _patientRepository = patientRepository;
         }
 
+        /// <summary>
+        /// Validates the filter, counts the matching patients and calculates the total number of pages.
+        /// If the requested page exists, returns the patients of this page, sorted by last name.
+        /// </summary>
+        /// <param name="filtre">The search criteria, the page number (starts at 1) and the page size.</param>
+        /// <returns>The patients of the page and the totals, or the errors.</returns>
         public async Task<ServiceListResult<IEnumerable<PatientDto>>> GetAllPatients(PatientsFiltreModel filtre)
         {
             ServiceListResult<IEnumerable<PatientDto>> result = new ServiceListResult<IEnumerable<PatientDto>>();
@@ -59,6 +65,11 @@ namespace Patients.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Gets one patient by its id.
+        /// </summary>
+        /// <param name="id">The id of the patient.</param>
+        /// <returns>The patient, or the PatientNotFound error.</returns>
         public async Task<ServiceResult<PatientDto>> GetPatientById(int id)
         {
             ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();
@@ -74,6 +85,11 @@ namespace Patients.Engine.Service
             
         }
 
+        /// <summary>
+        /// Validates the patient model, then creates the patient in the database.
+        /// </summary>
+        /// <param name="patientModel">The patient information to create.</param>
+        /// <returns>The created patient with its new id, or the validation errors.</returns>
         public async Task<ServiceResult<PatientDto>> AddPatient(PatientModel patientModel)
         {
             ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();
@@ -89,6 +105,12 @@ namespace Patients.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Validates the patient model, checks that the patient exists, then updates it in the database.
+        /// </summary>
+        /// <param name="patientModel">The new patient information.</param>
+        /// <param name="id">The id of the patient to update.</param>
+        /// <returns>The updated patient, or the errors (validation or PatientNotFound).</returns>
         public async Task<ServiceResult<PatientDto>> UpdatePatient(PatientModel patientModel, int id)
         {
             ServiceResult<PatientDto> result = new ServiceResult<PatientDto>();

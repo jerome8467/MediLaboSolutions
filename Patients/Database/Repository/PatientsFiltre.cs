@@ -4,6 +4,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Patients.Database.Repository
 {
+
+    /// <summary>
+    /// Search criteria used by the repository, without validation or pagination. A null criterion is not applied.
+    /// </summary>
     public class PatientsFiltre
     {
         public string? FirstName { get; set; }

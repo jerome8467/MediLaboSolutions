@@ -2,6 +2,7 @@
 
 namespace Users.Engine.Service.Result
 {
+
     /// <summary>
     /// Result returned by a service of Users: the data if the operation succeeded, or the list of errors.
     /// </summary>

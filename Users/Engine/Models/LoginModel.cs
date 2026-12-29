@@ -4,8 +4,9 @@ using Users.Attribute;
 
 namespace Users.Engine.Models
 {
+
     /// <summary>
-    /// Credentials sent by the Front to log in.
+    /// Credentials received to log in.
     /// </summary>
     public class LoginModel
     {

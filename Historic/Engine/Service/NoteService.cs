@@ -19,6 +19,11 @@ namespace Historic.Engine.Service
             _noteRepository = noteRepository;
         }
 
+        /// <summary>
+        /// Gets all the notes of a patient.
+        /// </summary>
+        /// <param name="patientId">The id of the patient.</param>
+        /// <returns>The notes of the patient (empty list if none).</returns>
         public async Task<ServiceResult<IEnumerable<NoteDto>>> GetAllNotesByPatientId(int patientId)
         {
             ServiceResult<IEnumerable<NoteDto>> result = new ServiceResult<IEnumerable<NoteDto>>();
@@ -35,6 +40,11 @@ namespace Historic.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Validates the note model, then creates the note with the current date as creation date.
+        /// </summary>
+        /// <param name="model">The patient id and the commentary.</param>
+        /// <returns>The created note, or the validation errors.</returns>
         public async Task<ServiceResult<NoteDto>> AddNote(NoteModel model)
         {
             ServiceResult<NoteDto> result = new ServiceResult<NoteDto>();
@@ -51,6 +61,13 @@ namespace Historic.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Validates the model, converts the id into an ObjectId, checks that the note exists,
+        /// then updates its commentary and its modification date.
+        /// </summary>
+        /// <param name="model">The new commentary.</param>
+        /// <param name="id">The id of the note, as a string.</param>
+        /// <returns>The updated note, or the errors (validation, NoteIdInvalid or NoteNotFound).</returns>
         public async Task<ServiceResult<NoteDto>> UpdateNote(NoteModelForUpdate model, string id)
         {
             ServiceResult<NoteDto> result = new ServiceResult<NoteDto>();
@@ -79,8 +96,6 @@ namespace Historic.Engine.Service
             result.Data = MappingDatabaseForDto(findNote);
             return result;
         }
-
-
 
 
         ///////////////////// PRIVATE FUNCTION /////////////////////

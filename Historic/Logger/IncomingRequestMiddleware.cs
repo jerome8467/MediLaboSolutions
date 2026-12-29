@@ -13,6 +13,12 @@ namespace Historic.Logger
             _logger = logger;
         }
 
+        /// <summary>
+        /// Captures the path, the method, the username and the role of the incoming request,
+        /// passes the request to the next middleware of the pipeline,
+        /// then logs the result (success or failure) and the status code of the response.
+        /// </summary>
+        /// <param name="context">The HTTP context of the current request (request, response and connected user).</param>
         public async Task InvokeAsync(HttpContext context)
         {
             PathString path = context.Request.Path;

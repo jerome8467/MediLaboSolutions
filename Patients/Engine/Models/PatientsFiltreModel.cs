@@ -4,6 +4,11 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Patients.Engine.Models
 {
+
+    /// <summary>
+    /// Search criteria and pagination of the patient list, with their default values and limits.
+    /// Only the search criteria are converted into the PatientsFiltre of the repository.
+    /// </summary>
     public class PatientsFiltreModel
     {
         [Range(1, int.MaxValue, ErrorMessageResourceType = typeof(PatientRessource),

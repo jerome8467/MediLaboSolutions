@@ -5,6 +5,12 @@ namespace Patients.Database.Seed
 {
     public class PatientsSeedData
     {
+
+        /// <summary>
+        /// Adds 20 demonstration patients with HasData. They are inserted by the SeedPatients migration.
+        /// IMPORTANT! Demonstration data only: to remove in production, with a new migration.
+        /// </summary>
+        /// <param name="modelBuilder">The model builder of the DatabaseContext.</param>
         public static void CreateSeedPatients(ModelBuilder modelBuilder)
         {
 

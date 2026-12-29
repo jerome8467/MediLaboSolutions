@@ -5,6 +5,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Patients.Engine.Models
 {
+
+    /// <summary>
+    /// Patient information received to create or update a patient.
+    /// </summary>
     public class PatientModel
     {
         [Required(ErrorMessageResourceType = typeof(PatientRessource),

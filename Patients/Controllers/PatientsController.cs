@@ -23,8 +23,10 @@ namespace Patients.Controllers
         }
 
         /// <summary>
-        /// GET: Returns a list of patients in DTO format.
+        /// GET : Returns one page of patients that match the filter.
+        /// Returns 200 with the patients and the totals, 404 if no patient matches, or 400 with the errors.
         /// </summary>
+        /// <param name="filtre">The search criteria and the pagination.</param>
         [HttpGet("GetByList")]
         public async Task<IActionResult> GetAllPatients([FromQuery] PatientsFiltreModel filtre)
         {
@@ -41,8 +43,10 @@ namespace Patients.Controllers
          }
 
         /// <summary>
-        /// GET: Returns one patient in DTO format.
+        /// GET : Returns one patient by its id.
+        /// Returns 200 with the patient, or 404 if the patient does not exist.
         /// </summary>
+        /// <param name="id">The id of the patient.</param>
         [HttpGet("GetById/{id}")]
         public async Task<IActionResult> GetPatientById(int id)
         {
@@ -53,8 +57,10 @@ namespace Patients.Controllers
         }
 
         /// <summary>
-        /// Post: Create Patient and return PatientDto.
+        /// POST : Creates a patient.
+        /// Returns 200 with the created patient, or 400 with the errors.
         /// </summary>
+        /// <param name="model">The patient information to create.</param>
         [HttpPost("Create")]
         public async Task<IActionResult> AddPatient([FromBody] PatientModel model)
         {
@@ -65,8 +71,11 @@ namespace Patients.Controllers
         }
 
         /// <summary>
-        /// Put: Update Patient and return PatientDto.
+        /// PUT : Updates a patient.
+        /// Returns 200 with the updated patient, 404 if the patient does not exist, or 400 with the errors.
         /// </summary>
+        /// <param name="model">The new patient information.</param>
+        /// <param name="id">The id of the patient to update.</param>
         [HttpPut("Update/{id}")]
         public async Task<IActionResult> UpdatePatient([FromBody] PatientModel model, int id)
         {

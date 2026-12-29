@@ -2,6 +2,10 @@
 
 namespace Patients.Engine.Dto
 {
+
+    /// <summary>
+    /// Patient returned by the API. The gender contains its value (Female or Male) and its display title.
+    /// </summary>
     public class PatientDto
     {
         public int Id { get; set; }

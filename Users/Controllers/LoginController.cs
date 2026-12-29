@@ -22,7 +22,7 @@ namespace Users.Controllers
         /// POST : Logs the user in with its credentials.
         /// Returns 200 with the user profile and its token, or 401 with the errors.
         /// </summary>
-        /// <param name="model">The credentials sent by the Front (username and password).</param>
+        /// <param name="model">The credentials of the user (username and password).</param>
         [HttpPost("Access")]
         public async Task<IActionResult> Login([FromBody] LoginModel model)
         {

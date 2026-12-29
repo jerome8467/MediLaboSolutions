@@ -21,8 +21,10 @@ namespace Historic.Controllers
         }
 
         /// <summary>
-        /// GET: Returns a list notes in DTO format.
+        /// GET : Returns all the notes of a patient.
+        /// Returns 200 with the notes (empty list if the patient has none).
         /// </summary>
+        /// <param name="patientId">The id of the patient.</param>
         [HttpGet("GetNotesByPatientId/{patientId}")]
         public async Task<IActionResult> GetAllNotesByPatientId(int patientId)
         {
@@ -34,8 +36,10 @@ namespace Historic.Controllers
         }
 
         /// <summary>
-        /// POST : Create note and return NoteDto.
+        /// POST : Creates a note for a patient.
+        /// Returns 200 with the created note, or 400 with the errors.
         /// </summary>
+        /// <param name="model">The patient id and the commentary.</param>
         [HttpPost("Create")]
         public async Task<IActionResult> AddNote([FromBody] NoteModel model)
         {
@@ -47,8 +51,11 @@ namespace Historic.Controllers
         }
 
         /// <summary>
-        /// PUT : Update Note and return NoteDto.
+        /// PUT : Updates the commentary of a note.
+        /// Returns 200 with the updated note, 404 if the note does not exist, or 400 with the errors.
         /// </summary>
+        /// <param name="model">The new commentary.</param>
+        /// <param name="noteId">The id of the note (MongoDB ObjectId, as a string).</param>
         [HttpPut("Update/{noteId}")]
         public async Task<IActionResult> UpdateNote([FromBody] NoteModelForUpdate model, string noteId)
         {

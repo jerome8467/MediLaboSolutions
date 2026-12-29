@@ -3,6 +3,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Historic.Engine.Models
 {
+
+    /// <summary>
+    /// Note information received to create a note.
+    /// </summary>
     public class NoteModel
     {
         [Required(ErrorMessageResourceType = typeof(NoteRessource), ErrorMessageResourceName = "PatientIdRequired")]
