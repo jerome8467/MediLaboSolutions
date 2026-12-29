@@ -3,6 +3,11 @@ using Front.Engine.Enums;
 
 namespace Front.Engine.Dto.Patient
 {
+
+    /// <summary>
+    /// Details of a patient for the Praticien: the profile, the notes and the diabetes risk.
+    /// If the notes or the risk are unavailable, their error message is filled instead.
+    /// </summary>
     public class PatientForPraticienDto : PatientDto
     {
         public List<NoteDto>? Historics { get; set; }

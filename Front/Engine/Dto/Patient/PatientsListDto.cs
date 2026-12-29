@@ -1,6 +1,9 @@
 ﻿namespace Front.Engine.Dto.Patient
 {
-    // Paginated list of patients sent by Factory
+
+    /// <summary>
+    /// Paginated list of patients sent by Factory, with the total number of pages and patients.
+    /// </summary>
     public class PatientsListDto
     {
         public List<PatientItem> Patients { get; set; } = new List<PatientItem>();

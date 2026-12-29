@@ -19,6 +19,11 @@ namespace Front.Controllers
             _historicService = historicService;
         }
 
+        /// <summary>
+        /// POST : Creates a note, then returns to the patient page with a success or error notification.
+        /// </summary>
+        /// <param name="note">The note entered in the modal.</param>
+        /// <param name="returnUrl">The page to return to.</param>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(NoteViewModel note, string returnUrl)
@@ -44,6 +49,12 @@ namespace Front.Controllers
             return LocalRedirect(returnUrl);
         }
 
+        /// <summary>
+        /// POST : Updates a note, then returns to the patient page with a success or error notification.
+        /// </summary>
+        /// <param name="id">The id of the note.</param>
+        /// <param name="note">The note entered in the modal.</param>
+        /// <param name="returnUrl">The page to return to.</param>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Update(string id, NoteViewModel note, string returnUrl)

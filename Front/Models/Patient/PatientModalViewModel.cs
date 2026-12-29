@@ -2,6 +2,10 @@
 
 namespace Front.Models.Patient
 {
+
+    /// <summary>
+    /// Data of a patient modal: empty to create a patient, filled to update one.
+    /// </summary>
     public class PatientModalViewModel
     {
         public string ModalId { get; set; } = string.Empty;

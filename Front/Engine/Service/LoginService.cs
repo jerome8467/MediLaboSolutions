@@ -23,6 +23,12 @@ namespace Front.Engine.Service
             _logger = logger;
         }
 
+        /// <summary>
+        /// Sends the credentials to Users through the Gateway, converts the errors for the login page,
+        /// and builds the claims of the authentication cookie (profile + token).
+        /// </summary>
+        /// <param name="model">The username and password entered by the user.</param>
+        /// <returns>The ClaimsPrincipal of the user, or the login errors.</returns>
         public async Task<ServiceResult<ClaimsPrincipal, LoginErrorViewModel>> Login(LoginViewModel model)
         {
             ServiceResult<ClaimsPrincipal, LoginErrorViewModel> result = new ServiceResult<ClaimsPrincipal, LoginErrorViewModel>();

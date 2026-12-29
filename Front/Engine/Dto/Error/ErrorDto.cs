@@ -1,5 +1,9 @@
 ﻿namespace Front.Engine.Dto.Error
 {
+
+    /// <summary>
+    /// Single error format read by the Front: Field and Message for Factory, ErrorMessage for Users.
+    /// </summary>
     public class ErrorDto
     {
         // FACTORY & GLOBAL ERROR

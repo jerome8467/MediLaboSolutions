@@ -21,6 +21,10 @@ namespace Front.Controllers
             _paginationService = paginationService;
         }
 
+        /// <summary>
+        /// GET : Displays the list of patients for the filter and the page, with the pagination.
+        /// </summary>
+        /// <param name="filtre">The search criteria and the pagination chosen by the user.</param>
         [HttpGet]
         public async Task<IActionResult> Index(PatientsFiltreViewModel filtre)
         {
@@ -43,6 +47,11 @@ namespace Front.Controllers
             return View(model);
         }
 
+        /// <summary>
+        /// POST : Creates a patient, then opens its details page. On failure, returns to the previous page with an error notification.
+        /// </summary>
+        /// <param name="patient">The patient entered in the modal.</param>
+        /// <param name="returnUrl">The page to return to on failure.</param>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(PatientViewModel patient, string returnUrl)
@@ -68,6 +77,12 @@ namespace Front.Controllers
             return RedirectToAction("Details", new { id = result.Data!.Id });
         }
 
+        /// <summary>
+        /// POST : Updates a patient, then returns to the previous page with a success or error notification.
+        /// </summary>
+        /// <param name="id">The id of the patient.</param>
+        /// <param name="patient">The patient entered in the modal.</param>
+        /// <param name="returnUrl">The page to return to.</param>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Update(int id, PatientViewModel patient, string returnUrl)
@@ -93,6 +108,10 @@ namespace Front.Controllers
             return LocalRedirect(returnUrl);
         }
 
+        /// <summary>
+        /// GET : Displays the details page of a patient. On failure, returns to the list with an error notification.
+        /// </summary>
+        /// <param name="id">The id of the patient.</param>
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {

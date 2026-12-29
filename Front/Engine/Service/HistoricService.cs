@@ -19,6 +19,12 @@ namespace Front.Engine.Service
             _logger = logger;
         }
 
+        /// <summary>
+        /// Sends a new note.
+        /// </summary>
+        /// <param name="note">The note entered in the modal.</param>
+        /// <param name="token">The JWT token of the connected user.</param>
+        /// <returns>The created note, or the errors.</returns>
         public async Task<ServiceResult<NoteDto, List<ErrorDto>>> AddNote(NoteViewModel note, string token)
         {
             ServiceResult<NoteDto, List<ErrorDto>> result = new ServiceResult<NoteDto, List<ErrorDto>>();
@@ -37,6 +43,13 @@ namespace Front.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Sends the new commentary of a note.
+        /// </summary>
+        /// <param name="note">The note entered in the modal.</param>
+        /// <param name="noteId">The id of the note.</param>
+        /// <param name="token">The JWT token of the connected user.</param>
+        /// <returns>The updated note, or the errors.</returns>
         public async Task<ServiceResult<NoteDto, List<ErrorDto>>> UpdateNote(NoteViewModel note, string noteId, string token)
         {
             ServiceResult<NoteDto, List<ErrorDto>> result = new ServiceResult<NoteDto, List<ErrorDto>>();

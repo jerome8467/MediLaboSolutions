@@ -18,7 +18,7 @@ namespace Front.Controllers
         }
 
         /// <summary>
-        /// GET : Display the login page.
+        /// GET : Displays the login page, or opens the patients list if the user is already logged in.
         /// </summary>
         [HttpGet]
         public IActionResult Index()
@@ -30,8 +30,10 @@ namespace Front.Controllers
         }
 
         /// <summary>
-        /// POST : Send the credentials to Users and create the authentication cookie.
+        /// POST : Sends the credentials, creates the authentication cookie, then opens the patients list.
+        /// On failure, displays the login page again with the errors.
         /// </summary>
+        /// <param name="model">The username and password entered by the user.</param>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(LoginViewModel model)
@@ -48,7 +50,7 @@ namespace Front.Controllers
         }
 
         /// <summary>
-        /// POST : Delete the authentication cookie.
+        /// POST : Deletes the authentication cookie, then returns to the login page.
         /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]

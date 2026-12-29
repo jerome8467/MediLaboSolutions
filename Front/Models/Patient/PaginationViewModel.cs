@@ -1,6 +1,9 @@
 ﻿namespace Front.Models.Patient
 {
-    // Data used by the view to draw the pagination footer of the patients list
+
+    /// <summary>
+    /// Data used by the view to draw the pagination footer of the patients list.
+    /// </summary>
     public class PaginationViewModel
     {
         // Current page and page size (10 or 20)

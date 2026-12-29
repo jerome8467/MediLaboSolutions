@@ -6,9 +6,15 @@ namespace Front.Engine.Outils
 {
     public static class RequestTool
     {
-        // Sends the request to the Gateway.
-        // If the Gateway or Factory cannot be reached, returns a 503 response
-        // in the same format as Factory errors (List<ErrorDto>).
+
+        /// <summary>
+        /// Sends the request to the Gateway. If the Gateway or Factory cannot be reached,
+        /// returns a 503 response in the same format as Factory errors (List of ErrorDto).
+        /// </summary>
+        /// <param name="httpClient">The HttpClient of the calling service.</param>
+        /// <param name="requete">The request to send.</param>
+        /// <param name="logger">The logger of the calling service.</param>
+        /// <returns>The response of the Gateway, or the 503 response.</returns>
         public static async Task<HttpResponseMessage> SendRequest(HttpClient httpClient, HttpRequestMessage requete, ILogger logger)
         {
             try

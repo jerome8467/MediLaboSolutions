@@ -5,6 +5,15 @@ namespace Front.Engine.Service
 {
     public class PaginationService : IPaginationService
     {
+
+        /// <summary>
+        /// Builds the data of the pagination footer: "Patients X to Y of Z", previous / next buttons and page numbers.
+        /// </summary>
+        /// <param name="currentPage">The current page.</param>
+        /// <param name="pageSize">The number of patients per page.</param>
+        /// <param name="totalPages">The total number of pages.</param>
+        /// <param name="totalCount">The total number of patients.</param>
+        /// <returns>The pagination data for the view.</returns>
         public PaginationViewModel BuildPagination(int currentPage, int pageSize, int totalPages, int totalCount)
         {
             PaginationViewModel pagination = new PaginationViewModel();

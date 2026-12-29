@@ -19,6 +19,12 @@ namespace Front.Engine.Service
             _logger = logger;
         }
 
+        /// <summary>
+        /// Builds the query string from the filter and gets the paginated list of patients.
+        /// </summary>
+        /// <param name="filtre">The search criteria and the pagination.</param>
+        /// <param name="token">The JWT token of the connected user.</param>
+        /// <returns>The list of patients and the totals, or the errors.</returns>
         public async Task<ServiceResult<PatientsListDto, List<ErrorDto>>> GetAllPatients(PatientsFiltreViewModel filtre, string token)
         {
             ServiceResult<PatientsListDto, List<ErrorDto>> result = new ServiceResult<PatientsListDto, List<ErrorDto>>();
@@ -54,6 +60,12 @@ namespace Front.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Sends a new patient.
+        /// </summary>
+        /// <param name="patient">The patient entered in the modal.</param>
+        /// <param name="token">The JWT token of the connected user.</param>
+        /// <returns>The created patient, or the errors.</returns>
         public async Task<ServiceResult<PatientDto, List<ErrorDto>>> AddPatient(PatientViewModel patient, string token)
         {
             ServiceResult<PatientDto, List<ErrorDto>> result = new ServiceResult<PatientDto, List<ErrorDto>>();
@@ -72,6 +84,13 @@ namespace Front.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Sends the new information of a patient.
+        /// </summary>
+        /// <param name="patient">The patient entered in the modal.</param>
+        /// <param name="id">The id of the patient.</param>
+        /// <param name="token">The JWT token of the connected user.</param>
+        /// <returns>The updated patient, or the errors.</returns>
         public async Task<ServiceResult<PatientDto, List<ErrorDto>>> UpdatePatient(PatientViewModel patient, int id, string token)
         {
             ServiceResult<PatientDto, List<ErrorDto>> result = new ServiceResult<PatientDto, List<ErrorDto>>();
@@ -90,6 +109,12 @@ namespace Front.Engine.Service
             return result;
         }
 
+        /// <summary>
+        /// Gets the details of a patient: the profile only for the Organisateur, the profile, the notes and the risk for the Praticien.
+        /// </summary>
+        /// <param name="id">The id of the patient.</param>
+        /// <param name="token">The JWT token of the connected user.</param>
+        /// <returns>The details of the patient, or the errors.</returns>
         public async Task<ServiceResult<PatientForPraticienDto, List<ErrorDto>>> GetPatientDetails(int id, string token)
         {
             ServiceResult<PatientForPraticienDto, List<ErrorDto>> result = new ServiceResult<PatientForPraticienDto, List<ErrorDto>>();

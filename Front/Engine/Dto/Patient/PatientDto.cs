@@ -2,7 +2,10 @@
 
 namespace Front.Engine.Dto.Patient
 {
-    // Patient sent by Factory
+
+    /// <summary>
+    /// Patient sent by Factory. The gender contains its value and its display title.
+    /// </summary>
     public class PatientDto
     {
         public int Id { get; set; }
