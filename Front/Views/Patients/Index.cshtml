@@ -83,7 +83,6 @@
                                 <span class="ml-avatar ml-avatar-soft">@initials</span>
                                 <span>
                                     <strong style="display: block">@patient.LastName @patient.FirstName</strong>
-                                    <span class="ml-cell-sub">N° @patient.Id</span>
                                 </span>
                             </div>
                         </td>
@@ -92,7 +91,17 @@
                             <div class="ml-cell-sub">@age ans</div>
                         </td>
                         <td><span class="ml-chip">@patient.Gender.GenderTitle</span></td>
-                        <td class="ml-cell-soft">@(patient.Address ?? "—")</td>
+                        <td class="ml-cell-soft">
+                            @if (patient.Street == null && patient.PostalCode == null && patient.City == null)
+                            {
+                                <span>—</span>
+                            }
+                            else
+                            {
+                                <div>@patient.Street</div>
+                                <div class="ml-cell-sub">@patient.PostalCode @patient.City</div>
+                            }
+                        </td>
                         <td class="ml-cell-soft" style="white-space: nowrap">@(patient.PhoneNumber ?? "—")</td>
                         <td>
                             <div class="ml-row-actions">
@@ -193,7 +202,9 @@
     editModal.Patient.LastName = patient.LastName;
     editModal.Patient.Birthday = patient.Birthday;
     editModal.Patient.Gender = patient.Gender.GenderValue;
-    editModal.Patient.Address = patient.Address;
+    editModal.Patient.Street = patient.Street;
+    editModal.Patient.PostalCode = patient.PostalCode;
+    editModal.Patient.City = patient.City;
     editModal.Patient.PhoneNumber = patient.PhoneNumber;
 
     <partial name="_PatientModal" model="editModal" />

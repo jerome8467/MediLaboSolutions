@@ -141,7 +141,9 @@ namespace Patients.Engine.Service
             patient.LastName = patientModel.LastName;
             patient.Birthday = patientModel.Birthday!.Value;
             patient.Gender = patientModel.Gender!.Value;
-            patient.Address = patientModel.Address;
+            patient.Street = patientModel.Street;
+            patient.PostalCode = patientModel.PostalCode;
+            patient.City = patientModel.City;
             patient.PhoneNumber = patientModel.PhoneNumber;
 
             return patient;
@@ -160,7 +162,9 @@ namespace Patients.Engine.Service
                     GenderValue = patient.Gender,
                     GenderTitle = MakeTitleGender(patient.Gender)
                 },
-                Address = patient.Address,
+                Street = patient.Street,
+                PostalCode = patient.PostalCode,
+                City = patient.City,
                 PhoneNumber = patient.PhoneNumber
             };
         }
@@ -172,7 +176,9 @@ namespace Patients.Engine.Service
             patientsFiltre.LastName = filtre.LastName;
             patientsFiltre.Birthday = filtre.Birthday;
             patientsFiltre.Gender = filtre.Gender;
-            patientsFiltre.Address = filtre.Address;
+            patientsFiltre.Street = filtre.Street;
+            patientsFiltre.PostalCode = filtre.PostalCode;
+            patientsFiltre.City = filtre.City;
             patientsFiltre.PhoneNumber = filtre.PhoneNumber;
             return patientsFiltre;
         }

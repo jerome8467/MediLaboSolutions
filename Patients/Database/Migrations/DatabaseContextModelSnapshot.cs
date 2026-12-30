@@ -30,12 +30,12 @@ namespace Patients.Database.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Address")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
                     b.Property<DateOnly>("Birthday")
                         .HasColumnType("date");
+
+                    b.Property<string>("City")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("FirstName")
                         .IsRequired()
@@ -54,6 +54,14 @@ namespace Patients.Database.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<string>("PostalCode")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Street")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
                     b.HasKey("Id");
 
                     b.ToTable("Patients");
@@ -62,51 +70,61 @@ namespace Patients.Database.Migrations
                         new
                         {
                             Id = 1,
-                            Address = "12 Rue des Lilas, 75011 Paris",
                             Birthday = new DateOnly(1992, 4, 15),
+                            City = "Paris",
                             FirstName = "Camille",
                             Gender = 0,
                             LastName = "Laurent",
-                            PhoneNumber = "+33 6 12 34 56 78"
+                            PhoneNumber = "+33 6 12 34 56 78",
+                            PostalCode = "75011",
+                            Street = "12 Rue des Lilas"
                         },
                         new
                         {
                             Id = 2,
-                            Address = "48 Avenue Victor Hugo, 69003 Lyon",
                             Birthday = new DateOnly(1985, 11, 3),
+                            City = "Lyon",
                             FirstName = "Lucas",
                             Gender = 1,
                             LastName = "Moreau",
-                            PhoneNumber = "+33 6 23 45 67 89"
+                            PhoneNumber = "+33 6 23 45 67 89",
+                            PostalCode = "69003",
+                            Street = "48 Avenue Victor Hugo"
                         },
                         new
                         {
                             Id = 3,
-                            Address = "5 Impasse du Moulin, 31000 Toulouse",
                             Birthday = new DateOnly(2001, 7, 22),
+                            City = "Toulouse",
                             FirstName = "Inès",
                             Gender = 0,
                             LastName = "Benali",
-                            PhoneNumber = "+33 7 34 56 78 90"
+                            PhoneNumber = "+33 7 34 56 78 90",
+                            PostalCode = "31000",
+                            Street = "5 Impasse du Moulin"
                         },
                         new
                         {
                             Id = 4,
-                            Address = "91 Boulevard de la Mer, 06000 Nice",
                             Birthday = new DateOnly(1954, 2, 9),
+                            City = "Nice",
                             FirstName = "Thomas",
                             Gender = 1,
                             LastName = "Bernard",
-                            PhoneNumber = "+33 4 93 11 22 33"
+                            PhoneNumber = "+33 4 93 11 22 33",
+                            PostalCode = "06000",
+                            Street = "91 Boulevard de la Mer"
                         },
                         new
                         {
                             Id = 5,
-                            Address = "24 Rue Gambetta, 33000 Bordeaux",
                             Birthday = new DateOnly(2018, 9, 30),
+                            City = "Bordeaux",
                             FirstName = "Chloé",
                             Gender = 0,
-                            LastName = "Rousseau"
+                            LastName = "Rousseau",
+                            PostalCode = "33000",
+                            Street = "24 Rue Gambetta"
                         },
                         new
                         {
@@ -120,41 +138,49 @@ namespace Patients.Database.Migrations
                         new
                         {
                             Id = 7,
-                            Address = "17 Rue du Port, 44000 Nantes",
                             Birthday = new DateOnly(1978, 6, 12),
+                            City = "Nantes",
                             FirstName = "Sofia",
                             Gender = 0,
                             LastName = "Martinez",
-                            PhoneNumber = "+33 6 56 78 90 12"
+                            PhoneNumber = "+33 6 56 78 90 12",
+                            PostalCode = "44000",
+                            Street = "17 Rue du Port"
                         },
                         new
                         {
                             Id = 8,
-                            Address = "8 Allée des Cerisiers, 67000 Strasbourg",
                             Birthday = new DateOnly(2023, 12, 5),
+                            City = "Strasbourg",
                             FirstName = "Hugo",
                             Gender = 1,
-                            LastName = "Lefèvre"
+                            LastName = "Lefèvre",
+                            PostalCode = "67000",
+                            Street = "8 Allée des Cerisiers"
                         },
                         new
                         {
                             Id = 9,
-                            Address = "63 Rue Nationale, 59000 Lille",
                             Birthday = new DateOnly(1966, 8, 27),
+                            City = "Lille",
                             FirstName = "Élodie",
                             Gender = 0,
                             LastName = "Simon",
-                            PhoneNumber = "+33 3 20 44 55 66"
+                            PhoneNumber = "+33 3 20 44 55 66",
+                            PostalCode = "59000",
+                            Street = "63 Rue Nationale"
                         },
                         new
                         {
                             Id = 10,
-                            Address = "102 Rue de la République, 13001 Marseille",
                             Birthday = new DateOnly(1990, 3, 14),
+                            City = "Marseille",
                             FirstName = "Arthur",
                             Gender = 1,
                             LastName = "Michel",
-                            PhoneNumber = "+33 7 67 89 01 23"
+                            PhoneNumber = "+33 7 67 89 01 23",
+                            PostalCode = "13001",
+                            Street = "102 Rue de la République"
                         },
                         new
                         {
@@ -167,92 +193,110 @@ namespace Patients.Database.Migrations
                         new
                         {
                             Id = 12,
-                            Address = "3 Place Bellecour, 69002 Lyon",
                             Birthday = new DateOnly(1948, 5, 21),
+                            City = "Lyon",
                             FirstName = "Maxime",
                             Gender = 1,
                             LastName = "David",
-                            PhoneNumber = "+33 6 78 90 12 34"
+                            PhoneNumber = "+33 6 78 90 12 34",
+                            PostalCode = "69002",
+                            Street = "3 Place Bellecour"
                         },
                         new
                         {
                             Id = 13,
-                            Address = "76 Rue Sainte-Catherine, 33000 Bordeaux",
                             Birthday = new DateOnly(1995, 12, 19),
+                            City = "Bordeaux",
                             FirstName = "Léa",
                             Gender = 0,
                             LastName = "Bertrand",
-                            PhoneNumber = "+33 6 89 01 23 45"
+                            PhoneNumber = "+33 6 89 01 23 45",
+                            PostalCode = "33000",
+                            Street = "76 Rue Sainte-Catherine"
                         },
                         new
                         {
                             Id = 14,
-                            Address = "19 Chemin des Vignes, 21000 Dijon",
                             Birthday = new DateOnly(1981, 7, 2),
+                            City = "Dijon",
                             FirstName = "Gabriel",
                             Gender = 1,
                             LastName = "Robert",
-                            PhoneNumber = "+33 6 90 12 34 56"
+                            PhoneNumber = "+33 6 90 12 34 56",
+                            PostalCode = "21000",
+                            Street = "19 Chemin des Vignes"
                         },
                         new
                         {
                             Id = 15,
-                            Address = "41 Rue de la Gare, 35000 Rennes",
                             Birthday = new DateOnly(2012, 3, 25),
+                            City = "Rennes",
                             FirstName = "Amélie",
                             Gender = 0,
                             LastName = "Richard",
-                            PhoneNumber = "+33 2 99 77 88 99"
+                            PhoneNumber = "+33 2 99 77 88 99",
+                            PostalCode = "35000",
+                            Street = "41 Rue de la Gare"
                         },
                         new
                         {
                             Id = 16,
-                            Address = "55 Rue Voltaire, 34000 Montpellier",
                             Birthday = new DateOnly(1999, 9, 11),
+                            City = "Montpellier",
                             FirstName = "Enzo",
                             Gender = 1,
                             LastName = "Durand",
-                            PhoneNumber = "+33 7 11 22 33 44"
+                            PhoneNumber = "+33 7 11 22 33 44",
+                            PostalCode = "34000",
+                            Street = "55 Rue Voltaire"
                         },
                         new
                         {
                             Id = 17,
-                            Address = "14 Boulevard Jean Jaurès, 37000 Tours",
                             Birthday = new DateOnly(1960, 1, 29),
+                            City = "Tours",
                             FirstName = "Claire",
                             Gender = 0,
                             LastName = "Dubois",
-                            PhoneNumber = "+33 6 22 33 44 55"
+                            PhoneNumber = "+33 6 22 33 44 55",
+                            PostalCode = "37000",
+                            Street = "14 Boulevard Jean Jaurès"
                         },
                         new
                         {
                             Id = 18,
-                            Address = "29 Rue de l'Horloge, 76000 Rouen",
                             Birthday = new DateOnly(2008, 6, 16),
+                            City = "Rouen",
                             FirstName = "Noah",
                             Gender = 1,
                             LastName = "Lambert",
-                            PhoneNumber = "+33 6 33 44 55 66"
+                            PhoneNumber = "+33 6 33 44 55 66",
+                            PostalCode = "76000",
+                            Street = "29 Rue de l'Horloge"
                         },
                         new
                         {
                             Id = 19,
-                            Address = "84 Avenue de la Paix, 57000 Metz",
                             Birthday = new DateOnly(1988, 10, 4),
+                            City = "Metz",
                             FirstName = "Sarah",
                             Gender = 0,
                             LastName = "Fontaine",
-                            PhoneNumber = "+33 6 44 55 66 77"
+                            PhoneNumber = "+33 6 44 55 66 77",
+                            PostalCode = "57000",
+                            Street = "84 Avenue de la Paix"
                         },
                         new
                         {
                             Id = 20,
-                            Address = "11 Rue des Martyrs, 75009 Paris",
                             Birthday = new DateOnly(1973, 4, 26),
+                            City = "Paris",
                             FirstName = "Louis",
                             Gender = 1,
                             LastName = "Chevalier",
-                            PhoneNumber = "+33 6 55 66 77 88"
+                            PhoneNumber = "+33 6 55 66 77 88",
+                            PostalCode = "75009",
+                            Street = "11 Rue des Martyrs"
                         });
                 });
 #pragma warning restore 612, 618

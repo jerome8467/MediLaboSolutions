@@ -14,8 +14,8 @@ namespace FactoryTest.FalseService.Patients
                 {
                     Content = new StringContent(
                         "{\"patients\":[" +
-                        "{\"id\":1,\"firstName\":\"Claire\",\"lastName\":\"Morel\",\"birthday\":\"1984-03-22\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"address\":\"12 Rue Victor Hugo, 69002 Lyon\",\"phoneNumber\":\"+33 6 45 12 78 90\"}," +
-                        "{\"id\":2,\"firstName\":\"Julien\",\"lastName\":\"Garnier\",\"birthday\":\"1979-11-05\",\"gender\":{\"genderValue\":1,\"genderTitle\":\"Homme\"},\"address\":null,\"phoneNumber\":null}" +
+                        "{\"id\":1,\"firstName\":\"Claire\",\"lastName\":\"Morel\",\"birthday\":\"1984-03-22\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"street\":\"12 Rue Victor Hugo\",\"postalCode\":\"69002\",\"city\":\"Lyon\",\"phoneNumber\":\"+33 6 45 12 78 90\"}," +
+                        "{\"id\":2,\"firstName\":\"Julien\",\"lastName\":\"Garnier\",\"birthday\":\"1979-11-05\",\"gender\":{\"genderValue\":1,\"genderTitle\":\"Homme\"},\"street\":null,\"postalCode\":null,\"city\":null,\"phoneNumber\":null}" +
                         "],\"totalPages\":1,\"totalCount\":2}",
                         Encoding.UTF8, "application/json")
                 },
@@ -24,7 +24,7 @@ namespace FactoryTest.FalseService.Patients
                 new HttpResponseMessage(HttpStatusCode.OK)
                 {
                     Content = new StringContent(
-                        "{\"id\":3,\"firstName\":\"Sophie\",\"lastName\":\"Renard\",\"birthday\":\"1990-07-14\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"address\":\"5 Rue des Lilas, 69003 Lyon\",\"phoneNumber\":\"+33 6 12 34 56 78\"}",
+                        "{\"id\":3,\"firstName\":\"Sophie\",\"lastName\":\"Renard\",\"birthday\":\"1990-07-14\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"street\":\"5 Rue des Lilas\",\"postalCode\":\"69003\",\"city\":\"Lyon\",\"phoneNumber\":\"+33 6 12 34 56 78\"}",
                         Encoding.UTF8, "application/json")
                 },
 

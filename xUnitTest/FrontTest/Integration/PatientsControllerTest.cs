@@ -103,7 +103,9 @@ namespace FrontTest.Integration
                 { "LastName", "Renard" },
                 { "Birthday", "1990-07-14" },
                 { "Gender", "Female" },
-                { "Address", "5 Rue des Lilas, 69003 Lyon" },
+                { "Street", "5 Rue des Lilas" },
+                { "PostalCode", "69003" },
+                { "City", "Lyon" },
                 { "PhoneNumber", "+33 6 12 34 56 78" },
                 { "returnUrl", "/Patients" },
                 { "__RequestVerificationToken", CustomWebApplicationFactory.GetAntiForgeryToken(html) }

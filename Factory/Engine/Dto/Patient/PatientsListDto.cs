@@ -18,7 +18,9 @@
             public string LastName { get; set; } = string.Empty;
             public DateOnly Birthday { get; set; }
             public PatientDto.GenderDetails Gender { get; set; } = new PatientDto.GenderDetails();
-            public string? Address { get; set; }
+            public string? Street { get; set; }
+            public string? PostalCode { get; set; }
+            public string? City { get; set; }
             public string? PhoneNumber { get; set; }
 
         }

@@ -88,7 +88,9 @@ namespace FrontTest.Unitaire
                 LastName = "Renard",
                 Birthday = new DateOnly(1990, 7, 14),
                 Gender = Genders.Female,
-                Address = "5 Rue des Lilas, 69003 Lyon",
+                Street = "5 Rue des Lilas",
+                PostalCode = "69003",
+                City = "Lyon",
                 PhoneNumber = "+33 6 12 34 56 78"
             };
 
@@ -139,14 +141,16 @@ namespace FrontTest.Unitaire
                 LastName = "Renard",
                 Birthday = new DateOnly(1990, 7, 14),
                 Gender = Genders.Female,
-                Address = "5 Rue des Lilas, 69003 Lyon"
+                Street = "5 Rue des Lilas",
+                PostalCode = "69003",
+                City = "Lyon"
             };
 
             // ACT
             ServiceResult<PatientDto, List<ErrorDto>> result = await _patientService.UpdatePatient(patient, 3, _token);
 
             // ASSERT
-            _output.WriteLine($"{result.Data?.Id} - {result.Data?.LastName} - {result.Data?.Address}");
+            _output.WriteLine($"{result.Data?.Id} - {result.Data?.LastName} - {result.Data?.Street} - {result.Data?.PostalCode} - {result.Data?.City}");
 
             Assert.Null(result.Error);
             Assert.Equal(3, result.Data!.Id);

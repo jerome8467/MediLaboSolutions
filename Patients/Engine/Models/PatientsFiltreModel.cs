@@ -34,8 +34,16 @@ namespace Patients.Engine.Models
         public Genders? Gender { get; set; }
 
         [MaxLength(255, ErrorMessageResourceType = typeof(PatientRessource),
-            ErrorMessageResourceName = "AddressMaxLength")]
-        public string? Address { get; set; }
+            ErrorMessageResourceName = "StreetMaxLength")]
+        public string? Street { get; set; }
+
+        [MaxLength(10, ErrorMessageResourceType = typeof(PatientRessource),
+            ErrorMessageResourceName = "PostalCodeMaxLength")]
+        public string? PostalCode { get; set; }
+
+        [MaxLength(100, ErrorMessageResourceType = typeof(PatientRessource),
+            ErrorMessageResourceName = "CityMaxLength")]
+        public string? City { get; set; }
 
         [MaxLength(30, ErrorMessageResourceType = typeof(PatientRessource),
             ErrorMessageResourceName = "PhoneNumberMaxLength")]

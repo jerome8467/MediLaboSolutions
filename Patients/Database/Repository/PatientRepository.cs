@@ -32,8 +32,12 @@ namespace Patients.Database.Repository
                 query = query.Where(p => p.Birthday >= filtre.Birthday);
             if (filtre.Gender != null)
                 query = query.Where(p => p.Gender == filtre.Gender);
-            if (filtre.Address != null)
-                query = query.Where(p => p.Address!.Contains(filtre.Address));
+            if (filtre.Street != null)
+                query = query.Where(p => p.Street!.Contains(filtre.Street));
+            if (filtre.PostalCode != null)
+                query = query.Where(p => p.PostalCode!.Contains(filtre.PostalCode));
+            if (filtre.City != null)
+                query = query.Where(p => p.City!.Contains(filtre.City));
             if (filtre.PhoneNumber != null)
                 query = query.Where(p => p.PhoneNumber!.Contains(filtre.PhoneNumber));
 
@@ -60,8 +64,12 @@ namespace Patients.Database.Repository
                 query = query.Where(p => p.Birthday >= filtre.Birthday);
             if(filtre.Gender != null)
                 query = query.Where(p => p.Gender == filtre.Gender);
-            if (filtre.Address != null)
-                query = query.Where(p => p.Address!.Contains(filtre.Address));
+            if (filtre.Street != null)
+                query = query.Where(p => p.Street!.Contains(filtre.Street));
+            if (filtre.PostalCode != null)
+                query = query.Where(p => p.PostalCode!.Contains(filtre.PostalCode));
+            if (filtre.City != null)
+                query = query.Where(p => p.City!.Contains(filtre.City));
             if (filtre.PhoneNumber != null)
                 query = query.Where(p => p.PhoneNumber!.Contains(filtre.PhoneNumber));
 

@@ -60,8 +60,14 @@ namespace Factory.Engine.Service
             if (filtre.Gender != null)
                 parametres.Add("Gender=" + (int)filtre.Gender.Value);
 
-            if (filtre.Address != null)
-                parametres.Add("Address=" + Uri.EscapeDataString(filtre.Address));
+            if (filtre.Street != null)
+                parametres.Add("Street=" + Uri.EscapeDataString(filtre.Street));
+
+            if (filtre.PostalCode != null)
+                parametres.Add("PostalCode=" + Uri.EscapeDataString(filtre.PostalCode));
+
+            if (filtre.City != null)
+                parametres.Add("City=" + Uri.EscapeDataString(filtre.City));
 
             if (filtre.PhoneNumber != null)
                 parametres.Add("PhoneNumber=" + Uri.EscapeDataString(filtre.PhoneNumber));

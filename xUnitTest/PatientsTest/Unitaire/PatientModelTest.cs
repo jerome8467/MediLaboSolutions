@@ -10,7 +10,9 @@ namespace PatientsTest.Unitaire
         private string LastNameOk = "Laurent";
         private DateOnly BirthdayOk = new DateOnly(1992, 4, 15);
         private Genders GenderOk = Genders.Female;
-        private string AddressOk = "12 Rue des Lilas, 75011 Paris";
+        private string StreetOk = "12 Rue des Lilas";
+        private string PostalCodeOk = "75011";
+        private string CityOk = "Paris";
         private string PhoneNumberOk = "+33 6 12 34 56 78";
 
         private List<string> TryValidatePatient(PatientModel model)
@@ -40,7 +42,9 @@ namespace PatientsTest.Unitaire
                 LastName = "",
                 Birthday = null,
                 Gender = null,
-                Address = null,
+                Street = null,
+                PostalCode = null,
+                City = null,
                 PhoneNumber = null
             };
 
@@ -52,7 +56,9 @@ namespace PatientsTest.Unitaire
             Assert.Contains("LastName", result);
             Assert.Contains("Birthday", result);
             Assert.Contains("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(4, result.Count);
         }
@@ -67,7 +73,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = BirthdayOk,
                 Gender = GenderOk,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -79,7 +87,9 @@ namespace PatientsTest.Unitaire
             Assert.DoesNotContain("LastName", result);
             Assert.DoesNotContain("Birthday", result);
             Assert.DoesNotContain("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(0, result?.Count);
         }
@@ -94,7 +104,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = BirthdayOk,
                 Gender = GenderOk,
-                Address = null,
+                Street = null,
+                PostalCode = null,
+                City = null,
                 PhoneNumber = null
             };
 
@@ -102,7 +114,9 @@ namespace PatientsTest.Unitaire
             List<string> result = TryValidatePatient(model);
 
             // ASSERT
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(0, result?.Count);
         }
@@ -117,7 +131,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = BirthdayOk,
                 Gender = GenderOk,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -129,7 +145,9 @@ namespace PatientsTest.Unitaire
             Assert.DoesNotContain("LastName", result);
             Assert.DoesNotContain("Birthday", result);
             Assert.DoesNotContain("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(1, result?.Count);
         }
@@ -144,7 +162,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = BirthdayOk,
                 Gender = GenderOk,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -156,7 +176,9 @@ namespace PatientsTest.Unitaire
             Assert.DoesNotContain("LastName", result);
             Assert.DoesNotContain("Birthday", result);
             Assert.DoesNotContain("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(1, result?.Count);
         }
@@ -171,7 +193,9 @@ namespace PatientsTest.Unitaire
                 LastName = "",
                 Birthday = BirthdayOk,
                 Gender = GenderOk,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -183,7 +207,9 @@ namespace PatientsTest.Unitaire
             Assert.Contains("LastName", result);
             Assert.DoesNotContain("Birthday", result);
             Assert.DoesNotContain("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(1, result?.Count);
         }
@@ -198,7 +224,9 @@ namespace PatientsTest.Unitaire
                 LastName = new string('a', 101),
                 Birthday = BirthdayOk,
                 Gender = GenderOk,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -210,7 +238,9 @@ namespace PatientsTest.Unitaire
             Assert.Contains("LastName", result);
             Assert.DoesNotContain("Birthday", result);
             Assert.DoesNotContain("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(1, result?.Count);
         }
@@ -225,7 +255,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = null,
                 Gender = GenderOk,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -237,7 +269,9 @@ namespace PatientsTest.Unitaire
             Assert.DoesNotContain("LastName", result);
             Assert.Contains("Birthday", result);
             Assert.DoesNotContain("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(1, result?.Count);
         }
@@ -252,7 +286,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = DateOnly.FromDateTime(DateTime.Today).AddDays(1),
                 Gender = GenderOk,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -264,7 +300,9 @@ namespace PatientsTest.Unitaire
             Assert.DoesNotContain("LastName", result);
             Assert.Contains("Birthday", result);
             Assert.DoesNotContain("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(1, result?.Count);
         }
@@ -279,7 +317,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = DateOnly.FromDateTime(DateTime.Today),
                 Gender = GenderOk,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -301,7 +341,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = BirthdayOk,
                 Gender = null,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -313,7 +355,9 @@ namespace PatientsTest.Unitaire
             Assert.DoesNotContain("LastName", result);
             Assert.DoesNotContain("Birthday", result);
             Assert.Contains("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(1, result?.Count);
         }
@@ -328,7 +372,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = BirthdayOk,
                 Gender = (Genders)5,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -340,13 +386,15 @@ namespace PatientsTest.Unitaire
             Assert.DoesNotContain("LastName", result);
             Assert.DoesNotContain("Birthday", result);
             Assert.Contains("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(1, result?.Count);
         }
 
         [Fact]
-        public void Patient_with_AddressTooLong()
+        public void Patient_with_StreetTooLong()
         {
             // ARRANGE
             PatientModel model = new PatientModel
@@ -355,7 +403,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = BirthdayOk,
                 Gender = GenderOk,
-                Address = new string('a', 256),
+                Street = new string('a', 256),
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = PhoneNumberOk
             };
 
@@ -367,7 +417,71 @@ namespace PatientsTest.Unitaire
             Assert.DoesNotContain("LastName", result);
             Assert.DoesNotContain("Birthday", result);
             Assert.DoesNotContain("Gender", result);
-            Assert.Contains("Address", result);
+            Assert.Contains("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
+            Assert.DoesNotContain("PhoneNumber", result);
+            Assert.Equal(1, result?.Count);
+        }
+
+        [Fact]
+        public void Patient_with_PostalCodeTooLong()
+        {
+            // ARRANGE
+            PatientModel model = new PatientModel
+            {
+                FirstName = FirstNameOk,
+                LastName = LastNameOk,
+                Birthday = BirthdayOk,
+                Gender = GenderOk,
+                PostalCode = new string('1', 11),
+                Street = StreetOk,
+                City = CityOk,
+                PhoneNumber = PhoneNumberOk
+            };
+
+            // ACT
+            List<string> result = TryValidatePatient(model);
+
+            // ASSERT
+            Assert.DoesNotContain("FirstName", result);
+            Assert.DoesNotContain("LastName", result);
+            Assert.DoesNotContain("Birthday", result);
+            Assert.DoesNotContain("Gender", result);
+            Assert.Contains("PostalCode", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("City", result);
+            Assert.DoesNotContain("PhoneNumber", result);
+            Assert.Equal(1, result?.Count);
+        }
+
+        [Fact]
+        public void Patient_with_CityTooLong()
+        {
+            // ARRANGE
+            PatientModel model = new PatientModel
+            {
+                FirstName = FirstNameOk,
+                LastName = LastNameOk,
+                Birthday = BirthdayOk,
+                Gender = GenderOk,
+                City = new string('a', 101),
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                PhoneNumber = PhoneNumberOk
+            };
+
+            // ACT
+            List<string> result = TryValidatePatient(model);
+
+            // ASSERT
+            Assert.DoesNotContain("FirstName", result);
+            Assert.DoesNotContain("LastName", result);
+            Assert.DoesNotContain("Birthday", result);
+            Assert.DoesNotContain("Gender", result);
+            Assert.Contains("City", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
             Assert.DoesNotContain("PhoneNumber", result);
             Assert.Equal(1, result?.Count);
         }
@@ -382,7 +496,9 @@ namespace PatientsTest.Unitaire
                 LastName = LastNameOk,
                 Birthday = BirthdayOk,
                 Gender = GenderOk,
-                Address = AddressOk,
+                Street = StreetOk,
+                PostalCode = PostalCodeOk,
+                City = CityOk,
                 PhoneNumber = new string('1', 31)
             };
 
@@ -394,7 +510,9 @@ namespace PatientsTest.Unitaire
             Assert.DoesNotContain("LastName", result);
             Assert.DoesNotContain("Birthday", result);
             Assert.DoesNotContain("Gender", result);
-            Assert.DoesNotContain("Address", result);
+            Assert.DoesNotContain("Street", result);
+            Assert.DoesNotContain("PostalCode", result);
+            Assert.DoesNotContain("City", result);
             Assert.Contains("PhoneNumber", result);
             Assert.Equal(1, result?.Count);
         }

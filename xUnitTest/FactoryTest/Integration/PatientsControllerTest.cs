@@ -139,7 +139,9 @@ namespace FactoryTest.Integration
                 LastName = "Renard",
                 Birthday = new DateOnly(1990, 7, 14),
                 Gender = Genders.Female,
-                Address = "5 Rue des Lilas, 69003 Lyon"
+                Street = "5 Rue des Lilas",
+                PostalCode = "69003",
+                City = "Lyon"
             };
 
             // ACT

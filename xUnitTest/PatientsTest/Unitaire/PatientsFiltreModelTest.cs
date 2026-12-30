@@ -48,7 +48,9 @@ namespace PatientsTest.Unitaire
                 LastName = "Laurent",
                 Birthday = new DateOnly(1992, 4, 15),
                 Gender = Genders.Female,
-                Address = "12 Rue des Lilas, 75011 Paris",
+                Street = "12 Rue des Lilas",
+                PostalCode = "75011",
+                City = "Paris",
                 PhoneNumber = "+33 6 12 34 56 78"
             };
 
@@ -165,19 +167,53 @@ namespace PatientsTest.Unitaire
         }
 
         [Fact]
-        public void PatientsFiltre_with_AddressTooLong()
+        public void PatientsFiltre_with_StreetTooLong()
         {
             // ARRANGE
             PatientsFiltreModel model = new PatientsFiltreModel
             {
-                Address = new string('a', 256)
+                Street = new string('a', 256)
             };
 
             // ACT
             List<string> result = TryValidatePatientsFiltre(model);
 
             // ASSERT
-            Assert.Contains("Address", result);
+            Assert.Contains("Street", result);
+            Assert.Equal(1, result?.Count);
+        }
+
+        [Fact]
+        public void PatientsFiltre_with_PostalCodeTooLong()
+        {
+            // ARRANGE
+            PatientsFiltreModel model = new PatientsFiltreModel
+            {
+                PostalCode = new string('1', 11)
+            };
+
+            // ACT
+            List<string> result = TryValidatePatientsFiltre(model);
+
+            // ASSERT
+            Assert.Contains("PostalCode", result);
+            Assert.Equal(1, result?.Count);
+        }
+
+        [Fact]
+        public void PatientsFiltre_with_CityTooLong()
+        {
+            // ARRANGE
+            PatientsFiltreModel model = new PatientsFiltreModel
+            {
+                City = new string('a', 101)
+            };
+
+            // ACT
+            List<string> result = TryValidatePatientsFiltre(model);
+
+            // ASSERT
+            Assert.Contains("City", result);
             Assert.Equal(1, result?.Count);
         }
 

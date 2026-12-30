@@ -20,7 +20,13 @@ namespace Patients.Database.Entity
         public Genders Gender { get; set; }
 
         [MaxLength(255)]
-        public string? Address { get; set; }
+        public string? Street { get; set; }
+
+        [MaxLength(10)]
+        public string? PostalCode { get; set; }
+
+        [MaxLength(100)]
+        public string? City { get; set; }
 
         [MaxLength(30)]
         public string? PhoneNumber { get; set; }

@@ -58,9 +58,17 @@ namespace Patients.Ressource
         }
 
         ////////////  ADDRESS //////////// 
-        public static string AddressMaxLength
+        public static string StreetMaxLength
         {
-            get { return resourceManager.GetString("AddressMaxLength", cultureInfo) ?? string.Empty; }
+            get { return resourceManager.GetString("StreetMaxLength", cultureInfo) ?? string.Empty; }
+        }
+        public static string PostalCodeMaxLength
+        {
+            get { return resourceManager.GetString("PostalCodeMaxLength", cultureInfo) ?? string.Empty; }
+        }
+        public static string CityMaxLength
+        {
+            get { return resourceManager.GetString("CityMaxLength", cultureInfo) ?? string.Empty; }
         }
 
         ////////////  PHONE NUMBER //////////// 

@@ -14,8 +14,8 @@ namespace FrontTest.FalseService.Factory
                 {
                     Content = new StringContent(
                         "{\"patients\":[" +
-                        "{\"id\":1,\"firstName\":\"Claire\",\"lastName\":\"Morel\",\"birthday\":\"1984-03-22\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"address\":\"12 Rue Victor Hugo, 69002 Lyon\",\"phoneNumber\":\"+33 6 45 12 78 90\"}," +
-                        "{\"id\":2,\"firstName\":\"Julien\",\"lastName\":\"Garnier\",\"birthday\":\"1979-11-05\",\"gender\":{\"genderValue\":1,\"genderTitle\":\"Homme\"},\"address\":null,\"phoneNumber\":null}" +
+                        "{\"id\":1,\"firstName\":\"Claire\",\"lastName\":\"Morel\",\"birthday\":\"1984-03-22\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"street\":\"12 Rue Victor Hugo\",\"postalCode\":\"69002\",\"city\":\"Lyon\",\"phoneNumber\":\"+33 6 45 12 78 90\"}," +
+                        "{\"id\":2,\"firstName\":\"Julien\",\"lastName\":\"Garnier\",\"birthday\":\"1979-11-05\",\"gender\":{\"genderValue\":1,\"genderTitle\":\"Homme\"},\"street\":null,\"postalCode\":null,\"city\":null,\"phoneNumber\":null}" +
                         "],\"totalPages\":1,\"totalCount\":2}",
                         Encoding.UTF8, "application/json")
                 },
@@ -24,7 +24,7 @@ namespace FrontTest.FalseService.Factory
                 new HttpResponseMessage(HttpStatusCode.OK)
                 {
                     Content = new StringContent(
-                        "{\"id\":3,\"firstName\":\"Sophie\",\"lastName\":\"Renard\",\"birthday\":\"1990-07-14\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"address\":\"5 Rue des Lilas, 69003 Lyon\",\"phoneNumber\":\"+33 6 12 34 56 78\"}",
+                        "{\"id\":3,\"firstName\":\"Sophie\",\"lastName\":\"Renard\",\"birthday\":\"1990-07-14\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"street\":\"5 Rue des Lilas\",\"postalCode\":\"69003\",\"city\":\"Lyon\",\"phoneNumber\":\"+33 6 12 34 56 78\"}",
                         Encoding.UTF8, "application/json")
                 },
 
@@ -32,7 +32,7 @@ namespace FrontTest.FalseService.Factory
                 new HttpResponseMessage(HttpStatusCode.OK)
                 {
                     Content = new StringContent(
-                        "{\"id\":3,\"firstName\":\"Sophie\",\"lastName\":\"Renard\",\"birthday\":\"1990-07-14\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"address\":\"5 Rue des Lilas, 69003 Lyon\",\"phoneNumber\":\"+33 6 12 34 56 78\"," +
+                        "{\"id\":3,\"firstName\":\"Sophie\",\"lastName\":\"Renard\",\"birthday\":\"1990-07-14\",\"gender\":{\"genderValue\":0,\"genderTitle\":\"Femme\"},\"street\":\"5 Rue des Lilas\",\"postalCode\":\"69003\",\"city\":\"Lyon\",\"phoneNumber\":\"+33 6 12 34 56 78\"," +
                         "\"historics\":[{\"id\":\"6758a1f2c3d4e5f6a7b8c9d0\",\"patientId\":3,\"creationDate\":\"2026-12-02T09:30:00\",\"modificationDate\":null,\"commentary\":\"Hémoglobine A1C au-dessus des valeurs de référence.\"}]," +
                         "\"historicsError\":null,\"diabeteResult\":{\"dangerLevelValue\":2,\"dangerLevelTitle\":\"En danger\"},\"diabeteResultError\":null}",
                         Encoding.UTF8, "application/json")
@@ -42,7 +42,7 @@ namespace FrontTest.FalseService.Factory
                 new HttpResponseMessage(HttpStatusCode.OK)
                 {
                     Content = new StringContent(
-                        "{\"id\":4,\"firstName\":\"Lucas\",\"lastName\":\"Moreau\",\"birthday\":\"1985-11-03\",\"gender\":{\"genderValue\":1,\"genderTitle\":\"Homme\"},\"address\":null,\"phoneNumber\":null," +
+                        "{\"id\":4,\"firstName\":\"Lucas\",\"lastName\":\"Moreau\",\"birthday\":\"1985-11-03\",\"gender\":{\"genderValue\":1,\"genderTitle\":\"Homme\"},\"street\":null,\"postalCode\":null,\"city\":null,\"phoneNumber\":null," +
                         "\"historics\":null,\"historicsError\":\"Le service des notes est momentanément indisponible. Veuillez réessayer plus tard.\"," +
                         "\"diabeteResult\":null,\"diabeteResultError\":\"Le risque de diabète ne peut pas être évalué sans l'historique des notes.\"}",
                         Encoding.UTF8, "application/json")

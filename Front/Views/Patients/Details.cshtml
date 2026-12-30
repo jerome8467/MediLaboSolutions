@@ -77,7 +77,17 @@
                 </div>
                 <div class="ml-info ml-info-wide">
                     <div class="ml-overline">Adresse postale</div>
-                    <div class="ml-info-value">@(Model.Address ?? "—")</div>
+                    <div class="ml-info-value">
+                        @if (Model.Street == null && Model.PostalCode == null && Model.City == null)
+                        {
+                            <span>—</span>
+                        }
+                        else
+                        {
+                            <div>@Model.Street</div>
+                            <div>@Model.PostalCode @Model.City</div>
+                        }
+                    </div>
                 </div>
             </div>
         </section>
@@ -190,7 +200,9 @@
     editModal.Patient.LastName = Model.LastName;
     editModal.Patient.Birthday = Model.Birthday;
     editModal.Patient.Gender = Model.Gender.GenderValue;
-    editModal.Patient.Address = Model.Address;
+    editModal.Patient.Street = Model.Street;
+    editModal.Patient.PostalCode = Model.PostalCode;
+    editModal.Patient.City = Model.City;
     editModal.Patient.PhoneNumber = Model.PhoneNumber;
 }
 

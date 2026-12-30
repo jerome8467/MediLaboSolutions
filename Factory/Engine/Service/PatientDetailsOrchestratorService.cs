@@ -56,7 +56,9 @@ namespace Factory.Engine.Service
                     LastName = patientDto.LastName,
                     Birthday = patientDto.Birthday,
                     Gender = patientDto.Gender,
-                    Address = patientDto.Address,
+                    Street = patientDto.Street,
+                    PostalCode = patientDto.PostalCode,
+                    City = patientDto.City,
                     PhoneNumber = patientDto.PhoneNumber
                 };
                 result.Data = patientForPraticienDto;

@@ -124,7 +124,9 @@ namespace FactoryTest.Unitaire
                 LastName = "Renard",
                 Birthday = new DateOnly(1990, 7, 14),
                 Gender = Genders.Female,
-                Address = "5 Rue des Lilas, 69003 Lyon",
+                Street = "5 Rue des Lilas",
+                PostalCode = "69003",
+                City = "Lyon",
                 PhoneNumber = "+33 6 12 34 56 78"
             };
 
@@ -173,7 +175,9 @@ namespace FactoryTest.Unitaire
                 LastName = "Renard",
                 Birthday = new DateOnly(1990, 7, 14),
                 Gender = Genders.Female,
-                Address = "5 Rue des Lilas, 69003 Lyon",
+                Street = "5 Rue des Lilas",
+                PostalCode = "69003",
+                City = "Lyon",
                 PhoneNumber = "+33 6 12 34 56 78"
             };
 
@@ -185,7 +189,9 @@ namespace FactoryTest.Unitaire
             _output.WriteLine($"{patient?.Id} - {patient?.FirstName} - {patient?.LastName} - {patient?.Birthday} - {patient?.Gender.GenderTitle}");
             Assert.Null(result.Errors);
             Assert.NotNull(patient);
-            Assert.Equal("5 Rue des Lilas, 69003 Lyon", patient!.Address);
+            Assert.Equal("5 Rue des Lilas", patient!.Street);
+            Assert.Equal("69003", patient.PostalCode);
+            Assert.Equal("Lyon", patient.City);
         }
 
         [Fact]

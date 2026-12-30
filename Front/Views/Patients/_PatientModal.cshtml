@@ -50,8 +50,16 @@
                     </select>
                 </label>
                 <label class="ml-label" style="grid-column: 1 / -1">
-                    <span>Adresse <span class="ml-label-optional">(facultatif)</span></span>
-                    <input class="ml-input" name="Address" value="@Model.Patient.Address" />
+                    <span>Rue <span class="ml-label-optional">(facultatif)</span></span>
+                    <input class="ml-input" name="Street" value="@Model.Patient.Street" />
+                </label>
+                <label class="ml-label">
+                    <span>Code postal <span class="ml-label-optional">(facultatif)</span></span>
+                    <input class="ml-input" name="PostalCode" value="@Model.Patient.PostalCode" />
+                </label>
+                <label class="ml-label">
+                    <span>Ville <span class="ml-label-optional">(facultatif)</span></span>
+                    <input class="ml-input" name="City" value="@Model.Patient.City" />
                 </label>
                 <label class="ml-label" style="grid-column: 1 / -1">
                     <span>Téléphone <span class="ml-label-optional">(facultatif)</span></span>
